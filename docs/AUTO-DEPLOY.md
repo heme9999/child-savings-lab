@@ -71,3 +71,11 @@ Cloudflare Pages token permissions are account-wide, not single-project permissi
 - [GitHub Actions secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
 - [Official checkout v6 runtime](https://github.com/actions/checkout/blob/v6/action.yml)
 - [Official setup-node v6 runtime](https://github.com/actions/setup-node/blob/v6/action.yml)
+
+## Custom domain (2026-12-02)
+
+- `childsavingslab.com` and `www.childsavingslab.com` are custom domains on the `child-savings-lab-mvp` Pages project. The DNS zone lives in a different Cloudflare account from the Pages project; both CNAMEs point to `child-savings-lab-mvp.pages.dev` and are proxied.
+- Zone settings that matter for `validate:deployment`: Email Address Obfuscation is **off** (it rewrites `mailto:` links and injects a script, so live HTML would no longer match the build); Always Use HTTPS is on.
+- Zone redirect rule: `https://www.*` → `https://${1}` (301, query string preserved).
+- Pages-account Bulk Redirect list `pages_dev_to_childsavingslab`: `child-savings-lab-mvp.pages.dev/` → `https://childsavingslab.com` (301, subpath matching, path suffix and query string preserved, subdomains **not** included so preview deployments keep serving with `noindex`).
+- Search Console: Domain property `sc-domain:childsavingslab.com`, verified by a root TXT record; `https://childsavingslab.com/sitemap-0.xml` submitted on 2026-12-02. The old URL-prefix property for pages.dev is kept for comparison.
