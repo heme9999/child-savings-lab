@@ -3,6 +3,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import ClaimSnapshot from '../../components/ClaimSnapshot.astro';
 import ClaimBenefits from '../../components/ClaimBenefits.astro';
 import TrumpRuleNote from '../../components/TrumpRuleNote.astro';
+import NextSteps from '../../components/NextSteps.astro';
 import { claimContextSources, dellGift, dellStatement, irsAccounts, irsDepositSnapshot, irsPilot, portal, programDeposits, proposedRule, spacexAnnouncement, ssaFirstNumber, stockReporting, temporaryRule, transferStatement, treasuryAnnualReport, treasuryEnrollment } from '../../data/claim-sources';
 const documentTitle = 'Trump Accounts Explained (2026): How They Work, $1,000 Pilot, How to Claim';
 const primaryClaimUrls = new Set<string>([treasuryEnrollment, dellGift, dellStatement, programDeposits, irsDepositSnapshot, treasuryAnnualReport, spacexAnnouncement, transferStatement, proposedRule]);
@@ -59,6 +60,10 @@ const claimReporting = claimContextSources.filter((source) => !primaryClaimUrls.
     <li>Model only activated-account contributions with the <a href="/tools/trump-account-growth-calculator/">calendar-aware growth calculator</a>.</li>
     <li>Confirm current procedures at the <a href="https://www.irs.gov/trumpaccounts">official IRS page</a>.</li>
   </ul>
+  <NextSteps heading="Stuck or still learning the terms?" links={[
+    { title: 'Fix a Trump Account claim problem', description: 'Account not found, a CP318 notice, or a missing $1,000 pilot deposit.', href: '/guides/trump-account-claim-troubleshooting/' },
+    { title: 'Trump Account glossary', description: 'Claim, activation, pilot election, and growth period in plain English.', href: '/guides/trump-account-glossary/' }
+  ]} />
   <Fragment slot="additional-sources">
     <ul>
       {primaryClaimSources.map((source) => (

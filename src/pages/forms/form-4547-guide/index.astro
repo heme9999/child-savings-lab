@@ -1,5 +1,6 @@
 ---
 import TrumpRuleNote from '../../../components/TrumpRuleNote.astro';
+import NextSteps from '../../../components/NextSteps.astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import { irsAccounts, irsPilot, portal, temporaryRule } from '../../../data/claim-sources';
 ---
@@ -33,5 +34,9 @@ import { irsAccounts, irsPilot, portal, temporaryRule } from '../../../data/clai
     <li><a href="https://www.irs.gov/forms-pubs/about-form-4547">Current Form 4547 and revision notices</a></li>
     <li><a href="https://www.irs.gov/instructions/i4547">Official Form 4547 instructions</a></li>
   </ul>
+  <NextSteps heading="If something isn’t working." links={[
+    { title: 'Fix a Trump Account claim problem', description: 'What to check after a CP318 notice, a mismatch, or a missing pilot deposit.', href: '/guides/trump-account-claim-troubleshooting/' },
+    { title: 'Trump Account glossary', description: 'Form 4547, pilot election, activation, and other terms explained.', href: '/guides/trump-account-glossary/' }
+  ]} />
   <TrumpRuleNote />
 </ArticleLayout>
