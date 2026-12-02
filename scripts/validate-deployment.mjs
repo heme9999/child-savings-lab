@@ -28,6 +28,7 @@ async function main() {
     { path: '/sitemap-index.xml', status: 200, body: manifest.indexXml, contentType: 'xml' },
     ...sitemap.sitemapUrls.map((url) => ({ path: new URL(url).pathname, status: 200, body: manifest.sitemapFiles.get(new URL(url).pathname), contentType: 'xml' })),
     { path: '/robots.txt', status: 200, body: readFileSync(resolve(root, 'robots.txt'), 'utf8'), contentType: 'text/plain' },
+    { path: '/ads.txt', status: 200, body: readFileSync(resolve(root, 'ads.txt'), 'utf8'), contentType: 'text/plain' },
     ...assets
   ];
   const maxAttempts = waitForDeployment ? 4 : 1;

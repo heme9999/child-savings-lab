@@ -166,6 +166,7 @@ if (!eligibilityHtml.includes('id="pilot-questions"') || !eligibilityHtml.includ
 const toolsHtml = readFileSync(routeFile('/tools/'), 'utf8');
 if (!toolsHtml.includes('Trump Account checker') || !toolsHtml.includes('Trump Account calculator') || !toolsHtml.includes('not 529 projections')) failures.push('Tools hub must identify the current tools and their Trump Account scope');
 if (!existsSync(join(root, 'robots.txt'))) failures.push('Missing robots.txt');
+if (!existsSync(join(root, 'ads.txt')) || readFileSync(join(root, 'ads.txt'), 'utf8').trim() !== 'google.com, pub-5365178989588106, DIRECT, f08c47fec0942fa0') failures.push('ads.txt must authorize the AdSense publisher account');
 if (!existsSync(join(root, 'sitemap-index.xml'))) failures.push('Missing sitemap-index.xml');
 if (!existsSync(join(root, '_headers'))) failures.push('Missing Cloudflare headers');
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
