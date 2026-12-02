@@ -8,6 +8,8 @@ const requiredRoutes = [
   '/',
   '/trump-accounts/',
   '/guides/529-plans/',
+  '/guides/ugma-utma-custodial-accounts/',
+  '/guides/custodial-roth-ira-for-kids/',
   '/tools/',
   '/tools/trump-account-eligibility-checker/',
   '/tools/trump-account-growth-calculator/',

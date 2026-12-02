@@ -149,6 +149,48 @@ export const sources: SourceRecord[] = [
     url: 'https://syndication.finra.org/content/saving-college-ugma-and-utma-custodial-accounts',
     publishedAt: '2017-10-02', verifiedAt: '2026-10-10', effectiveFrom: 'State law governs; historical overview',
     status: 'regulator overview', note: 'Used only for irrevocable child ownership and custodial structure. Historical tax thresholds and financial-aid figures are not used as current rules; FINRA is not a federal tax authority.'
+  },
+  {
+    id: 'FINRA-INVESTING-CHILDREN', title: 'Ways to Invest for Children',
+    publisher: 'Financial Industry Regulatory Authority (FINRA)',
+    url: 'https://www.finra.org/investors/insights/investing-children',
+    publishedAt: '2026-06-30', verifiedAt: '2026-12-02', effectiveFrom: 'Investor education, not a regulation; state law governs custodial accounts',
+    status: 'regulator overview', note: 'UTMA flexibility relative to UGMA, use solely for the minor’s benefit, transfer at a state-defined age of majority, and custodial IRA contributions capped by the child’s earnings. Not used for tax or financial-aid figures.'
+  },
+  {
+    id: 'IRS-KIDDIE-TAX', title: 'Topic No. 553, Tax on a Child’s Investment and Other Unearned Income (Kiddie Tax)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/taxtopics/tc553',
+    publishedAt: 'Page last reviewed or updated 2026-09-24', verifiedAt: '2026-12-02', effectiveFrom: 'Current-year Form 8615 and Form 8814 thresholds',
+    status: 'official guidance', note: 'Form 8615 applies when a child’s unearned income is more than $2,700 and an age test is met; the Form 8814 parental election requires gross income under $13,500 from interest and dividends only.'
+  },
+  {
+    id: 'IRS-GIFT-TAX-FAQ', title: 'Frequently Asked Questions on Gift Taxes',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes',
+    publishedAt: 'Consult the page revision', verifiedAt: '2026-12-02', effectiveFrom: 'Calendar-year annual exclusion; 2026 amount $19,000 per recipient',
+    status: 'official guidance', note: 'Annual gift-tax exclusion table, including $19,000 per recipient for 2026. Not used for estate-planning or lifetime-exemption advice.'
+  },
+  {
+    id: 'IRS-IR-2025-111', title: '401(k) Limit Increases to $24,500 for 2026, IRA Limit Increases to $7,500',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500',
+    publishedAt: '2025-11-13', verifiedAt: '2026-12-02', effectiveFrom: '2026 tax year',
+    status: 'official guidance', note: 'Sets the 2026 IRA contribution limit at $7,500 and the 2026 Roth IRA phase-out for single filers at $153,000–$168,000. The page is marked archival; Notice 2025-67 is the underlying guidance.'
+  },
+  {
+    id: 'IRS-ROTH-TOPIC-309', title: 'Topic No. 309, Roth IRA Contributions',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/taxtopics/tc309',
+    publishedAt: 'Page last reviewed or updated 2026-11-09', verifiedAt: '2026-12-02', effectiveFrom: 'Use the applicable tax-year rules',
+    status: 'official guidance', note: 'Roth IRA contributions require taxable compensation and aren’t deductible. Definitions of compensation are in Publication 590-A, Chapter 2.'
+  },
+  {
+    id: 'ED-FAFSA-2026-27', title: 'Free Application for Federal Student Aid, July 1, 2026 – June 30, 2027',
+    publisher: 'U.S. Department of Education, Federal Student Aid',
+    url: 'https://studentaid.gov/sites/default/files/2026-27-fafsa-form.pdf',
+    publishedAt: '2026–27 award year form', verifiedAt: '2026-12-02', effectiveFrom: '2026–27 award year',
+    status: 'official guidance', note: 'Used only for how UGMA/UTMA accounts owned by the student are reported as student assets and the exclusion where the student is custodian but not owner. Checked from the form’s published text; check the current award year before relying on it.'
   }
 ];
 
