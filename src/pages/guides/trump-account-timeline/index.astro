@@ -1,0 +1,81 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDeposits, proposedRule, reportedClaims, spacexAnnouncement, temporaryRule, transferStatement, treasuryEnrollment } from '../../../data/claim-sources';
+---
+<ArticleLayout title="Trump Account Timeline: Key Dates 2025–2028" description="A dated, source-linked timeline of Trump Accounts: the 2025 law, IRS forms and rules, the October 2026 automatic enrollment, gifts, deadlines, and what comes next." verifiedAt="2026-12-02" effective="Events through December 2, 2026; upcoming dates as announced" sourceIds={['IRS-IRB-2025-52','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026','IRS-PROPOSED-INVESTMENTS-2026','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS']} summary={[
+  'Each entry shows what kind of event it is: law, final or temporary rule, proposed rule, official data, or a private announcement.',
+  'Proposed rules and announced gifts can still change. Check the linked source before acting.',
+  'We add new entries as official sources publish them and show the date of the latest check.'
+]} contents={[
+  { id: 'how-to-read', label: 'How to read this timeline' }, { id: 'year-2025', label: '2025: the law and the first form' },
+  { id: 'first-half-2026', label: 'January–September 2026: rules take shape' }, { id: 'october-2026', label: 'October 2026: automatic enrollment' },
+  { id: 'november-2026', label: 'November 2026: claims, gifts, and comments' }, { id: 'coming-up', label: 'Coming up' },
+  { id: 'updates', label: 'How this page is updated' }
+]}>
+  <p>Trump Accounts moved from a new law to tens of millions of open accounts in about 15 months. This timeline lists the dates that matter to families, with a link to the source for each one. It was last checked on December 2, 2026.</p>
+
+  <h2 id="how-to-read">How to read this timeline</h2>
+  <p>Each entry has a label so you can see how firm it is:</p>
+  <ul>
+    <li><strong>Law</strong> or <strong>temporary rule</strong>: in effect.</li>
+    <li><strong>Proposed rule</strong>: published for comment, not final.</li>
+    <li><strong>Official data</strong>: figures released by Treasury or the IRS for a specific date.</li>
+    <li><strong>Reported</strong>: from news coverage of official remarks.</li>
+    <li><strong>Announced</strong>: a private pledge or plan; details can change.</li>
+  </ul>
+
+  <h2 id="year-2025">2025: the law and the first form</h2>
+  <ul>
+    <li><strong>July 4, 2025 — Law.</strong> Public Law 119-21 is enacted. The IRS describes it as adding new tax code sections 530A (Trump Accounts), 128 (employer contributions), and 6434 (the pilot program contribution). See <a href="https://www.irs.gov/irb/2025-52_IRB">Internal Revenue Bulletin 2025-52</a>.</li>
+    <li><strong>December 2025 — Form.</strong> The IRS releases Form 4547 and its instructions, used to elect an initial account and the $1,000 pilot contribution. See the <a href="https://www.irs.gov/instructions/i4547">Form 4547 instructions</a> and our <a href="/forms/form-4547-guide/">Form 4547 guide</a>.</li>
+    <li><strong>Late 2025 — Notice.</strong> Notice 2025-68 announces that Treasury and the IRS intend to issue Trump Account regulations.</li>
+  </ul>
+
+  <h2 id="first-half-2026">January–September 2026: rules take shape</h2>
+  <ul>
+    <li><strong>May 1, 2026 — Official guidance.</strong> The IRS <a href="https://www.irs.gov/trumpaccounts">Trump Accounts page</a>, the entry point for eligibility, online elections, and status checks, carries this publication date in our source record. It has been updated since.</li>
+    <li><strong>July 1, 2026 — Guidance.</strong> The Department of Labor issues Technical Release 2026-02 on how ERISA applies to employer Trump Account contribution programs. See the <a href="/employers/trump-account-benefit-guide/">employer benefit guide</a>.</li>
+    <li><strong>July 4, 2026 — Law.</strong> The first day contributions can be made. The Form 4547 instructions say no contributions may be made before this date.</li>
+    <li><strong>July 13, 2026 — Guidance.</strong> Revenue Procedure 2026-25 sets a gift-tax safe harbor for certain individual contributions and confirms the $5,000 annual limit. See <a href="/contributions/trump-account-contribution-limits/">contribution limits</a>.</li>
+    <li><strong>August 11, 2026 — Proposed rule.</strong> Proposed regulations on employer contribution programs appear in the Federal Register. They are not final.</li>
+    <li><strong>August 21, 2026 — Proposed rule.</strong> Proposed regulations on eligible investments, including the 0.10% fund-expense ceiling, appear in the Federal Register. They are not final.</li>
+    <li><strong>September 30, 2026 — Temporary rule.</strong> Treasury and the IRS publish <a href={temporaryRule}>TD 10056</a>, temporary regulations effective that day. They cover automatic enrollment, auto accounts, claiming, activation, and qualified general contributions. A <a href={proposedRule}>companion proposal</a> is published the same day.</li>
+  </ul>
+
+  <h2 id="october-2026">October 2026: automatic enrollment</h2>
+  <ul>
+    <li><strong>October 1, 2026 — Official data.</strong> Treasury <a href={treasuryEnrollment}>announces</a> automatic enrollment of about 60 million children. Families must still claim each account to manage it. See <a href="/trump-accounts/">how claiming works</a>.</li>
+    <li><strong>First week of October — Reported.</strong> About 164,000 accounts are claimed in the first week, roughly 0.3% of those auto-enrolled, according to remarks by a Treasury tax counsel in her personal capacity, <a href={reportedClaims}>reported by Bloomberg Law</a>.</li>
+    <li><strong>October 9, 2026 — Announced.</strong> <a href={dellGift}>Invest America reports</a> that initial deposits of the $250 Dell contribution are complete, for 25 million children in qualifying ZIP codes, with an approximate $117,300 ZIP median family income cutoff.</li>
+    <li><strong>October 29, 2026 — Official data.</strong> An <a href={irsDepositSnapshot}>IRS release</a> reports nearly 70 million accounts and nearly $9 billion in contributions.</li>
+  </ul>
+
+  <h2 id="november-2026">November 2026: claims, gifts, and comments</h2>
+  <ul>
+    <li><strong>November 10, 2026 — Reported.</strong> <a href={fortuneClaims}>Fortune</a> covers the low early claim rate, citing Bloomberg Law.</li>
+    <li><strong>November 14, 2026 — Announced.</strong> Michael Dell <a href={dellStatement}>says</a> more than 90% of the 25 million accounts he and Susan Dell funded are still unclaimed. No separate official count for that group has been published.</li>
+    <li><strong>November 24, 2026 — Official data.</strong> <a href={programDeposits}>TrumpAccounts.gov reports</a> total deposits above $9 billion.</li>
+    <li><strong>November 25, 2026 — Announced.</strong> SpaceX <a href={spacexAnnouncement}>announces</a> a share pledge for “currently active” accounts, with a matching pledge from Elon Musk. Eligibility details are unconfirmed.</li>
+    <li><strong>November 26, 2026 — Announced.</strong> Musk <a href={transferStatement}>says</a> the company share would transfer in December 2026 and his share after his lockup expires in June 2027.</li>
+    <li><strong>November 30, 2026 — Proposed rule.</strong> Public comments on the companion proposal to TD 10056 are due. The temporary rules remain in effect.</li>
+  </ul>
+
+  <h2 id="coming-up">Coming up</h2>
+  <ul>
+    <li><strong>December 2026 — Announced.</strong> The SpaceX company share transfer Musk described. Which accounts qualify and how transfers work are still unconfirmed.</li>
+    <li><strong>After 2027 — Law.</strong> Cost-of-living adjustments to the $5,000 annual limit and the $2,500 employer limit begin.</li>
+    <li><strong>June 2027 — Announced.</strong> The timing Musk gave for his own share pledge.</li>
+    <li><strong>December 31, 2028 — Law.</strong> The last birth date eligible for the $1,000 pilot contribution. The pilot covers U.S. citizen children born January 1, 2025 through December 31, 2028.</li>
+    <li><strong>Final regulations — Not yet scheduled.</strong> Treasury and the IRS have not announced when the proposed rules will be finalized.</li>
+  </ul>
+  <div class="callout"><strong>No claim deadline has been announced.</strong> The official IRS and TrumpAccounts.gov pages we checked on December 2, 2026 did not list one. A child must be under 18 at the end of the year an account is established.</div>
+
+  <h2 id="updates">How this page is updated</h2>
+  <p>We add an entry only after reading the source it links to, and we label proposed rules and private announcements as such. If an announced date moves or a proposed rule is finalized, we update the entry and the “Last verified” date at the top. Report a missing or wrong date through our <a href="/contact/">contact page</a>; see the <a href="/editorial-policy/#corrections">corrections policy</a>.</p>
+  <p>This timeline is independent education, not legal or tax advice, and not a government website.</p>
+  <NextSteps heading="From dates to next steps." links={[
+    { title: 'Fix a Trump Account claim problem', description: 'Step-by-step checks if the account or pilot deposit isn’t showing.', href: '/guides/trump-account-claim-troubleshooting/' },
+    { title: 'Trump Account glossary', description: 'Temporary rule, proposed rule, pilot election, and more.', href: '/guides/trump-account-glossary/' }
+  ]} />
+</ArticleLayout>

@@ -13,6 +13,7 @@ const requiredRoutes = [
   '/guides/trump-account-glossary/',
   '/guides/trump-account-claim-troubleshooting/',
   '/guides/trump-account-family-examples/',
+  '/guides/trump-account-timeline/',
   '/tools/',
   '/tools/trump-account-eligibility-checker/',
   '/tools/trump-account-growth-calculator/',

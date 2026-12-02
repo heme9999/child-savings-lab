@@ -151,6 +151,13 @@ export const sources: SourceRecord[] = [
     status: 'regulator overview', note: 'Used only for irrevocable child ownership and custodial structure. Historical tax thresholds and financial-aid figures are not used as current rules; FINRA is not a federal tax authority.'
   },
   {
+    id: 'IRS-IRB-2025-52', title: 'Internal Revenue Bulletin 2025-52 (Notice 2025-68)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/irb/2025-52_IRB',
+    publishedAt: 'Internal Revenue Bulletin 2025-52', verifiedAt: '2026-12-02', effectiveFrom: 'Notice of intent to issue regulations; not itself a regulation',
+    status: 'official guidance', note: 'Describes Public Law 119-21, enacted July 4, 2025, as adding Code sections 530A, 128, and 6434, and announces intended Trump Account regulations.'
+  },
+  {
     id: 'IRS-TRUMP-FAQ', title: 'Trump Accounts Frequently Asked Questions',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/faqs/trump-accounts-frequently-asked-questions',
