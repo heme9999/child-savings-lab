@@ -1,3 +1,5 @@
+import { siteAuthor } from '../data/site';
+
 export const publication = {
   name: 'Child Savings Lab',
   description: 'Independent child savings guides and free, browser-local financial education tools.'
@@ -43,6 +45,7 @@ export function pageSchema({ title, description, canonical, site, type = 'websit
     url: canonical.href,
     isPartOf: { '@id': `${root}#website` },
     publisher: { '@type': 'Organization', '@id': `${root}#publisher`, name: publication.name, url: root },
+    ...(type === 'article' ? { author: { '@type': 'Person', name: siteAuthor.name, url: new URL(siteAuthor.href, site).href } } : {}),
     ...(verifiedAt ? { dateModified: verifiedAt } : {})
   };
 }

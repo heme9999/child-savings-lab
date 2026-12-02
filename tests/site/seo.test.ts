@@ -19,7 +19,7 @@ describe('publication and page entities', () => {
     expect(schema).toMatchObject({ '@type': 'Article', headline: 'A guide', dateModified: '2026-10-12' });
     expect(schema).not.toHaveProperty('datePublished');
     expect(schema).not.toHaveProperty('reviewedBy');
-    expect(schema).not.toHaveProperty('author');
+    expect(schema).toMatchObject({ author: { '@type': 'Person', name: 'Peter', url: new URL('/authors/', site).href } });
   });
   it('does not add freshness dates to an undated page', () => {
     expect(pageSchema({ title: 'Home', description: 'Education.', canonical: site, site })).not.toHaveProperty('dateModified');

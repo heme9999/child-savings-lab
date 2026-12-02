@@ -1,0 +1,28 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { siteContact } from '../../data/site';
+---
+<ArticleLayout title="About the Author: Peter" description="Who writes Child Savings Lab: Peter’s background in economics, investing, finance, and commercial real estate, and what he does and does not claim.">
+  <h2>Peter</h2>
+  <p>Peter writes and maintains Child Savings Lab. He studied economics and has worked for more than ten years in investing, finance, management, and commercial real estate operations.</p>
+  <p>Child Savings Lab brings that practical finance background to children’s savings accounts: start from the official source, show the assumptions, and separate what a rule says from what a family might choose to do.</p>
+
+  <h2>What Peter is responsible for</h2>
+  <ul>
+    <li>Choosing topics and writing the guides and tool explanations on this site.</li>
+    <li>Checking each important claim against a primary source and recording when it was checked, as listed in the <a href="/sources/">source library</a>.</li>
+    <li>Maintaining the calculation rules described in the <a href="/methodology/">methodology</a>.</li>
+    <li>Reviewing and fixing reported errors under the <a href="/editorial-policy/#corrections">corrections policy</a>.</li>
+  </ul>
+
+  <h2>What he does not claim</h2>
+  <p>Peter is not a CPA, enrolled agent, certified financial planner, attorney, or registered investment adviser. He holds no professional license for tax, legal, or investment advice. Guides on this site have not been reviewed by an outside licensed professional unless a page says so by name.</p>
+  <p>The site explains rules and trade-offs in general terms. It does not give personalized tax, legal, or investment advice. For decisions about your own family, check the linked official sources and consider a licensed professional.</p>
+
+  <h2>How the work is done</h2>
+  <p>Research and drafting may use AI assistance, as described in the <a href="/editorial-policy/">editorial policy</a>. Peter is responsible for what is published: dollar limits, dates, and eligibility rules are checked against official pages before they appear, and each guide shows when it was last verified.</p>
+  <p>Child Savings Lab is independent. It is not a government website, has no paid placements, and currently publishes no affiliate links. See the <a href="/affiliate-disclosure/">affiliate disclosure</a> for the current status.</p>
+
+  <h2>Contact</h2>
+  <p>Send corrections, source suggestions, or questions about the site to <a href={siteContact.emailHref}>{siteContact.email}</a>. Please don’t send Social Security numbers, account numbers, or other sensitive personal information.</p>
+</ArticleLayout>

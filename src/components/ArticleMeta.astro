@@ -1,9 +1,11 @@
 ---
 import { formatReviewDate } from '../lib/dates';
+import { siteAuthor } from '../data/site';
 interface Props { date: string; effective: string; verificationUrl?: string; verificationScope?: string; }
 const { date, effective, verificationUrl, verificationScope } = Astro.props;
 ---
 <div class="article-meta">
+  <p class="author-byline">Written by <a href={siteAuthor.href} rel="author">{siteAuthor.name}</a> · Not a licensed adviser</p>
   <p>Last verified: <time datetime={date} data-review-date>{formatReviewDate(date)}</time>{verificationUrl && <> against <a href={verificationUrl}>IRS.gov</a></>}</p>
   {verificationScope && <p>{verificationScope}</p>}
   <details>
@@ -11,5 +13,5 @@ const { date, effective, verificationUrl, verificationScope } = Astro.props;
     <p><strong>Effective for:</strong> {effective}</p>
     <p class="publication-byline">Published by <a href="/about/">Child Savings Lab</a> · Individually operated · <a href="/editorial-policy/#corrections">Editorial standards &amp; corrections</a></p>
   </details>
-  <p class="print-only"><strong>Effective for:</strong> {effective} · Published by Child Savings Lab · Individually operated. Editorial standards and corrections: /editorial-policy/#corrections.</p>
+  <p class="print-only"><strong>Effective for:</strong> {effective} · Written by Peter · Published by Child Savings Lab · Individually operated. Editorial standards and corrections: /editorial-policy/#corrections.</p>
 </div>

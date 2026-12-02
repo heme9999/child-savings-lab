@@ -25,6 +25,7 @@ const requiredRoutes = [
   '/privacy/',
   '/terms/',
   '/about/',
+  '/authors/',
   '/contact/'
 ];
 
