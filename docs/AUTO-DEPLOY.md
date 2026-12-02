@@ -29,7 +29,7 @@ Credential metadata (never the value):
 - Existing repository: `heme9999/child-savings-lab`.
 - Existing Cloudflare account: `testing pages`, `dcb7b7a33a34b85d7bdf6ba4c01af700`.
 - Existing Pages project: `child-savings-lab-mvp`.
-- Public URL: https://child-savings-lab-mvp.pages.dev/
+- Public URL: https://childsavingslab.com/ (custom domain on the same Pages project; production `child-savings-lab-mvp.pages.dev` 301-redirects here via a Cloudflare Bulk Redirect, preview subdomains stay noindex)
 - The project remains Direct Upload; `Git Provider: No` is expected. GitHub Actions provides automatic publication without migrating the site or changing its URL.
 - Only an explicitly enabled main push or main manual workflow run can publish. PRs and other branches do not receive the Cloudflare credential or deploy.
 - Deployment requires successful tests/build checks. The deploy job rebuilds and validates the same source revision, confirms it is still remote main, and refuses to upload without the credential.

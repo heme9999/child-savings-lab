@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
-export const publicSiteUrl = 'https://child-savings-lab-mvp.pages.dev/';
+export const publicSiteUrl = 'https://childsavingslab.com/';
 export const permanentRedirects = [
   { path: '/tools/child-savings-account-comparison/', destination: '/guides/child-savings-account-comparison/' },
   { path: '/tools/child-savings-account-comparison', destination: '/guides/child-savings-account-comparison/' },

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { assetMime, collectReleaseAssets, metaContent, validateAssetResponse, validatePublicationMetadata, validateSocialPng } from '../../scripts/lib/seo-checks.mjs';
 
-const siteUrl = 'https://child-savings-lab-mvp.pages.dev/';
+const siteUrl = 'https://childsavingslab.com/';
 const image = `${siteUrl}social/child-savings-lab.png`;
 function fixture(home = true) {
   const schemas = [

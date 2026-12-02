@@ -36,7 +36,7 @@ if (!notFound) failures.push('Missing top-level 404.html: Cloudflare Pages would
 else {
   if (!notFound.noindex) failures.push('404.html must be noindex');
   if (!notFound.html.includes('404 · Page not found')) failures.push('404.html must clearly explain that the page was not found');
-  if (notFound.canonical === 'https://child-savings-lab-mvp.pages.dev/') failures.push('404.html must not use the homepage canonical');
+  if (notFound.canonical === 'https://childsavingslab.com/') failures.push('404.html must not use the homepage canonical');
 }
 
 function routeFile(route) {
@@ -170,7 +170,7 @@ if (!existsSync(join(root, 'sitemap-index.xml'))) failures.push('Missing sitemap
 if (!existsSync(join(root, '_headers'))) failures.push('Missing Cloudflare headers');
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 if (/^Disallow:\s*\//m.test(robots)) failures.push('Public launch robots.txt must allow crawling');
-if (!robots.includes('Sitemap: https://child-savings-lab-mvp.pages.dev/sitemap-index.xml')) failures.push('robots.txt must advertise the public sitemap');
+if (!robots.includes('Sitemap: https://childsavingslab.com/sitemap-index.xml')) failures.push('robots.txt must advertise the public sitemap');
 const headers = readFileSync(join(root, '_headers'), 'utf8');
 const globalHeaders = headers.split(/\n\s*\n/)[0];
 if (/X-Robots-Tag:.*noindex/i.test(globalHeaders)) failures.push('Global headers must allow production indexing');

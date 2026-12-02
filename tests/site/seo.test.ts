@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { pageSchema, publication, websiteSchema, socialCardForPath } from '../../src/lib/seo';
 
-const site = new URL('https://child-savings-lab-mvp.pages.dev/');
+const site = new URL('https://childsavingslab.com/');
 describe('publication and page entities', () => {
   it('uses the neutral brand and canonical root for the single website entity', () => {
     expect(websiteSchema(site)).toMatchObject({ '@type': 'WebSite', name: 'Child Savings Lab', url: site.href, '@id': `${site.href}#website` });

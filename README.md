@@ -2,7 +2,7 @@
 
 Independent, source-linked tools for U.S. families comparing children’s savings accounts. Trump Accounts are the first SEO and product cluster; the brand and architecture extend to 529 plans, UGMA/UTMA, Custodial Roth IRAs, ABLE accounts, and employer benefits.
 
-Public website: <https://child-savings-lab-mvp.pages.dev/>
+Public website: <https://childsavingslab.com/> (Cloudflare Pages project `child-savings-lab-mvp`; its pages.dev hostname is redirected here)
 
 Individually operated educational publication. Editorial, accessibility, and privacy contact: mayday0064@gmail.com.
 

@@ -105,6 +105,6 @@ jobs:
           {
             echo '### Production deployment verified'
             echo "Commit: $GITHUB_SHA"
-            echo 'Website: https://child-savings-lab-mvp.pages.dev/'
+            echo 'Website: https://childsavingslab.com/'
             echo 'GET/HEAD, real 404s, sitemap/robots, production index policy, HTML and static asset checks passed.'
           } >> "$GITHUB_STEP_SUMMARY"
