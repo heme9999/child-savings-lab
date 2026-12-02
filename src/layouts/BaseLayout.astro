@@ -30,6 +30,7 @@ const socialImage = new URL(socialCard.path, site);
     <meta name="theme-color" content="#123a3a" />
     {Astro.url.pathname === '/' && <meta name="google-site-verification" content={siteVerification.google} />}
     <meta name="google-adsense-account" content={siteVerification.adsenseAccount} />
+    <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteVerification.adsenseAccount}`} crossorigin="anonymous"></script>
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
