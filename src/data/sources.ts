@@ -151,6 +151,20 @@ export const sources: SourceRecord[] = [
     status: 'regulator overview', note: 'Used only for irrevocable child ownership and custodial structure. Historical tax thresholds and financial-aid figures are not used as current rules; FINRA is not a federal tax authority.'
   },
   {
+    id: 'IRS-TRUMP-FAQ', title: 'Trump Accounts Frequently Asked Questions',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/faqs/trump-accounts-frequently-asked-questions',
+    publishedAt: 'Page last reviewed or updated 2026-10-21', verifiedAt: '2026-12-02', effectiveFrom: 'Current IRS procedures; check for later updates',
+    status: 'official guidance', note: 'Status checks through the Trump Accounts app or website, the 866-USA-4547 help line, Notice CP318, pilot elections already requested, and correcting Form 4547 without Form 1040-X. IRS phone assistors cannot claim an account or correct an election.'
+  },
+  {
+    id: 'TRUMPACCOUNTS-GOV', title: 'TrumpAccounts.gov',
+    publisher: 'U.S. Department of the Treasury',
+    url: 'https://trumpaccounts.gov/',
+    publishedAt: 'No revision date shown; checked 2026-12-02', verifiedAt: '2026-12-02', effectiveFrom: 'Current program portal',
+    status: 'official overview', note: 'Official portal: claiming through the authorized app or TrumpAccount.com, identity and relationship confirmation, official sender addresses, the never-ask-for-codes warning, and contributions after a claim.'
+  },
+  {
     id: 'FINRA-INVESTING-CHILDREN', title: 'Ways to Invest for Children',
     publisher: 'Financial Industry Regulatory Authority (FINRA)',
     url: 'https://www.finra.org/investors/insights/investing-children',

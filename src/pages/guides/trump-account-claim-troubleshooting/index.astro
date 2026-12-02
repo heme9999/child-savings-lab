@@ -1,0 +1,107 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+---
+<ArticleLayout title="Trump Account Claim Problems: What to Check" description="Can’t find your child’s Trump Account, got a CP318 notice, or the $1,000 pilot isn’t showing? Step-by-step checks based on current IRS and Treasury guidance." verifiedAt="2026-12-02" effective="IRS pages reviewed October 21, 2026 and checked December 2, 2026; procedures can change" sourceIds={['IRS-TRUMP-ACCOUNTS','IRS-TRUMP-FAQ','IRS-FORM-4547-INSTRUCTIONS','TRUMPACCOUNTS-GOV','TREASURY-TD-10056']} summary={[
+  'Most claim problems come from details that don’t match Social Security records.',
+  'Claiming, activating, and the $1,000 pilot election are separate. One can be done while another is not.',
+  'Use only the official app, TrumpAccount.com, or the 866-USA-4547 help line. Child Savings Lab can’t see your account.'
+]} contents={[
+  { id: 'before-you-start', label: 'Before you start' }, { id: 'not-found', label: 'You can’t find the account' },
+  { id: 'mismatch', label: 'Your child’s details don’t match' }, { id: 'cp318', label: 'You received Notice CP318' },
+  { id: 'not-enrolled', label: 'Your child wasn’t automatically enrolled' }, { id: 'who-claims', label: 'Two parents or a guardian' },
+  { id: 'cant-contribute', label: 'Claimed, but you can’t add money' }, { id: 'pilot-missing', label: 'The $1,000 pilot isn’t showing' },
+  { id: 'scams', label: 'A message looks suspicious' }, { id: 'help', label: 'Where to get official help' }
+]}>
+  <p>About 60 million children were automatically enrolled in Trump Accounts in October 2026, but early reports suggested only a small share had been claimed. If you are stuck, this page walks through the most common problems in order. Each step is based on the IRS and Treasury pages listed at the end, as checked on December 2, 2026.</p>
+  <div class="callout"><strong>We can’t look up your account.</strong> Child Savings Lab is an independent educational site. We never ask for your child’s Social Security number, and we can’t see, claim, or change any account. Use the official channels below.</div>
+
+  <h2 id="before-you-start">Before you start</h2>
+  <p>The IRS says you will need your own identifying information plus your child’s legal name, Social Security number, and date of birth. It adds: make sure the information matches Social Security Administration records to avoid delays.</p>
+  <ul>
+    <li>Use the name exactly as it appears on your child’s Social Security card, including middle names and suffixes.</li>
+    <li>Be ready to verify your identity. TrumpAccounts.gov says you will verify your identity, confirm your relationship to your child, review the child’s information, and accept the account terms.</li>
+    <li>Use the official Trump Accounts app or TrumpAccount.com. TrumpAccounts.gov and the IRS both link to them.</li>
+  </ul>
+  <p>You do not need Form 4547 to claim an account Treasury opened automatically.</p>
+
+  <h2 id="not-found">You can’t find the account</h2>
+  <p>The IRS says you can use the Trump Accounts app or website to check whether an account has been established for your child. If nothing appears:</p>
+  <ol>
+    <li><strong>Recheck what you entered.</strong> A misspelled name, a different name order, or a wrong digit in the date of birth or Social Security number is the most likely cause.</li>
+    <li><strong>Check whether your child should have been enrolled.</strong> Automatic enrollment relied on government records. A child whose Social Security number was issued recently, or who was born after enrollment ran, may not have an auto account. See <a href="#not-enrolled">children who weren’t enrolled</a>.</li>
+    <li><strong>Call the program help line.</strong> The IRS lists 866-USA-4547 for help managing a Trump Account. The IRS also says its regular customer service cannot claim an account for you or correct an election by phone.</li>
+  </ol>
+  <p>The official pages we reviewed don’t describe a specific “not found” error. If the app shows a message you don’t understand, note its exact wording before you call.</p>
+
+  <h2 id="mismatch">Your child’s details don’t match</h2>
+  <p>If your child’s legal name changed, or your own name changed after marriage or divorce, the Form 4547 instructions tell you to report the change to the Social Security Administration first. Social Security records are what the program checks against. After the SSA record is updated, try again.</p>
+  <p>If the account was already claimed and something needs to change, the IRS directs you to call 866-USA-4547.</p>
+
+  <h2 id="cp318">You received Notice CP318</h2>
+  <p>The IRS says you may receive Notice CP318 if you need to take additional action to complete or correct a Trump Account election. In that case:</p>
+  <ul>
+    <li>Follow the instructions in the notice itself.</li>
+    <li>Check the names, Social Security numbers, and dates of birth you submitted, and resubmit Form 4547 if the notice tells you to.</li>
+    <li>Do not file an amended tax return. The IRS says not to file Form 1040-X to correct Form 4547.</li>
+  </ul>
+  <p>The Form 4547 instructions warn that an incorrect or missing Social Security number may prevent your election from being processed.</p>
+
+  <h2 id="not-enrolled">Your child wasn’t automatically enrolled</h2>
+  <p>If the official record confirms there is no account, an authorized individual can elect to open an initial Trump Account with Form 4547. The IRS instructions say:</p>
+  <ul>
+    <li>the child must be under 18 at the end of the election year (for a 2026 election, born after December 31, 2008);</li>
+    <li>the child must have a Social Security number issued before the date of the election;</li>
+    <li>no earlier Trump Account election can have been made for the child;</li>
+    <li>Form 4547 can be filed at any time. The fastest route is filing it electronically with your tax return; current IRS pages also describe online submission.</li>
+  </ul>
+  <p>If your child needs a Social Security number first, start with the <a href="https://www.ssa.gov/number-card/request-number-first-time">Social Security Administration</a>. See our <a href="/forms/form-4547-guide/">Form 4547 guide</a> for when the form still applies.</p>
+
+  <h2 id="who-claims">Two parents or a guardian: who claims?</h2>
+  <p>TrumpAccounts.gov says a parent or guardian must claim the child’s account. The temporary regulations describe the claimant as a guardian or legal custodian with authority under state law to manage the child’s property or financial affairs, and say the person must verify identity and authority. A family relationship alone may not be enough.</p>
+  <ul>
+    <li><strong>Only one person needs to claim.</strong> Agree in advance who will manage the account, so two people don’t start competing requests.</li>
+    <li><strong>Several children:</strong> each child has a separate account, and each must be claimed. On Form 4547, each child is listed separately; the instructions say to attach more copies if you have more than two children.</li>
+    <li><strong>Separated or divorced parents:</strong> the official pages we reviewed don’t address custody arrangements. If you are unsure who has authority, ask the help line before claiming, and consider legal advice.</li>
+  </ul>
+  <p>For the $1,000 pilot election, the person electing must expect the child to be their qualifying child for that tax year.</p>
+
+  <h2 id="cant-contribute">Claimed, but you can’t add money</h2>
+  <p>Claiming and activation are separate steps. The IRS says you must claim and activate the account; activation involves an authentication process with the account provider. Until the account is activated, family and employer contributions generally can’t be received.</p>
+  <ul>
+    <li>Finish any remaining steps in the app or on TrumpAccount.com, including accepting the account agreement.</li>
+    <li>TrumpAccounts.gov says bank (ACH) transfers will take several days to appear.</li>
+    <li>Family, friends, and employers together can generally contribute up to $5,000 per child per year. See <a href="/contributions/trump-account-contribution-limits/">contribution limits</a>.</li>
+  </ul>
+
+  <h2 id="pilot-missing">The $1,000 pilot isn’t showing</h2>
+  <p>The pilot deposit does not happen automatically just because an account exists.</p>
+  <ol>
+    <li><strong>Check eligibility.</strong> The child generally must be a U.S. citizen born from January 1, 2025 through December 31, 2028, with a valid Social Security number, and no pilot election can already have been processed.</li>
+    <li><strong>Make sure the election was made.</strong> The IRS says you must elect the $1,000 contribution even if Treasury opened the account automatically. You can submit Form 4547 through the Trump Accounts app, the Trump Accounts website, or your IRS Individual Online Account. If you already requested it, you don’t need to submit another election.</li>
+    <li><strong>Make sure the account is claimed.</strong> TrumpAccounts.gov says eligible children must also have their account claimed to receive the $1,000. The IRS page also says to elect and to claim. Do both.</li>
+    <li><strong>Allow processing time.</strong> The Form 4547 instructions say Treasury will deposit the amount as soon as practicable after the election, once the trustee confirms the account is open. No official processing time is published.</li>
+  </ol>
+  <p>The IRS FAQ says Treasury may send a letter if your child may qualify, and Notice CP318 if more action is needed.</p>
+
+  <h2 id="scams">A message looks suspicious</h2>
+  <p>TrumpAccounts.gov says Treasury and its authorized service providers will never ask for passwords, one-time verification codes, or other sensitive credentials by email, text message, or phone call. It also says:</p>
+  <ul>
+    <li>initial activation emails come only from no-reply@TrumpAccounts.Treasury.gov;</li>
+    <li>later messages come in the official Trump Accounts app or from email addresses ending in @trumpaccount.com;</li>
+    <li>Treasury may contact you by email, text, or automated call about activation. Don’t click links in an unexpected message. Go to TrumpAccounts.gov yourself instead.</li>
+  </ul>
+
+  <h2 id="help">Where to get official help</h2>
+  <ul>
+    <li><a href="https://trumpaccounts.gov/">TrumpAccounts.gov</a>: the official portal, with links to the app and the Trump Accounts Help Center.</li>
+    <li>866-USA-4547: the help line the IRS lists for managing a Trump Account.</li>
+    <li><a href="https://www.irs.gov/faqs/trump-accounts-frequently-asked-questions">IRS Trump Accounts FAQ</a> and the <a href="https://www.irs.gov/instructions/i4547">Form 4547 instructions</a>.</li>
+  </ul>
+  <p>No claim deadline appears on the official pages we reviewed. Children must be under 18 at the end of the year an account is established.</p>
+  <p>This guide reflects official pages checked on December 2, 2026. Procedures may change. It is independent education, not legal or tax advice, and not a government website.</p>
+  <NextSteps heading="Keep going." links={[
+    { title: 'Check your next step', description: 'A private checklist for account status, activation, and the pilot election.', href: '/tools/trump-account-eligibility-checker/' },
+    { title: 'Trump Account glossary', description: 'Claim, activation, pilot election, and other terms in plain English.', href: '/guides/trump-account-glossary/' }
+  ]} />
+</ArticleLayout>

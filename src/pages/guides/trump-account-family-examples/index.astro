@@ -1,0 +1,100 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import { projectGrowth, type GrowthInput } from '../../../lib/calculators/growth';
+import { formatReviewDate } from '../../../lib/dates';
+
+// Fictional households. Every number on this page is computed at build time
+// with the same model as the growth calculator.
+const base: Omit<GrowthInput, 'birthDate' | 'includePilot' | 'includeDell' | 'familyContribution' | 'familyFrequency' | 'annualEmployerContribution' | 'annualReturnRate'> = {
+  initialAmount: 0,
+  fundExpenseRate: 0.1,
+  accountFeeRate: 0,
+  projectionStartDate: '2026-12-01',
+  targetAge: 18
+};
+const scenarios = {
+  newborn: { ...base, birthDate: '2026-03-10', includePilot: true, includeDell: false, familyContribution: 50, familyFrequency: 'monthly', annualEmployerContribution: 0 },
+  sibling: { ...base, birthDate: '2018-06-01', includePilot: false, includeDell: true, familyContribution: 100, familyFrequency: 'monthly', annualEmployerContribution: 1000 },
+  grandparents: { ...base, birthDate: '2023-09-15', includePilot: false, includeDell: false, familyContribution: 3200, familyFrequency: 'annual', annualEmployerContribution: 0 }
+} satisfies Record<string, Omit<GrowthInput, 'annualReturnRate'>>;
+const run = (input: Omit<GrowthInput, 'annualReturnRate'>, rate: number) => projectGrowth({ ...input, annualReturnRate: rate });
+const results = Object.fromEntries(Object.entries(scenarios).map(([key, input]) => [key, { at4: run(input, 4), at6: run(input, 6) }])) as Record<keyof typeof scenarios, { at4: ReturnType<typeof projectGrowth>; at6: ReturnType<typeof projectGrowth> }>;
+const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+const date = (iso: string | null) => (iso ? formatReviewDate(iso) : 'not applicable');
+---
+<ArticleLayout title="Trump Account Examples: 3 Hypothetical Families" description="Three fictional families show how the $1,000 pilot, the Dell gift, employer money, and family deposits could add up by age 18 under stated assumptions." verifiedAt="2026-12-02" effective="Illustrations use 2026 rules and the calculator model dated 2026-11-27" sourceIds={['IRS-FORM-4547-INSTRUCTIONS','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS','DOL-TR-2026-02']} summary={[
+  'All three families are fictional. The numbers are illustrations, not forecasts.',
+  'Time matters more than the starting gift: the newborn has about 17 years of growth, the older sibling about 9.',
+  'Every result comes from the same model as the growth calculator, so you can rerun it with your own inputs.'
+]} contents={[
+  { id: 'assumptions', label: 'Shared assumptions' }, { id: 'newborn', label: 'Family 1: a 2026 newborn' },
+  { id: 'sibling', label: 'Family 2: an 8-year-old with the Dell gift' }, { id: 'grandparents', label: 'Family 3: grandparents help' },
+  { id: 'compare', label: 'Side by side' }, { id: 'lessons', label: 'What the examples show' }
+]}>
+  <p>Rules are easier to understand with numbers attached. These three households are invented. They show how different deposits combine inside a Trump Account and how much the child’s age changes the result. Before any family contribution, each account has to be claimed and activated; see the <a href="/guides/trump-account-claim-troubleshooting/">claim troubleshooting guide</a> if that step is stuck.</p>
+
+  <h2 id="assumptions">Shared assumptions</h2>
+  <ul>
+    <li>Projections start December 1, 2026, with a $0 opening balance apart from any pilot or Dell amount.</li>
+    <li>Two constant annual returns, 4% and 6%, before 0.10% annual fund expenses. No account fees, taxes, inflation, or withdrawals.</li>
+    <li>Deposits are made at month end and stop when the growth period ends, on December 31 of the year before the child turns 18. Balances are shown on the 18th birthday.</li>
+    <li>All deposits stay within the $5,000 annual limit. The pilot amount is outside that limit.</li>
+  </ul>
+  <p>Real returns vary from year to year and can be negative. The <a href="/methodology/">methodology</a> explains the model in full.</p>
+
+  <h2 id="newborn">Family 1: a 2026 newborn</h2>
+  <p>Maya was born March 10, 2026, a U.S. citizen with a Social Security number. Her parents claim her auto account, activate it, and make the separate $1,000 pilot election, which the IRS says they must request even though Treasury opened the account. They then add $50 a month.</p>
+  <ul>
+    <li>Total put in by the family and the pilot: {usd(results.newborn.at6.totalContributed)}</li>
+    <li>Balance at 18 with a 4% return: <strong>{usd(results.newborn.at4.endingBalance)}</strong></li>
+    <li>Balance at 18 with a 6% return: <strong>{usd(results.newborn.at6.endingBalance)}</strong></li>
+    <li>Last deposit: {date(results.newborn.at6.contributionEndDate)}; balance shown on {date(results.newborn.at6.targetDate)}.</li>
+  </ul>
+  <p>The pilot $1,000 makes a visible difference because it has the longest time to grow. But the family’s small monthly deposits add up to far more than the pilot over 17 years. If Maya’s parents had skipped the pilot election, they would have given up the $1,000 and its growth.</p>
+
+  <h2 id="sibling">Family 2: an 8-year-old with the Dell gift</h2>
+  <p>Leo was born June 1, 2018, in a ZIP code that qualified for the $250 Dell contribution. He is too old for the federal pilot, which covers births from 2025 through 2028. His parents claim and activate the account and add $100 a month. One parent’s employer offers a Trump Account benefit and contributes $1,000 a year. That employer money counts inside the $5,000 family limit, not on top of it.</p>
+  <ul>
+    <li>Total contributed, including the Dell gift and employer money: {usd(results.sibling.at6.totalContributed)}</li>
+    <li>Balance at 18 with a 4% return: <strong>{usd(results.sibling.at4.endingBalance)}</strong></li>
+    <li>Balance at 18 with a 6% return: <strong>{usd(results.sibling.at6.endingBalance)}</strong></li>
+    <li>Last deposit: {date(results.sibling.at6.contributionEndDate)}; balance shown on {date(results.sibling.at6.targetDate)}.</li>
+  </ul>
+  <p>Leo’s family puts in more each year than Maya’s, but with about nine years until the growth period ends, more of the final balance is money they deposited and less is investment growth. The <a href="/employers/trump-account-benefit-guide/">employer benefit guide</a> explains how such programs work.</p>
+
+  <h2 id="grandparents">Family 3: grandparents help</h2>
+  <p>Ava was born September 15, 2023. She is too old for the pilot and lives outside a Dell-qualifying ZIP code. Her grandparents give $2,000 a year and her parents add $1,200, a combined $3,200 each year, made here as one annual deposit. Both stay well under the $5,000 limit.</p>
+  <ul>
+    <li>Total contributed: {usd(results.grandparents.at6.totalContributed)}</li>
+    <li>Balance at 18 with a 4% return: <strong>{usd(results.grandparents.at4.endingBalance)}</strong></li>
+    <li>Balance at 18 with a 6% return: <strong>{usd(results.grandparents.at6.endingBalance)}</strong></li>
+    <li>Last deposit: {date(results.grandparents.at6.contributionEndDate)}; balance shown on {date(results.grandparents.at6.targetDate)}.</li>
+  </ul>
+  <p>Gifts from grandparents are gifts for tax purposes. For 2026, the annual gift-tax exclusion is $19,000 per recipient, and Revenue Procedure 2026-25 sets conditions under which qualifying Trump Account contributions count toward it. See <a href="/contributions/trump-account-contribution-limits/">contribution limits</a>. Coordinate with the parents so total deposits from everyone stay within $5,000 for the year.</p>
+
+  <h2 id="compare">Side by side</h2>
+  <table>
+    <caption>Hypothetical balances at age 18 (illustrations, not forecasts)</caption>
+    <thead><tr><th scope="col">Family</th><th scope="col">Total contributed</th><th scope="col">At 4%</th><th scope="col">At 6%</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1: 2026 newborn, pilot + $50/month</th><td>{usd(results.newborn.at6.totalContributed)}</td><td>{usd(results.newborn.at4.endingBalance)}</td><td>{usd(results.newborn.at6.endingBalance)}</td></tr>
+      <tr><th scope="row">2: 2018 child, Dell + $100/month + employer</th><td>{usd(results.sibling.at6.totalContributed)}</td><td>{usd(results.sibling.at4.endingBalance)}</td><td>{usd(results.sibling.at6.endingBalance)}</td></tr>
+      <tr><th scope="row">3: 2023 child, $3,200/year from family</th><td>{usd(results.grandparents.at6.totalContributed)}</td><td>{usd(results.grandparents.at4.endingBalance)}</td><td>{usd(results.grandparents.at6.endingBalance)}</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="lessons">What the examples show</h2>
+  <ul>
+    <li><strong>Start early.</strong> The same dollar deposited at birth has roughly twice as many years to compound as one deposited at age eight.</li>
+    <li><strong>Don’t miss the pilot election.</strong> For eligible children born 2025–2028, the $1,000 is free money, but only if someone requests it.</li>
+    <li><strong>Claim and activate first.</strong> Family, grandparent, and employer money can’t arrive until the account is ready.</li>
+    <li><strong>Mind the shared limit.</strong> Parents, grandparents, and employers all count toward one $5,000 limit per child per year.</li>
+    <li><strong>Returns are uncertain.</strong> The 4% and 6% cases show how much the assumption matters. Neither is a promise.</li>
+  </ul>
+  <p>Try your own numbers in the <a href="/tools/trump-account-growth-calculator/">growth calculator</a>. These examples are independent education, not investment, tax, or legal advice.</p>
+  <NextSteps heading="Run your own scenario." links={[
+    { title: 'Trump Account growth calculator', description: 'Change contributions, returns, and dates.', href: '/tools/trump-account-growth-calculator/' },
+    { title: 'Trump Account glossary', description: 'The terms behind these examples.', href: '/guides/trump-account-glossary/' }
+  ]} />
+</ArticleLayout>
