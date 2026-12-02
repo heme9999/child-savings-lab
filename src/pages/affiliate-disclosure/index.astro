@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { siteContact } from '../../data/site';
 ---
 <ArticleLayout title="Affiliate disclosure" description="Child Savings Lab’s current monetization status and the standards that will apply before any affiliate relationship is introduced.">
   <h2>Current status</h2>
@@ -7,4 +8,22 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
   <h2>If that changes</h2>
   <p>Affiliate relationships will be added only after the specific program permits promotion and the product can be evaluated with verifiable information. A clear FTC-style disclosure will appear near affected links.</p>
   <p>Compensation will not determine rankings. Fees, eligibility, investment choices, restrictions, and material conflicts will be sourced and compared consistently.</p>
+  <h2>Advertising</h2>
+  <p>Child Savings Lab participates in Google AdSense. When ads appear, Google selects them automatically; we do not choose individual advertisers, and advertisers do not review, approve, or pay for any guide, comparison, or calculator result. Ads are labeled by Google and kept separate from tool inputs and results. Cookie and opt-out details are in our <a href="/privacy/">privacy policy</a>.</p>
+  <h2>How we keep content independent</h2>
+  <ul>
+    <li>Rankings, comparisons, and calculator assumptions are set before any commercial relationship is considered and do not change based on advertising.</li>
+    <li>We do not accept payment for placement, reviews, or links.</li>
+    <li>Every factual claim points to a primary source with a verification date, listed in the <a href="/sources/">source library</a>.</li>
+    <li>Corrections follow our <a href="/editorial-policy/">editorial policy</a>, whether the error helps or hurts any provider.</li>
+  </ul>
+  <h2>If affiliate links are added</h2>
+  <ul>
+    <li>A disclosure will appear before the first affiliate link on the page, not only in the footer.</li>
+    <li>Affected links will be marked, and the page will say whether we may earn a commission.</li>
+    <li>A commission will never change an eligibility result, a calculator output, or the order of options in a comparison.</li>
+    <li>This page will list each active affiliate relationship by name and the date it began.</li>
+  </ul>
+  <h2>Questions</h2>
+  <p>Email <a href={siteContact.emailHref}>{siteContact.email}</a> if you believe a page doesn’t meet these standards.</p>
 </ArticleLayout>
