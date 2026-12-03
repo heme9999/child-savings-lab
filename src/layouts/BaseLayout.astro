@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { siteContact, siteVerification } from '../data/site';
+import { siteAnalytics, siteContact, siteVerification } from '../data/site';
 import PrimaryNavigation from '../components/PrimaryNavigation.astro';
 import { pageSchema, websiteSchema, socialCardForPath } from '../lib/seo';
 
@@ -30,6 +30,8 @@ const socialImage = new URL(socialCard.path, site);
     <meta name="theme-color" content="#123a3a" />
     {Astro.url.pathname === '/' && <meta name="google-site-verification" content={siteVerification.google} />}
     <meta name="google-adsense-account" content={siteVerification.adsenseAccount} />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteAnalytics.ga4MeasurementId}`}></script>
+    <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(siteAnalytics.ga4MeasurementId)});`} />
     <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteVerification.adsenseAccount}`} crossorigin="anonymous"></script>
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />

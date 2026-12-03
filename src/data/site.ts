@@ -10,6 +10,12 @@ export const siteVerification = {
   adsenseAccount: 'ca-pub-5365178989588106'
 } as const;
 
+// Google Analytics 4 web stream "Child Savings Lab" (property childsavingslab.com).
+// Form-interaction events are turned off in GA so calculator use is not sent as form events.
+export const siteAnalytics = {
+  ga4MeasurementId: 'G-N9EH3BD3FS'
+} as const;
+
 // The publication's real author. Keep this to facts the author has supplied; no invented credentials.
 export const siteAuthor = {
   name: 'Peter',
