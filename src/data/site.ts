@@ -1,6 +1,6 @@
 export const siteContact = {
-  email: 'mayday0064@gmail.com',
-  emailHref: 'mailto:mayday0064@gmail.com'
+  email: 'hello@childsavingslab.com',
+  emailHref: 'mailto:hello@childsavingslab.com'
 } as const;
 
 // Public ownership proof, not an API key or tracking identifier. Keep on future deployments.

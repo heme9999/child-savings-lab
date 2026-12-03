@@ -188,7 +188,7 @@ for (const [name, html] of [['eligibility', eligibilityHtml], ['growth', growthH
   if (!/<button[^>]+type="submit"[^>]+disabled/.test(html) || !html.includes('<noscript>')) failures.push(`${name}: local calculator must remain safe without JavaScript`);
 }
 for (const route of ['/contact/', '/privacy/', '/terms/', '/about/']) {
-  if (!readFileSync(routeFile(route), 'utf8').includes('mailto:mayday0064@gmail.com')) failures.push(`${route}: missing publisher contact`);
+  if (!readFileSync(routeFile(route), 'utf8').includes('mailto:hello@childsavingslab.com')) failures.push(`${route}: missing publisher contact`);
 }
 
 if (failures.length) {
