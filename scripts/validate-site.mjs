@@ -14,6 +14,7 @@ const requiredRoutes = [
   '/guides/trump-account-claim-troubleshooting/',
   '/guides/trump-account-family-examples/',
   '/guides/trump-account-timeline/',
+  '/changelog/',
   '/tools/',
   '/tools/trump-account-eligibility-checker/',
   '/tools/trump-account-growth-calculator/',
