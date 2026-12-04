@@ -8,6 +8,19 @@ import ToolHero from '../../../components/ToolHero.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 import ToolExplainer from '../../../components/ToolExplainer.astro';
 import { CALCULATION_VERSION } from '../../../lib/calculators/growth';
+const faqs = [
+  { title: 'Is the $1,000 pilot amount included by default?', text: 'No. Turning it on adds a starting-balance assumption at the projection start. It does not confirm eligibility, an election, receipt of money, or a government payment date.' },
+  { title: 'Why can the contribution cutoff differ from the target date?', text: 'The model separates the statutory growth-period end from the selected projection target. A younger target can shorten the contribution schedule; a later target does not add post-growth-period IRA contributions. Both dates appear in the result.' },
+  { title: 'How are partial calendar years handled?', text: 'The limit check adds the family and employer deposits actually scheduled in each calendar year. It does not assume twelve monthly deposits in a partial year or know what other contributors already deposited.' },
+  { title: 'Are fees, taxes, and inflation all included?', text: 'The selected fund-expense and account-fee assumptions are included. Taxes, inflation, withdrawals, tracking error, market sequence, and partial months are not modeled. The result is a nominal, hypothetical illustration.' },
+  { title: 'Why did the previous result disappear?', text: 'Changing an input hides the old result and disables printing until you update the projection. Blank numeric fields must be completed, including an explicit zero where appropriate.' },
+  { title: 'Can I use this as a 529 calculator?', text: 'No. This tool uses the Trump Account model and contribution schedule. The account comparison and 529 guide explain other account types; this is not a 529 projection or a ranking of providers.' }
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.title, acceptedAnswer: { '@type': 'Answer', text: faq.text } }))
+};
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
@@ -20,6 +33,7 @@ const schema = {
 ---
 <BaseLayout title="Trump Account Growth Calculator" description="Model family and employer contributions, the $1,000 pilot amount, fees, and multiple hypothetical return scenarios." verifiedAt={CALCULATION_VERSION}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <div class="shell"><Breadcrumbs items={[{label:'Home',href:'/'},{label:'Tools',href:'/tools/'},{label:'Growth calculator'}]} /></div>
   <ToolHero title="Trump Account growth calculator" description="Explore contributions, returns, and fees. An illustration—not a forecast." date={CALCULATION_VERSION} dateLabel="Calculation version" />
   <div class="shell">
@@ -37,14 +51,7 @@ const schema = {
         { title: 'No account access', text: 'Inputs stay in this browser. No signup, account number, SSN, or connection to a financial provider is needed.' }
       ]}
       useCase="Use it to explore a household contribution idea, compare fee assumptions, or prepare questions for a trustee or adviser. It does not calculate tax bills, remaining legal contribution capacity, or a personalized investment recommendation."
-      questions={[
-        { title: 'Is the $1,000 pilot amount included by default?', text: 'No. Turning it on adds a starting-balance assumption at the projection start. It does not confirm eligibility, an election, receipt of money, or a government payment date.' },
-        { title: 'Why can the contribution cutoff differ from the target date?', text: 'The model separates the statutory growth-period end from the selected projection target. A younger target can shorten the contribution schedule; a later target does not add post-growth-period IRA contributions. Both dates appear in the result.' },
-        { title: 'How are partial calendar years handled?', text: 'The limit check adds the family and employer deposits actually scheduled in each calendar year. It does not assume twelve monthly deposits in a partial year or know what other contributors already deposited.' },
-        { title: 'Are fees, taxes, and inflation all included?', text: 'The selected fund-expense and account-fee assumptions are included. Taxes, inflation, withdrawals, tracking error, market sequence, and partial months are not modeled. The result is a nominal, hypothetical illustration.' },
-        { title: 'Why did the previous result disappear?', text: 'Changing an input hides the old result and disables printing until you update the projection. Blank numeric fields must be completed, including an explicit zero where appropriate.' },
-        { title: 'Can I use this as a 529 calculator?', text: 'No. This tool uses the Trump Account model and contribution schedule. The account comparison and 529 guide explain other account types; this is not a 529 projection or a ranking of providers.' }
-      ]}
+      questions={faqs}
     />
     <NextSteps heading="A balance is one part of the picture." links={[
       { title: 'Compare the account rules', description: 'Explore purpose, ownership, and withdrawal differences.', href: '/guides/child-savings-account-comparison/' },
@@ -60,6 +67,21 @@ const schema = {
       <p>Headline balances are rounded to whole dollars for readability. Report assumptions preserve the numeric precision used in the calculation, including small fee rates such as 0.004%, so the inputs can be reproduced.</p>
       <p>Limit checks sum the family and employer deposits actually scheduled in each calendar year, including partial years. They do not assess earlier or outside deposits, or future inflation-indexed limits. The modeled contribution cutoff may precede the statutory growth-period end when a younger target age is selected. The chart and annual table reconcile to the same month-end calculation.</p>
       <p>The “fee impact” compares the same cash flows with and without both fee assumptions. The 0.10% ceiling applies to the eligible investment fund; separate trustee or intermediary fees require their own analysis. Partial months, taxes, inflation, tracking error, market sequence, actual deposit timing, and withdrawals are not modeled.</p>
+      <h3 id="rules-reference">Rules reference used by this calculator</h3>
+      <div class="rules-reference">
+        <table class="rules-table">
+          <caption>Trump Account dollar limits and dates behind the model (2026–2027)</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Amount or date</th><th scope="col">How the calculator uses it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aggregate annual limit (family, individual, and Section 128 employer contributions combined)</th><td data-label="Amount or date"><a href="https://www.irs.gov/instructions/i4547">$5,000 per child per year</a>; cost-of-living adjustments begin after 2027</td><td data-label="How the calculator uses it">Scheduled family and employer deposits are added for each calendar year and checked against $5,000.</td></tr>
+            <tr><th scope="row">Employer sub-limit (Section 128)</th><td data-label="Amount or date"><a href="https://www.irs.gov/irb/2025-52_IRB">$2,500 per employee per year</a>, counted inside the $5,000 total, not added to it</td><td data-label="How the calculator uses it">An employer amount above $2,500 a year is flagged, and employer deposits count toward the same $5,000 check as family deposits.</td></tr>
+            <tr><th scope="row">Federal pilot contribution</th><td data-label="Amount or date"><a href="https://www.irs.gov/trumpaccounts">$1,000, one time</a>, for eligible U.S. citizens born January 1, 2025 through December 31, 2028 with an approved election</td><td data-label="How the calculator uses it">Optional starting balance, off by default. It is outside the $5,000 limit, so it is not included in the limit check.</td></tr>
+            <tr><th scope="row">Eligible investment fund fees and expenses</th><td data-label="Amount or date"><a href="https://uscode.house.gov/us/usc/119-136/t26/s530A/">0.10% per year maximum</a> (Section 530A)</td><td data-label="How the calculator uses it">The fund-expense field accepts 0% through 0.10% and defaults to 0.10%. Separate trustee or intermediary fees go in the account-fee field.</td></tr>
+            <tr><th scope="row">End of the growth period</th><td data-label="Amount or date">December 31 of the calendar year the child turns 17</td><td data-label="How the calculator uses it">Last date the model schedules contributions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The $1,000 pilot amount does not use up any of the $5,000 annual limit. For example, $2,500 from an employer, $2,500 from family, and the $1,000 pilot can all enter the account in the same year. See <a href="/contributions/trump-account-contribution-limits/">contribution limits</a> for more examples.</p>
       <SourceLinks ids={['TREASURY-TD-10056','IRS-PROPOSED-INVESTMENTS-2026','IRS-REV-PROC-2026-25']} />
     </div>
   </section>

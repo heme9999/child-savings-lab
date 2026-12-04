@@ -341,3 +341,12 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   .page-hero { padding: 0 0 1rem; }
   .next-steps { display: none; }
 }
+.rules-table caption { text-align: left; padding-bottom: .6rem; }
+.rules-table th[scope="row"] { width: 30%; }
+@media (max-width: 640px) {
+  .rules-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rules-table, .rules-table caption, .rules-table tbody, .rules-table tr, .rules-table th, .rules-table th[scope="row"], .rules-table td { display: block; width: auto; }
+  .rules-table tr { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .article-body .rules-table th, .article-body .rules-table td { padding: .2rem 0; border-bottom: 0; }
+  .rules-table td::before { content: attr(data-label); display: block; margin-top: .45rem; font-size: .78rem; font-weight: 800; color: var(--deep); }
+}
