@@ -258,6 +258,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .site-footer p, .site-footer h2, .site-footer a { color: #e5efeb; }
 .site-footer h2 { margin: 0 0 .8rem; font-size: 1rem; }
 .site-footer a:not(.brand) { display: block; margin: .35rem 0; font-size: .9rem; }
+.footer-link-button { padding: 0; border: 0; background: none; color: #e5efeb; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+.footer-link-button:not([hidden]) { display: block; margin: .35rem 0; }
 .site-footer a:active { color: var(--gold); }
 .footer-brand { color: white; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.15); color: #a9c0ba; font-size: .78rem; }

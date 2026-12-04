@@ -11,6 +11,7 @@
 .home-text-link { display: inline-flex; gap: .75rem; align-items: center; min-height: 46px; font-size: .92rem; font-weight: 750; text-decoration: none; }
 .home-text-link:active { text-decoration: underline; }
 .home-hero-copy .hero-actions { gap: .8rem 1.4rem; }
+.hero-new-tab-note { margin: .7rem 0 0; color: var(--ink-soft); font-size: .78rem; }
 .home-hero-reassurance { display: flex; gap: .5rem; margin: 1.1rem 0 2.8rem; font-size: .8rem; }
 .home-hero-reassurance > span { color: var(--olive); font-weight: 800; }
 .home-hero-footnote { display: grid; grid-template-columns: 28px 1fr; gap: .8rem; color: var(--ink-soft); font-size: .79rem; line-height: 1.6; }

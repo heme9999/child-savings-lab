@@ -86,6 +86,7 @@ const socialImage = new URL(socialCard.path, site);
           <a href="/changelog/">What changed</a>
           <a href="/affiliate-disclosure/">Affiliate disclosure</a>
           <a href="/privacy/">Privacy</a>
+          <button type="button" class="footer-link-button" data-cookie-settings hidden>Cookie Settings</button>
         </div>
         <div>
           <h2>About this site</h2>
@@ -98,9 +99,23 @@ const socialImage = new URL(socialCard.path, site);
       </div>
       <div class="shell footer-bottom">
         <span>© {new Date().getUTCFullYear()} Child Savings Lab.</span>
-        <span>Each page shows its own “Last verified” date. Most recent source check: December 2, 2026 · Educational information only.</span>
+        <span>Each page shows its own “Last verified” date. Most recent source check: December 4, 2026 · Educational information only.</span>
       </div>
     </footer>
+    <script is:inline>
+      // Shown only where Google's consent platform reports that GDPR applies (EEA, UK, Switzerland).
+      (function () {
+        var button = document.querySelector('[data-cookie-settings]');
+        if (!button) return;
+        window.googlefc = window.googlefc || {};
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+        window.googlefc.callbackQueue.push({ CONSENT_DATA_READY: function () {
+          if (typeof window.__tcfapi !== 'function') return;
+          window.__tcfapi('getTCData', 2, function (data, success) { if (success && data && data.gdprApplies) button.hidden = false; });
+        } });
+        button.addEventListener('click', function () { if (window.googlefc.showRevocationMessage) window.googlefc.showRevocationMessage(); });
+      })();
+    </script>
     <script>
       import { enhanceMobileNavigation } from '../lib/mobile-navigation';
       document.querySelectorAll<HTMLDetailsElement>('[data-mobile-navigation]').forEach(enhanceMobileNavigation);
