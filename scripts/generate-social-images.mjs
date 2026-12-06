@@ -1,4 +1,4 @@
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 // Code-native artwork, not a stock photo or a claimed investment performance chart.
@@ -14,14 +14,18 @@ function escape(value) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+// The coin-and-sprout mark from public/brand, nested at the old badge's position.
+const markSource = await readFile('public/brand/childsavingslab-mark.svg', 'utf8');
+const markBody = markSource.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/, '').replace(/<!--[\s\S]*?-->/g, '');
+const brandMark = `<svg x="70" y="60" width="68" height="68" viewBox="0 0 240 240">${markBody}</svg>`;
+
 await mkdir('public/social', { recursive: true });
 for (const card of cards) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
     <rect width="1200" height="630" fill="#f7f3e8"/>
     <rect x="40" y="36" width="1120" height="558" rx="28" fill="#fffefa" stroke="#cad8d0" stroke-width="2"/>
     <g font-family="Arial, sans-serif">
-      <rect x="76" y="66" width="56" height="56" rx="17" fill="#123a3a"/>
-      <text x="104" y="103" text-anchor="middle" font-size="22" font-weight="700" fill="#f3c969">CS</text>
+      ${brandMark}
       <text x="150" y="105" font-size="32" font-weight="700" fill="#123a3a">Child Savings Lab</text>
       <text x="76" y="185" font-size="18" letter-spacing="2" font-weight="700" fill="#467267">${escape(card.label)}</text>
       ${card.lines.map((line, index) => `<text x="72" y="${277 + index * 82}" font-size="68" font-weight="700" letter-spacing="-2" fill="#123a3a">${escape(line)}</text>`).join('')}

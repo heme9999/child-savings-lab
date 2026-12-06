@@ -42,7 +42,8 @@ a:active, summary:active { color: #0b6b61; }
 .header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--deep); font-weight: 800; text-decoration: none; letter-spacing: -.02em; }
 .site-header .brand { min-height: 44px; }
-.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px 11px 17px 11px; background: var(--deep); color: var(--gold); font-size: .78rem; letter-spacing: .06em; }
+.brand-mark { display: block; flex-shrink: 0; width: 36px; height: 36px; }
+.footer-brand .brand-mark { box-sizing: border-box; padding: 4px; border-radius: 11px; background: var(--cream); }
 nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
 nav a { font-size: .91rem; font-weight: 650; text-decoration: none; }
 .primary-navigation { gap: .25rem; }
