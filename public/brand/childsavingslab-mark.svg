@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Child Savings Lab logo">
+  <title>Child Savings Lab — coin and sprout mark</title>
+  <!-- Coin + sprout. Palette from the site: forest green #123A3A, olive #245848, gold #F3C969, rim gold #D9A441, mint #8CC5A7. -->
+  <path d="M 113 100 C 112 70, 115 50, 120 38 C 125 50, 128 70, 127 100 C 124 105, 116 105, 113 100 Z" fill="#8CC5A7"/>
+  <path d="M 117 66 C 88 34, 52 26, 34 34 C 42 66, 78 80, 117 66 Z" fill="#245848"/>
+  <path d="M 123 66 C 152 34, 188 26, 206 34 C 198 66, 162 80, 123 66 Z" fill="#245848"/>
+  <path d="M 120 10 C 131 22, 131 32, 120 38 C 109 32, 109 22, 120 10 Z" fill="#123A3A"/>
+  <circle cx="120" cy="168" r="72" fill="#D9A441"/>
+  <circle cx="120" cy="168" r="60" fill="#F3C969"/>
+  <circle cx="120" cy="168" r="50" fill="none" stroke="#D9A441" stroke-width="3" opacity="0.55"/>
+  <path d="M 78 138 A 60 60 0 0 1 108 112" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+</svg>
