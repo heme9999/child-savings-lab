@@ -1,0 +1,86 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+const ch2 = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch2-filling-out-fafsa-form';
+const ch3 = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility';
+const ch3Next = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility';
+const rows = [
+  { label: '529 designated for the student (parent- or student-owned)', cells: ['Yes, as a parent investment', 'Parent assets (12% conversion, see below)', 'No, if spent on qualified education expenses'] },
+  { label: '529 a parent holds for a sibling', cells: ['No', 'Not counted', 'Not applicable'] },
+  { label: '529 owned by a grandparent or other relative', cells: ['Not on the form (grandparents are not FAFSA contributors)', 'Not counted on the FAFSA', 'Not addressed in the handbook text we read'] },
+  { label: 'UGMA / UTMA (not a 529)', cells: ['Yes, as the student’s asset', 'Student assets (20%)', 'Interest, dividends, and gains can raise the student’s income'] },
+  { label: 'Roth IRA, including a custodial Roth', cells: ['No; retirement plans are excluded', 'Not counted', 'Distributions do count as income'] },
+  { label: 'ABLE account', cells: ['No; explicitly excluded', 'Not counted', 'Not counted as an asset'] },
+  { label: 'Trump Account', cells: ['No FSA guidance found as of December 8, 2026', 'Unconfirmed', 'Distributions are generally restricted before 18'] }
+];
+---
+<ArticleLayout title="How Child Savings Accounts Affect FAFSA (2026–27)" description="How 529 plans, UGMA/UTMA accounts, custodial Roth IRAs, ABLE accounts, and Trump Accounts are treated on the FAFSA, based on the 2026–27 Federal Student Aid Handbook." verifiedAt="2026-12-08" effective="2026–27 and 2027–28 FAFSA award years" sourceIds={['FSA-AVG-2026-27-CH2','FSA-AVG-2026-27-CH3','FSA-AVG-2027-28-CH3','ED-FAFSA-2026-27']} summary={[
+  'On the FAFSA, who owns an account and whom it is for matter as much as the account type.',
+  'A 529 for the student counts as a parent asset; UGMA/UTMA money counts as the student’s asset, which weighs far more.',
+  'Retirement accounts and ABLE accounts are excluded. We found no FAFSA guidance on Trump Accounts yet.'
+]} contents={[
+  { id: 'at-a-glance', label: 'Account-by-account summary' }, { id: 'how-sai-works', label: 'How assets affect the SAI' },
+  { id: 'exempt', label: 'When assets are not reported at all' }, { id: 'by-owner', label: '529 plans by owner' },
+  { id: 'other-accounts', label: 'UGMA/UTMA, Roth IRAs, and ABLE' }, { id: 'trump', label: 'Trump Accounts' },
+  { id: 'css', label: 'The CSS Profile is different' }, { id: 'faq', label: 'Common questions' }
+]}>
+  <h2 id="at-a-glance">Account-by-account summary</h2>
+  <p>This table follows the <a href={ch2}>2026–27 FSA Handbook, Application and Verification Guide, chapter 2</a>, for dependent undergraduate students. Independent students and private colleges using their own formulas are different.</p>
+  <ComparisonTable caption="FAFSA treatment of child savings accounts, dependent students, 2026–27" columns={['Account', 'Reported as a FAFSA asset?', 'How it is assessed', 'Do withdrawals count as income?']} rows={rows} />
+
+  <h2 id="how-sai-works">How assets affect the SAI</h2>
+  <p>The FAFSA produces a <strong>Student Aid Index (SAI)</strong>. A higher SAI generally means less need-based aid. Per the <a href={ch3}>handbook’s SAI chapter</a>, for a dependent student:</p>
+  <ul>
+    <li><strong>Parent assets:</strong> after an asset protection allowance, the parents’ discretionary net worth is multiplied by a <strong>12%</strong> conversion rate. That amount is added to parent income, which is then assessed at rates from 22% to 47%. So each reportable parent dollar raises the SAI by at most about 5.6 cents (12% × 47%).</li>
+    <li><strong>Student assets:</strong> the student’s net worth is multiplied by <strong>20%</strong>, with no allowance.</li>
+  </ul>
+  <p><strong>Illustration with $20,000 saved:</strong> in a 529 for the student, at most about $1,128 is added to the SAI. In a UGMA/UTMA account in the student’s name, $4,000 is added. In an ABLE account, nothing is added. Real aid depends on income, family size, the college’s cost, and its own policies; this is arithmetic, not an aid estimate.</p>
+
+  <h2 id="exempt">When assets are not reported at all</h2>
+  <p>Many families skip the asset questions entirely. For 2026–27, the <a href={ch3}>handbook</a> exempts a dependent student from asset reporting if:</p>
+  <ul>
+    <li>the student qualifies for a Maximum Pell Grant; or</li>
+    <li>the parents’ 2024 combined AGI is less than $60,000, they do not file Schedule A, B, D, E, F, or H, and they either do not file Schedule C or report Schedule C net business income of not more than a $10,000 loss or gain; or</li>
+    <li>the student or a parent received a benefit under a means-tested federal program during the 2024 or 2025 calendar year.</li>
+  </ul>
+  <p>The exemption does not apply if the parents live outside the U.S. or do not file taxes, with some exceptions. For 2027–28, the <a href={ch3Next}>same tests</a> use 2025 AGI and benefits received during 2025 or 2026.</p>
+
+  <h2 id="by-owner">529 plans by owner</h2>
+  <ul>
+    <li><strong>For the student:</strong> the handbook says an account “is reported as a parental investment if the account is designated for the dependent student.” Report its value on the day you sign the FAFSA. Withdrawals spent on qualified education expenses are tax-free, so they do not show up in later AGI.</li>
+    <li><strong>For a sibling:</strong> “accounts designated for other children in the family are not included.” Report only 529s for the student filling out that FAFSA.</li>
+    <li><strong>Owned by a grandparent or other relative:</strong> the FAFSA asks for the student’s and the contributors’ assets. A grandparent is not a FAFSA contributor, so a grandparent-owned 529 is not on the form, and the handbook notes that a student who is the beneficiary but not the owner does not report it as a student asset. The handbook text we read does not address withdrawals from a grandparent’s 529. Ask the college how it treats them.</li>
+    <li><strong>Divorced or separated parents:</strong> the parent on the FAFSA is the one who provided more than 50% of the student’s financial support. If neither did, it is the parent with the greater income and assets. A 529 held by the other parent is not on that parent’s FAFSA.</li>
+  </ul>
+
+  <h2 id="other-accounts">UGMA/UTMA, Roth IRAs, and ABLE</h2>
+  <ul>
+    <li><strong>UGMA and UTMA:</strong> the handbook says a custodial account “counts as the minor’s asset on the FAFSA form, not the asset of the custodian.” Its interest, dividends, and gains can also raise the student’s income. Moving it into a custodial 529 can change how it is reported, but selling investments to do so can create taxable gains first. See the <a href="/guides/ugma-utma-custodial-accounts/#financial-aid">UGMA/UTMA guide</a>.</li>
+    <li><strong>Roth IRAs:</strong> retirement plans, including noneducation IRAs, are excluded from assets, “but distributions do count as income.” A Roth withdrawal during college can affect a later FAFSA. See the <a href="/guides/custodial-roth-ira-for-kids/#aid-and-control">custodial Roth IRA guide</a>.</li>
+    <li><strong>ABLE accounts:</strong> “its value does not count as an asset on the FAFSA form.” See the <a href="/guides/able-accounts-for-children/">ABLE guide</a>.</li>
+  </ul>
+
+  <h2 id="trump">Trump Accounts</h2>
+  <p>We found no FAFSA guidance naming Trump Accounts or Section 530A in the 2026–27 Application and Verification Guide or the 2027–28 SAI chapter, checked December 8, 2026. A Trump Account is an individual retirement account with special rules during its growth period, and retirement plans are excluded from FAFSA assets. That does not settle the question; Federal Student Aid has not said how these accounts are reported. Check StudentAid.gov for the award year before filing, and see the <a href="/compare/trump-account-vs-529/">Trump Account vs. 529 comparison</a>.</p>
+
+  <h2 id="css">The CSS Profile is different</h2>
+  <p>Some private colleges and scholarship programs also use the CSS Profile, run by the College Board, for their own grants. Schools using it can set their own formulas and may ask about 529s for siblings, a non-custodial parent’s finances, home equity, or support from grandparents. Check each school’s financial aid pages and its net price calculator early.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Does a 529 ruin financial aid?</h3>
+  <p>Usually not. A 529 for the student is a parent asset, assessed lightly compared with income and with student-owned assets. The same money in a parent’s ordinary savings would be a parent asset too, without the 529’s tax benefits.</p>
+  <h3>When is the asset snapshot taken?</h3>
+  <p>On the day the FAFSA is signed. Income comes from two years earlier: 2024 tax information for 2026–27, and 2025 for 2027–28.</p>
+  <h3>Can we move UGMA/UTMA money back to a parent account?</h3>
+  <p>No. A UGMA or UTMA deposit is an irrevocable gift to the child. The custodian must use it for the child’s benefit and cannot take it back.</p>
+  <h3>Is this advice for my family?</h3>
+  <p>No. This guide explains federal FAFSA rules as checked on December 8, 2026. It is not personalized financial aid, legal, or tax advice.</p>
+
+  <NextSteps heading="Keep exploring." links={[
+    { title: 'Compare five account types', description: 'Purpose, control, and trade-offs side by side.', href: '/guides/child-savings-account-comparison/' },
+    { title: '529 to Roth IRA rollover rules', description: 'What to do with leftover 529 money.', href: '/guides/529-to-roth-ira-rollover-rules/' },
+    { title: 'UGMA and UTMA custodial accounts', description: 'Ownership, the kiddie tax, and financial aid.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: 'Gift tax and grandparent savings', description: '2026 and 2027 limits and 529 superfunding.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

@@ -1,0 +1,95 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+const giftFaq = 'https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes';
+const i709 = 'https://www.irs.gov/instructions/i709';
+const ir2027 = 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts';
+const limitRows = [
+  { label: 'Annual exclusion (per giver, per child)', cells: ['$19,000', '$20,000', 'No gift tax return needed for present-interest gifts at or below this amount, unless another rule applies'] },
+  { label: 'Married couple, gift splitting', cells: ['$38,000', '$40,000', 'If one spouse gives the whole amount, splitting requires Form 709 even when no tax is due'] },
+  { label: '529 five-year election, one giver', cells: ['$95,000', '$100,000', 'Elected on Form 709, Schedule A, line B, for the year of the contribution'] },
+  { label: 'Tuition paid directly to the school', cells: ['No dollar limit', 'No dollar limit', 'Tuition only, paid straight to the institution; separate from the annual exclusion'] },
+  { label: 'Basic exclusion amount (per person)', cells: ['$15,000,000', '$15,480,000', 'Taxable gifts above the annual exclusion use this up before any gift tax is owed'] }
+];
+const accountRows = [
+  { label: 'Grandparent-owned 529', cells: ['Yes, and the five-year election is available', 'No federal annual cap; each plan sets a total balance limit', 'Grandparent keeps control as owner. See the FAFSA guide for aid effects.'] },
+  { label: 'Parent-owned 529 (grandparent gives)', cells: ['Yes, and the five-year election is available', 'Plan balance limit', 'Parent controls the account. Some states give a deduction only to the owner.'] },
+  { label: 'UGMA / UTMA', cells: ['Yes; no five-year election', 'No federal contribution cap', 'Irrevocable gift; the child takes control at the state transfer age. Investment income can face the kiddie tax above $2,700 in 2026.'] },
+  { label: 'Custodial Roth IRA', cells: ['Yes', 'Lesser of $7,500 or the child’s taxable compensation (2026 and 2027)', 'The child must have real earned income.'] },
+  { label: 'Trump Account', cells: ['Under conditions in Revenue Procedure 2026-25', '$5,000 a year shared by family and employer contributions (2026–2027)', 'Coordinate with the parents so combined deposits stay within the limit.'] }
+];
+---
+<ArticleLayout title="Gift Tax and Grandparent Savings for Kids, 2026–27" description="The 2026 ($19,000) and 2027 ($20,000) gift tax exclusions, 529 five-year superfunding, direct tuition payments, Form 709, and how gifts work in each child account." verifiedAt="2026-12-08" effective="2026 and 2027 federal gift tax rules" sourceIds={['IRS-GIFT-TAX-FAQ','IRS-FORM-709-INSTRUCTIONS','IRS-IR-2026-133','IRS-REV-PROC-2026-25']} summary={[
+  'In 2026, each person can give up to $19,000 to each child without filing a gift tax return. In 2027 that rises to $20,000.',
+  'Giving more usually means filing Form 709, not paying tax. The excess reduces the giver’s $15 million lifetime amount ($15.48 million in 2027).',
+  'Two rules let families move more for education: the 529 five-year election and tuition paid directly to a school.'
+]} contents={[
+  { id: 'at-a-glance', label: '2026 and 2027 limits at a glance' }, { id: 'how-it-works', label: 'Annual exclusion and lifetime amount' },
+  { id: 'superfunding', label: '529 five-year superfunding' }, { id: 'tuition', label: 'Paying tuition directly' },
+  { id: 'accounts', label: 'Gifts across child accounts' }, { id: 'checks', label: 'Checks before a large gift' },
+  { id: 'faq', label: 'Common questions' }
+]}>
+  <h2 id="at-a-glance">2026 and 2027 limits at a glance</h2>
+  <ComparisonTable caption="Federal gift tax figures, 2026 and 2027" columns={['Rule', '2026', '2027', 'Filing note']} rows={limitRows} />
+  <p>Sources: the <a href={giftFaq}>IRS gift tax FAQ</a> for 2026, and <a href={ir2027}>IR-2026-133</a> (November 5, 2026) for 2027. The 529 figures are five times the annual exclusion, as the <a href={i709}>Form 709 instructions</a> describe.</p>
+
+  <h2 id="how-it-works">Annual exclusion and lifetime amount</h2>
+  <p>Gift tax rules apply to the <strong>giver</strong>, not the child. Two thresholds matter:</p>
+  <ul>
+    <li><strong>The annual exclusion</strong> applies per giver, per recipient, per calendar year. In 2026, two grandparents can each give $19,000 to each of three grandchildren, $114,000 in total, without a gift tax return. In 2027 the same plan allows $120,000. Unused exclusion does not carry over to the next year.</li>
+    <li><strong>The lifetime amount</strong> (the basic exclusion amount) absorbs taxable gifts above the annual exclusion. If one grandparent gives a child $25,000 in 2026, $19,000 is covered by the exclusion and the other $6,000 is reported on Form 709. It reduces the grandparent’s $15 million lifetime amount. Gift tax is paid only after lifetime taxable gifts pass that amount.</li>
+  </ul>
+  <div class="callout"><strong>Gift splitting needs a return.</strong> If one spouse writes a $38,000 check in 2026 and the couple wants it treated as half from each, they must file Form 709 to split the gift, “regardless of their amount,” per the <a href={i709}>instructions</a>. A married couple cannot file a joint gift tax return; each spouse files separately.</div>
+
+  <h2 id="superfunding">529 five-year superfunding</h2>
+  <p>A 529 contribution is a gift to the beneficiary, even though the giver can keep control as the account owner. A special rule lets a giver put in up to five years of annual exclusions at once and elect to spread the gift evenly over five calendar years:</p>
+  <ul>
+    <li><strong>In 2026:</strong> up to $95,000 per giver ($190,000 for a married couple), treated as $19,000 a year for 2026 through 2030.</li>
+    <li><strong>In 2027:</strong> up to $100,000 per giver ($200,000 for a couple), treated as $20,000 a year for 2027 through 2031.</li>
+  </ul>
+  <p>Rules families often miss:</p>
+  <ol>
+    <li><strong>The election is made on Form 709.</strong> Check the box on line B of Schedule A for the year of the contribution. Anything above five times the exclusion is a gift in the first year.</li>
+    <li><strong>Other gifts to the same child share the exclusion.</strong> A $95,000 superfund in 2026 uses all of that giver’s exclusion for that child through 2030. Birthday money or UTMA deposits on top of it would be reportable, apart from the increase in later years when the exclusion rises.</li>
+    <li><strong>Timing around January 1, 2027.</strong> Because the exclusion rises to $20,000 in 2027, a superfund made in January 2027 can be $5,000 larger per giver than one made in December 2026. Check the plan’s balance limit and processing cut-off before deciding.</li>
+    <li><strong>Estate effects.</strong> If the giver dies during the five-year period, part of the gift can come back into the estate. Ask an estate planner how this applies before making a large election.</li>
+  </ol>
+
+  <h2 id="tuition">Paying tuition directly</h2>
+  <p>Tuition paid <strong>directly to the school</strong> is excluded from gift tax, on top of the annual exclusion. It covers K–12 private schools and colleges. The <a href={i709}>Form 709 instructions</a> are specific:</p>
+  <ul>
+    <li>The payment must go directly to the qualifying educational organization, and it must be for tuition.</li>
+    <li>Books, supplies, and room and board do not qualify. Money given to the parent or student to pay the school is a regular gift.</li>
+    <li>Contributions to a 529 plan do not qualify for this exclusion; they use the annual exclusion instead.</li>
+  </ul>
+  <p>Medical expenses paid directly to the care provider are excluded the same way.</p>
+
+  <h2 id="accounts">Gifts across child accounts</h2>
+  <ComparisonTable caption="How a grandparent’s gift works in each account" columns={['Account', 'Annual exclusion?', 'Contribution cap', 'Control and trade-offs']} rows={accountRows} />
+  <p>For Trump Accounts, <a href="/contributions/trump-account-contribution-limits/#other-accounts">Revenue Procedure 2026-25</a> provides a limited safe harbor: qualifying cash contributions by an individual are treated as completed gifts eligible for the annual exclusion, subject to conditions about the donor’s other gifts and filing circumstances. It does not remove every filing requirement. The child’s account must also be claimed and ready to receive contributions.</p>
+
+  <h2 id="checks">Checks before a large gift</h2>
+  <ul>
+    <li><strong>State 529 deductions.</strong> Some states give a deduction or credit to any resident who contributes to the state’s plan. Others limit it to the account owner. Check before choosing a parent-owned or grandparent-owned 529.</li>
+    <li><strong>Long-term care planning.</strong> Completed gifts, including 529 contributions and UTMA deposits, can affect Medicaid eligibility for long-term care if the giver applies within the look-back period. Talk to an elder-law attorney first.</li>
+    <li><strong>Generation-skipping transfer tax.</strong> Large gifts to grandchildren can involve GST reporting on Form 709. Gifts within the annual exclusion are usually simpler, but larger transfers deserve review by a CPA or estate attorney.</li>
+  </ul>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Does my grandchild owe income tax on a gift?</h3>
+  <p>No. Gifts are not income to the person who receives them. Earnings after the gift, inside a taxable UTMA account, can be taxed to the child under the kiddie tax rules. See the <a href="/guides/ugma-utma-custodial-accounts/">UGMA/UTMA guide</a>.</p>
+  <h3>Can a grandparent contribute to a grandchild’s Trump Account?</h3>
+  <p>Yes, once the account can receive contributions. All family and employer deposits share the $5,000 annual limit for 2026 and 2027, so coordinate with the parents. See the <a href="/contributions/trump-account-contribution-limits/">contribution limits guide</a>.</p>
+  <h3>Do I file Form 709 if I put $15,000 in a 529 and pay $25,000 of tuition directly in 2026?</h3>
+  <p>Generally no, if you made no other gifts to that grandchild in 2026 and are not splitting gifts with a spouse. The $15,000 is under the $19,000 exclusion, and tuition paid directly to the school is excluded. Confirm your own facts with a tax preparer.</p>
+  <h3>Is this advice for my family?</h3>
+  <p>No. This guide summarizes federal gift tax rules for 2026 and 2027 as checked on December 8, 2026. It is not personalized tax, legal, estate, or Medicaid planning advice.</p>
+
+  <NextSteps heading="Keep exploring." links={[
+    { title: 'How child savings accounts affect FAFSA', description: 'Why who owns the account matters for financial aid.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: '529 to Roth IRA rollover rules', description: 'Moving leftover 529 money into the beneficiary’s Roth IRA.', href: '/guides/529-to-roth-ira-rollover-rules/' },
+    { title: 'Trump Account contribution limits', description: 'The shared $5,000 limit and the gift-tax safe harbor.', href: '/contributions/trump-account-contribution-limits/' },
+    { title: 'Custodial Roth IRA for kids', description: 'The earned-income rule and the 2026 limit.', href: '/guides/custodial-roth-ira-for-kids/' }
+  ]} />
+</ArticleLayout>
