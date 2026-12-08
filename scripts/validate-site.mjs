@@ -10,6 +10,7 @@ const requiredRoutes = [
   '/guides/529-plans/',
   '/guides/ugma-utma-custodial-accounts/',
   '/guides/custodial-roth-ira-for-kids/',
+  '/guides/able-accounts-for-children/',
   '/guides/trump-account-glossary/',
   '/guides/trump-account-claim-troubleshooting/',
   '/guides/trump-account-family-examples/',
