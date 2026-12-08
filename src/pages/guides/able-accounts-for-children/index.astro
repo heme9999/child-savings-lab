@@ -1,0 +1,95 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+const irsAble = 'https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities';
+const ssaAble = 'https://secure.ssa.gov/poms.nsf/lnx/0501130740';
+---
+<ArticleLayout title="ABLE Accounts for Children: 2026 Limits and SSI" description="How an ABLE account works for a child with a disability: the new age-46 onset rule, the 2026 $20,000 contribution limit, qualified expenses, and the SSI $100,000 rule." verifiedAt="2026-12-08" effective="2026 federal rules; state programs add their own terms" sourceIds={['IRS-ABLE-OVERVIEW','SSA-POMS-ABLE']} summary={[
+  'An ABLE account is a tax-advantaged account for a person whose disability began before age 46 (before age 26 until 2026).',
+  'For 2026, total contributions from everyone are generally limited to $20,000 for the year.',
+  'For SSI, up to $100,000 in the account is not counted as a resource. If the excess is the only problem, a higher balance suspends SSI without ending Medicaid.'
+]} contents={[
+  { id: 'what-it-is', label: 'What an ABLE account is' }, { id: 'eligibility', label: 'Who qualifies in 2026' },
+  { id: 'limits', label: '2026 contribution limits' }, { id: 'expenses', label: 'Qualified disability expenses' },
+  { id: 'ssi-medicaid', label: 'SSI and Medicaid' }, { id: 'scenario', label: 'A worked example' },
+  { id: 'death', label: 'What happens to the money at death' }, { id: 'compare', label: 'How it fits with other accounts' },
+  { id: 'faq', label: 'Common questions' }
+]}>
+  <h2 id="what-it-is">What an ABLE account is</h2>
+  <p>An ABLE account is a savings account for a person with a disability, run by a state program. Earnings grow tax-free, and withdrawals for qualified disability expenses are not taxed. The child is the designated beneficiary and owns the account. For a minor, a parent or another authorized adult usually opens and manages it; each state program sets out who can act for the child.</p>
+  <p>The bigger reason families use ABLE is benefits protection. Money in an ordinary savings account can push a child over the low resource limit for Supplemental Security Income (SSI). Money in an ABLE account is treated differently, as explained below. The <a href={irsAble}>IRS ABLE overview</a> covers the tax rules; the Social Security Administration’s operations manual, <a href={ssaAble}>POMS SI 01130.740</a>, covers SSI.</p>
+  <p>A beneficiary is limited to one ABLE account. A second account that is closed within 90 days of opening is not counted against SSI, but plan on one account and check before opening in a new state.</p>
+
+  <h2 id="eligibility">Who qualifies in 2026</h2>
+  <p>Starting in 2026, the blindness or disability must have begun <strong>before age 46</strong>. Before January 1, 2026, the limit was before age 26. The IRS says the SECURE 2.0 Act made this change. For children, the onset age is almost never the question; the qualifying route is.</p>
+  <p>Under POMS SI 01130.740, a person can qualify by:</p>
+  <ul>
+    <li>receiving SSI, or being in SSI suspense status;</li>
+    <li>receiving Social Security disability benefits, such as disability insurance, childhood disability benefits, or disabled widow(er)’s benefits; or</li>
+    <li>a disability certification: a statement that the person has a physical or mental impairment resulting in marked and severe functional limitations, backed by a diagnosis signed by a physician.</li>
+  </ul>
+  <p>So a child who does not receive SSI can still qualify through a certification. The state program explains how to submit it and which records to keep.</p>
+
+  <h2 id="limits">2026 contribution limits</h2>
+  <p>For 2026, total annual contributions to an ABLE account are generally limited to <strong>$20,000</strong>, up from $19,000 in 2025 (<a href={irsAble}>IRS</a>). That is one limit for the account, not per contributor. Parents, grandparents, friends, and a rollover from a 529 plan all count toward the same $20,000.</p>
+  <ul>
+    <li><strong>No separate federal lifetime cap.</strong> State programs set a maximum account balance.</li>
+    <li><strong>529 rollovers.</strong> Money can be rolled from a 529 plan into the ABLE account of the same beneficiary or a family member. The rollover counts toward the year’s $20,000 limit.</li>
+    <li><strong>Working beneficiaries (ABLE to Work).</strong> A beneficiary with a job may add more, up to the lesser of their compensation for the year or the one-person federal poverty line amount. This does not apply if the employer contributed to their workplace retirement plan that year. It mainly matters for older teens and adults.</li>
+    <li><strong>Saver’s credit.</strong> A beneficiary who contributes may qualify for the federal saver’s credit. Beginning in 2027, the maximum contribution counted for it rises from $2,000 to $2,100, according to the IRS.</li>
+  </ul>
+  <div class="callout"><strong>Different number from the gift tax exclusion.</strong> The 2026 ABLE limit ($20,000) is no longer the same figure as the annual gift tax exclusion. Use the ABLE figure when planning deposits to this account.</div>
+
+  <h2 id="expenses">Qualified disability expenses</h2>
+  <p>Qualified disability expenses are broad. POMS lists, among others: education, housing, transportation, employment training and support, assistive technology, personal support services, health, prevention and wellness, financial management, legal fees, ABLE account oversight, funeral and burial, and basic living expenses. The list is described as including, but not limited to, these categories.</p>
+  <p>Keep receipts that link each withdrawal to an expense. A withdrawal for an expense that does not qualify can be taxed on the earnings portion and may carry an additional tax.</p>
+
+  <h2 id="ssi-medicaid">SSI and Medicaid</h2>
+  <p>This is where ABLE differs most from a regular savings account. Per <a href={ssaAble}>POMS SI 01130.740</a>:</p>
+  <ul>
+    <li><strong>The first $100,000 is not counted.</strong> Up to and including $100,000 of the account balance is excluded from SSI resources.</li>
+    <li><strong>Contributions are not the child’s income.</strong> Gifts into the account are excluded from the beneficiary’s income. Distributions are not counted as income either.</li>
+    <li><strong>Above $100,000, SSI is suspended, not ended.</strong> If the excess is the only reason the person is over the resource limit, SSI payments are suspended without a time limit, and the person keeps Medicaid eligibility. If other resources also push the person over the limit, the outcome is different, and Medicaid can be lost.</li>
+    <li><strong>Housing money must be spent in the month.</strong> A distribution for housing (rent, mortgage, property tax, utilities) or a non-qualified expense that is still held the following month counts as a resource. Other qualified expenses are treated differently, so time housing withdrawals carefully.</li>
+  </ul>
+  <p>Using the child’s own income to fund the account does not make that income disappear for SSI purposes. State Medicaid rules can add their own details. Talk to the state ABLE program or a benefits planner before large deposits or withdrawals.</p>
+
+  <h2 id="scenario">A worked example</h2>
+  <p>A fictional 9-year-old, Maya, receives SSI. Her family opens an ABLE account in January 2026.</p>
+  <ul>
+    <li>Her parents deposit $500 a month ($6,000 for the year). Her grandparents add $10,000 in June. The total, $16,000, is under the 2026 limit of $20,000. The grandparents could add up to $4,000 more in 2026, not $20,000 each.</li>
+    <li>The $16,000 is excluded from SSI resources because the balance is under $100,000. The same money in a regular savings account in Maya’s name would count.</li>
+    <li>In September the family withdraws $1,200 for a communication device. That is assistive technology, a qualified expense.</li>
+    <li>In November they withdraw $900 for Maya’s share of the rent but do not pay it until December. Because the money was still held the next month, it counts as a resource for December.</li>
+  </ul>
+  <p>This is an illustration with made-up figures, not a prediction or advice for any family.</p>
+
+  <h2 id="death">What happens to the money at death</h2>
+  <p>When the beneficiary dies, POMS says funds remaining after outstanding qualified disability expenses are paid must be used to reimburse the state for Medicaid benefits received. Families weighing an ABLE account against a special needs trust often look at this rule closely. A special needs attorney can explain the trade-offs in your state.</p>
+
+  <h2 id="compare">How it fits with other accounts</h2>
+  <ul>
+    <li><strong>529 plan:</strong> Built for education and owned by an adult. A 529 balance can be rolled into ABLE within the annual limit. See the <a href="/guides/529-plans/">529 plan guide</a>.</li>
+    <li><strong>UGMA/UTMA account:</strong> Belongs to the child and can count as a resource for SSI. See the <a href="/guides/ugma-utma-custodial-accounts/">custodial account guide</a>.</li>
+    <li><strong>Trump Account:</strong> A separate federal account for children with its own contribution limits. See <a href="/trump-accounts/">how Trump Accounts work</a>.</li>
+  </ul>
+  <p>For a side-by-side view, see the <a href="/guides/child-savings-account-comparison/">five-account comparison</a>.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Does my child need to receive SSI to open an ABLE account?</h3>
+  <p>No. A child can also qualify through Social Security disability benefits or a disability certification backed by a physician-signed diagnosis.</p>
+  <h3>Can we use another state’s ABLE program?</h3>
+  <p>Many state programs accept out-of-state beneficiaries, but fees, investment options, and state tax benefits differ. Check the program’s own terms.</p>
+  <h3>Can grandparents each give $20,000 to the account?</h3>
+  <p>No. The $20,000 is the total for the account in 2026 from everyone combined, plus any ABLE to Work amount the beneficiary adds from their own pay.</p>
+  <h3>Is this advice for my family?</h3>
+  <p>No. This guide explains federal rules as checked on December 8, 2026. It is not personalized tax, legal, or benefits advice.</p>
+
+  <p>This is independent education, not a provider ranking or account-opening service. No state program or provider pays for placement in this guide.</p>
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'Compare five account types', description: 'See ABLE next to 529s, UTMA accounts, custodial Roth IRAs, and Trump Accounts.', href: '/guides/child-savings-account-comparison/' },
+    { title: '529 plans: a parent’s starting guide', description: 'Education savings that can later roll into ABLE within the annual limit.', href: '/guides/529-plans/' },
+    { title: 'UGMA and UTMA accounts', description: 'Child-owned accounts and how they differ for benefits.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: 'Trump Accounts', description: 'How the federal child account works and who can claim it.', href: '/trump-accounts/' }
+  ]} />
+</ArticleLayout>

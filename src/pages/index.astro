@@ -3,10 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SavingsPreview from '../components/SavingsPreview.astro';
 import GoalIllustration from '../components/GoalIllustration.astro';
 import '../styles/home.css';
-import ClaimSnapshot from '../components/ClaimSnapshot.astro';
-import ClaimBenefits from '../components/ClaimBenefits.astro';
 import TrumpRuleNote from '../components/TrumpRuleNote.astro';
-import { portal } from '../data/claim-sources';
+import { portal, treasuryEnrollment } from '../data/claim-sources';
 ---
 <BaseLayout title="How to Claim Your Child’s Trump Account"description="Step-by-step help claiming your child’s Trump Account: who qualifies, the official steps, and what to check if a deposit is missing. Free tools, no signup.">
   <div class="home-page">
@@ -30,9 +28,13 @@ import { portal } from '../data/claim-sources';
     </section>
 
     <div class="shell section">
-      <h2>What we know about account claims</h2>
-      <ClaimSnapshot />
-      <ClaimBenefits />
+      <h2>What claiming can unlock, at a glance</h2>
+      <ul class="overview-cards" aria-label="Announced Trump Account benefits">
+        <li><h3>$1,000 federal pilot</h3><p>For U.S. citizen children born 2025 through 2028. A parent must make a separate pilot election; Treasury cannot make it for you.</p></li>
+        <li><h3>$250 Dell contribution</h3><p>For children born 2016 through 2024 in qualifying ZIP codes. The program funds it; check the official account record for the deposit.</p></li>
+        <li><h3>SpaceX share pledge</h3><p>Announced November 25, 2026. Who qualifies and how shares transfer are not yet confirmed.</p></li>
+      </ul>
+      <p><a href={treasuryEnrollment}>Treasury enrolled about 60 million children automatically</a> on October 1, 2026, but early reports suggest only a small share of those accounts have been claimed. <a href="/trump-accounts/#claim-benefits">See full eligibility rules, dates and sources</a>.</p>
       <TrumpRuleNote />
       <p class="result-help"><strong>What changed November 27, 2026.</strong> Added a direct route to the government portal and clarified the separate eligibility and timing of announced benefits. <a href="/changelog/">See every update</a>.</p>
     </div>
@@ -81,7 +83,7 @@ import { portal } from '../data/claim-sources';
           <div role="listitem"><span class="goal-map-symbol" aria-hidden="true">02</span><span><strong>Long-term child investing</strong><small><a href="/trump-accounts/">Understand Trump Account restrictions →</a></small></span></div>
           <div role="listitem"><span class="goal-map-symbol" aria-hidden="true">03</span><span><strong>A flexible gift to a child</strong><small><a href="/guides/child-savings-account-comparison/#custodial-accounts">Learn UGMA/UTMA ownership trade-offs →</a></small></span></div>
           <div role="listitem"><span class="goal-map-symbol" aria-hidden="true">04</span><span><strong>Retirement with earned income</strong><small><a href="/guides/child-savings-account-comparison/#custodial-roth-ira">Understand Custodial Roth IRAs →</a></small></span></div>
-          <div role="listitem"><span class="goal-map-symbol" aria-hidden="true">05</span><span><strong>Disability-related expenses</strong><small><a href="/guides/child-savings-account-comparison/#able-accounts">Explore ABLE eligibility and qualified uses →</a></small></span></div>
+          <div role="listitem"><span class="goal-map-symbol" aria-hidden="true">05</span><span><strong>Disability-related expenses</strong><small><a href="/guides/able-accounts-for-children/">Read the ABLE account guide →</a></small></span></div>
         </div>
       </div>
     </section>
@@ -118,7 +120,7 @@ import { portal } from '../data/claim-sources';
         <p>Begin with a monthly contribution you want to explore, choose an assumed annual return, and inspect the dates. The homepage example uses a fictional child and a fixed schedule; it is not a prediction for your household. In the <a href="/tools/trump-account-growth-calculator/">full growth calculator</a>, you can change the starting balance, employer deposits, one-time gift assumptions, and fees, then read the yearly table or print the assumptions with the result.</p>
         <p>Compare scenarios using the same dates and deposit schedule. A larger hypothetical balance may reflect more deposits rather than a better outcome. Read the contribution total, modeled growth, and fee impact separately. The illustration excludes taxes, inflation, withdrawals, and changing market returns. Neither the $1,000 pilot amount nor any investment gain is guaranteed by a result shown here. Our <a href="/methodology/#worked-examples">worked examples and methodology</a> explain what can be reproduced and what the model leaves out.</p>
         <p>For account selection, return to the purpose of the money. Education, an irrevocable gift, and retirement saving are different questions. The <a href="/guides/child-savings-account-comparison/">five-account reading guide</a> compares purposes and control, while the <a href="/tools/">tools directory</a> explains the two interactive tools. This publication helps you prepare better questions; it does not open accounts, choose investments, or provide personalized tax, legal, investment, or benefits advice.</p>
-        <p>More guides: <a href="/guides/trump-account-claim-troubleshooting/">fix a Trump Account claim problem</a>, the <a href="/guides/trump-account-glossary/">Trump Account glossary</a>, a <a href="/guides/trump-account-timeline/">dated timeline of key events</a>, <a href="/guides/trump-account-family-examples/">three example families</a>, <a href="/guides/ugma-utma-custodial-accounts/">UGMA and UTMA custodial accounts</a>, and the <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA for kids</a>.</p>
+        <p>More guides: <a href="/guides/trump-account-claim-troubleshooting/">fix a Trump Account claim problem</a>, the <a href="/guides/trump-account-glossary/">Trump Account glossary</a>, a <a href="/guides/trump-account-timeline/">dated timeline of key events</a>, <a href="/guides/trump-account-family-examples/">three example families</a>, <a href="/guides/ugma-utma-custodial-accounts/">UGMA and UTMA custodial accounts</a>, the <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA for kids</a>, and <a href="/guides/able-accounts-for-children/">ABLE accounts for children with disabilities</a>.</p>
         <p class="result-help">Account and pilot summary checked <time datetime="2026-11-27">November 27, 2026</time> against IRS.gov. Software versions and the review dates of individual sources are listed separately.</p>
       </div>
     </section>

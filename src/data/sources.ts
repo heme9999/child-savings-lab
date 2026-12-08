@@ -140,8 +140,15 @@ export const sources: SourceRecord[] = [
     id: 'IRS-ABLE-OVERVIEW', title: 'ABLE Accounts — Tax Benefit for People With Disabilities',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities',
-    publishedAt: 'Not specified here; contains historical examples', verifiedAt: '2026-10-10', effectiveFrom: 'Check current tax-year and program rules',
-    status: 'official overview', note: 'Source for the account purpose and qualified-disability-expense tax treatment, not for current annual dollar limits or disability-onset-age thresholds.'
+    publishedAt: 'Page last reviewed November 17, 2026', verifiedAt: '2026-12-08', effectiveFrom: 'Tax year 2026 rules',
+    status: 'official overview', note: 'Age-46 onset rule beginning in 2026, the $20,000 2026 annual contribution limit, ABLE to Work contributions, 529 rollovers, and the saver’s credit.'
+  },
+  {
+    id: 'SSA-POMS-ABLE', title: 'POMS SI 01130.740 — Achieving a Better Life Experience (ABLE) Accounts',
+    publisher: 'Social Security Administration',
+    url: 'https://secure.ssa.gov/poms.nsf/lnx/0501130740',
+    publishedAt: 'TN 135 (04-26), effective February 26, 2026', verifiedAt: '2026-12-08', effectiveFrom: '2026-02-26',
+    status: 'official guidance', note: 'SSI treatment: $100,000 resource exclusion, suspension above it with continued Medicaid, housing distributions, qualifying routes, qualified disability expenses, one-account rule, and Medicaid reimbursement at death.'
   },
   {
     id: 'FINRA-CUSTODIAL', title: 'Saving for College: UGMA and UTMA Custodial Accounts',
