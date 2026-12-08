@@ -1,0 +1,84 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+const p970 = 'https://www.irs.gov/publications/p970';
+const p590a = 'https://www.irs.gov/publications/p590a';
+const i1099q = 'https://www.irs.gov/instructions/i1099q';
+const ir2027 = 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500';
+const rows = [
+  { label: 'Lifetime cap', cells: ['$35,000 per beneficiary, across all such rollovers', 'Publication 590-A; Form 5498 instructions'] },
+  { label: 'Yearly cap', cells: ['The Roth IRA annual limit ($7,500 in 2026 and 2027), reduced by any other IRA contributions that year', 'Publication 970; IR-2026-136'] },
+  { label: 'Whose Roth IRA', cells: ['The 529 beneficiary’s own Roth IRA', 'IRC section 529(c)(3)(E)'] },
+  { label: '15-year rule', cells: ['The 529 account has been open for more than 15 years', 'Publication 970'] },
+  { label: '5-year rule', cells: ['Contributions made in the last 5 years, and their earnings, cannot be rolled over', 'Publication 970'] },
+  { label: 'How it moves', cells: ['A direct trustee-to-trustee transfer only', 'Publication 970'] },
+  { label: 'Income (MAGI) limit', cells: ['Not addressed in the IRS publications we checked; ask the Roth IRA provider', 'Publication 590-A'] }
+];
+---
+<ArticleLayout title="529 to Roth IRA Rollover Rules for 2026 and 2027" description="How to roll unused 529 money into the beneficiary’s Roth IRA: the $35,000 lifetime cap, the $7,500 yearly limit, the 15-year and 5-year rules, and state tax caveats." verifiedAt="2026-12-08" effective="2026 and 2027 federal limits; state tax rules vary" sourceIds={['IRS-PUB-970','IRS-PUB-590-A','IRS-IR-2026-136','IRS-1099-Q-INSTRUCTIONS']} summary={[
+  'Unused 529 money can move into the beneficiary’s own Roth IRA without federal tax, up to $35,000 over the beneficiary’s lifetime.',
+  'Each year’s rollover is limited by the Roth IRA annual limit ($7,500 in 2026 and 2027), minus other IRA contributions, and by the beneficiary’s earned income.',
+  'The 529 must have been open more than 15 years, and money contributed in the last 5 years cannot be moved.'
+]} contents={[
+  { id: 'at-a-glance', label: 'The federal rules at a glance' }, { id: 'whose-ira', label: 'Whose Roth IRA receives it' },
+  { id: 'limits', label: 'Yearly limits and the $35,000 cap' }, { id: 'fifteen-years', label: 'The 15-year rule' },
+  { id: 'five-years', label: 'The 5-year contribution rule' }, { id: 'reporting', label: 'Tax forms and state taxes' },
+  { id: 'alternatives', label: 'Other options for leftover 529 money' }, { id: 'faq', label: 'Common questions' }
+]}>
+  <h2 id="at-a-glance">The federal rules at a glance</h2>
+  <p>The SECURE 2.0 Act added this option for distributions made after 2023. <a href={p970}>Publication 970</a> puts it simply: “you can roll over limited amounts from long-term QTPs to Roth IRAs.” The limits are below.</p>
+  <ComparisonTable caption="Federal 529-to-Roth IRA rollover requirements" columns={['Requirement', 'Rule', 'IRS source']} rows={rows} />
+
+  <h2 id="whose-ira">Whose Roth IRA receives it</h2>
+  <p>The receiving Roth IRA must belong to the 529 plan’s designated beneficiary, not to the parent or grandparent who owns the 529. If the beneficiary does not have a Roth IRA, one is opened in their name first.</p>
+  <p>The money must move as a <strong>direct trustee-to-trustee transfer</strong> from the 529 plan to the Roth IRA provider. A regular 529 withdrawal that you later deposit into a Roth IRA does not count as this kind of rollover.</p>
+
+  <h2 id="limits">Yearly limits and the $35,000 cap</h2>
+  <p>The $35,000 cannot move in one year. Each year, three ceilings apply:</p>
+  <ol>
+    <li><strong>The Roth IRA annual limit.</strong> It is $7,500 for 2026 and stays $7,500 for 2027, according to <a href={ir2027}>IR-2026-136</a>. The age-50 catch-up of $1,100 rarely matters for a 529 beneficiary.</li>
+    <li><strong>Other IRA contributions that year.</strong> The rollover shares the annual limit with any traditional or Roth IRA contributions for the beneficiary. If a young adult already put $2,500 into a Roth IRA for 2026, only $5,000 of 529 money can roll over for 2026.</li>
+    <li><strong>Earned income.</strong> The IRS says the rollover is subject to the Roth IRA annual contribution limit. For Roth IRAs, that limit is the lesser of the dollar amount or the person’s taxable compensation, such as wages or self-employment income. Plan on the beneficiary having earned income at least equal to the rollover, and confirm with the provider. See the <a href="/guides/custodial-roth-ira-for-kids/#earned-income">earned-income rule</a>.</li>
+  </ol>
+  <p><strong>Income limits.</strong> Regular Roth IRA contributions phase out at higher incomes. The IRS sections on 529 rollovers in <a href={p590a}>Publication 590-A</a> and the Form 5498 instructions do not say whether that phase-out applies to these rollovers. Ask the Roth IRA provider how it treats them before assuming either way.</p>
+  <p><strong>Illustration.</strong> If the annual limit stayed at $7,500, the beneficiary earned at least that each year, and made no other IRA contributions, reaching $35,000 would take five years: four rollovers of $7,500 and one of $5,000. Future limits can change; this is arithmetic, not a forecast.</p>
+
+  <h2 id="fifteen-years">The 15-year rule</h2>
+  <p>The 529 account must have been open for more than 15 years. <a href={p970}>Publication 970</a> states the rule but does not say how the period is measured when something about the account changes.</p>
+  <div class="callout"><strong>Unresolved as of December 8, 2026.</strong> We found no IRS statement on whether changing the beneficiary, or moving the account to another state’s plan, restarts the 15-year period. Publication 970 says a beneficiary change has no income tax consequences when the new beneficiary is a family member, but it does not address the 15-year clock. If a beneficiary change is part of your plan, ask a tax professional rather than assuming the original opening date carries over.</div>
+
+  <h2 id="five-years">The 5-year contribution rule</h2>
+  <p>Only money contributed <strong>more than 5 years before</strong> the rollover, plus the earnings on it, can move. Contributions from the last 5 years and their earnings stay behind. Keep statements showing the date and amount of every deposit so you can show which dollars qualify.</p>
+
+  <h2 id="reporting">Tax forms and state taxes</h2>
+  <ul>
+    <li><strong>Form 1099-Q</strong> from the 529 plan reports the distribution. Per the <a href={i1099q}>instructions</a>, the plan checks box 4b “if the distribution was made directly (trustee-to-trustee transfer) from a QTP to a Roth IRA.”</li>
+    <li><strong>Form 5498</strong> from the Roth IRA provider reports the amount received.</li>
+  </ul>
+  <p><strong>Check your state first.</strong> Federal law treats a qualifying rollover as tax-free, but states decide for themselves. In a state that does not follow the federal rule, the rollover can be taxed on the earnings portion, and earlier state deductions or credits for 529 contributions can be taken back. Read your plan’s disclosure statement or your state revenue department’s guidance.</p>
+
+  <h2 id="alternatives">Other options for leftover 529 money</h2>
+  <ul>
+    <li><strong>Change the beneficiary</strong> to another family member, such as a sibling, for their education.</li>
+    <li><strong>Repay student loans.</strong> <a href={p970}>Publication 970</a> allows no more than $10,000 for the beneficiary’s qualified student loans. A separate $10,000 can go to each sibling’s loans; those amounts count against the sibling’s limit.</li>
+    <li><strong>Use the scholarship exception.</strong> If the beneficiary received a tax-free scholarship, a withdrawal up to that amount avoids the additional 10% tax. The earnings portion is still subject to income tax.</li>
+  </ul>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Can a parent roll a child’s 529 into the parent’s own Roth IRA?</h3>
+  <p>Not while the child is the beneficiary. The Roth IRA must belong to the beneficiary. Changing the beneficiary to the parent raises the unresolved 15-year question above.</p>
+  <h3>Does a rollover skip the Roth IRA’s own withdrawal rules?</h3>
+  <p>No. Once in the Roth IRA, the money follows Roth IRA distribution rules. Tax-free withdrawal of earnings generally needs a five-year holding period and age 59½ or another qualifying event. See IRS Publication 590-B.</p>
+  <h3>Can a rollover in early 2027 count for 2026?</h3>
+  <p>It can. <a href={p590a}>Publication 590-A</a> gives this example: a distribution made after December 31, 2025, and before April 15, 2026, rolled over by April 15, 2026, and designated for 2025, is reported as a Roth IRA contribution for 2025. The same pattern would apply to 2026 and early 2027. Both the 529 plan and the Roth IRA provider need to process it in time and code it for the right year, so start well before April.</p>
+  <h3>Is this advice for my family?</h3>
+  <p>No. This guide summarizes federal rules as checked on December 8, 2026, and flags where IRS guidance or state rules are unsettled. It is not personalized tax, legal, or investment advice.</p>
+
+  <NextSteps heading="Keep exploring." links={[
+    { title: '529 plans: a parent’s starting guide', description: 'Ownership, costs, and questions to ask a plan.', href: '/guides/529-plans/' },
+    { title: 'Custodial Roth IRA for kids', description: 'The earned-income rule and the 2026 limit.', href: '/guides/custodial-roth-ira-for-kids/' },
+    { title: 'How child savings accounts affect FAFSA', description: 'Why who owns the account matters for aid.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: 'Gift tax and grandparent savings', description: '2026 and 2027 limits and 529 superfunding.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

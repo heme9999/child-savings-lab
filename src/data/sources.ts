@@ -219,6 +219,69 @@ export const sources: SourceRecord[] = [
     url: 'https://studentaid.gov/sites/default/files/2026-27-fafsa-form.pdf',
     publishedAt: '2026–27 award year form', verifiedAt: '2026-12-02', effectiveFrom: '2026–27 award year',
     status: 'official guidance', note: 'Used only for how UGMA/UTMA accounts owned by the student are reported as student assets and the exclusion where the student is custodian but not owner. Checked from the form’s published text; check the current award year before relying on it.'
+  },
+  {
+    id: 'IRS-PUB-970', title: 'Publication 970 (2025), Tax Benefits for Education',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/publications/p970',
+    publishedAt: '2025 edition', verifiedAt: '2026-12-08', effectiveFrom: 'Tax year 2025 text; check the current edition',
+    status: 'official guidance', note: '529 (QTP) rollovers to Roth IRAs: 15-year account rule, 5-year contribution rule, direct trustee-to-trustee transfer, annual-limit interaction; $10,000 student-loan limit and sibling rule; scholarship exception.'
+  },
+  {
+    id: 'IRS-PUB-590-A', title: 'Publication 590-A (2025), Contributions to Individual Retirement Arrangements',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/publications/p590a',
+    publishedAt: '2025 edition', verifiedAt: '2026-12-08', effectiveFrom: 'Tax year 2025 text; check the current edition',
+    status: 'official guidance', note: 'Section on qualified tuition program rollovers to a Roth IRA: $35,000 lifetime limit, annual-limit cap, and prior-year designation of rollovers made by April 15.'
+  },
+  {
+    id: 'IRS-1099-Q-INSTRUCTIONS', title: 'Instructions for Form 1099-Q (04/2025)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/instructions/i1099q',
+    publishedAt: 'Revised April 2025; page updated 2026-04-30', verifiedAt: '2026-12-08', effectiveFrom: 'Current revision',
+    status: 'form instructions', note: 'Box 4b reports a direct trustee-to-trustee transfer from a QTP to a Roth IRA. Form 5498 Box 10 reporting is in the 2026 Instructions for Forms 1099-R and 5498.'
+  },
+  {
+    id: 'IRS-IR-2026-136', title: '401(k) Limit Increases to $25,500 for 2027, IRA Limit Remains $7,500 (IR-2026-136)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500',
+    publishedAt: '2026-11-12', verifiedAt: '2026-12-08', effectiveFrom: '2027 tax year',
+    status: 'official guidance', note: '2027 IRA contribution limit stays $7,500; age-50 IRA catch-up stays $1,100. Underlying guidance is Notice 2026-66.'
+  },
+  {
+    id: 'IRS-IR-2026-133', title: 'IRS Releases Tax Inflation Adjustments for Tax Year 2027 (IR-2026-133)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts',
+    publishedAt: '2026-11-05', verifiedAt: '2026-12-08', effectiveFrom: '2027 tax year',
+    status: 'official guidance', note: '2027 annual gift exclusion of $20,000 (up from $19,000) and basic exclusion amount of $15,480,000 (up from $15,000,000). Underlying guidance is Revenue Procedure 2026-35.'
+  },
+  {
+    id: 'IRS-FORM-709-INSTRUCTIONS', title: 'Instructions for Form 709 (2025)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/instructions/i709',
+    publishedAt: '2025 instructions', verifiedAt: '2026-12-08', effectiveFrom: 'Tax year 2025 text; check the current edition',
+    status: 'form instructions', note: 'Gift splitting requires a return; no joint returns; direct tuition and medical exclusions; 529 contributions do not qualify for the educational exclusion; five-year 529 election on Schedule A, line B.'
+  },
+  {
+    id: 'FSA-AVG-2026-27-CH2', title: '2026–27 FSA Handbook, Application and Verification Guide, Ch. 2: Filling Out the FAFSA Form',
+    publisher: 'U.S. Department of Education, Federal Student Aid',
+    url: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch2-filling-out-fafsa-form',
+    publishedAt: '2026–27 award year', verifiedAt: '2026-12-08', effectiveFrom: '2026–27 award year',
+    status: 'official guidance', note: 'Asset reporting: 529s designated for the student are parental investments; siblings’ 529s excluded; UGMA/UTMA are the minor’s asset; retirement plans and ABLE accounts excluded; asset values as of the signing date; contributor rules for divorced parents.'
+  },
+  {
+    id: 'FSA-AVG-2026-27-CH3', title: '2026–27 FSA Handbook, Application and Verification Guide, Ch. 3: Student Aid Index and Pell Grant Eligibility',
+    publisher: 'U.S. Department of Education, Federal Student Aid',
+    url: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility',
+    publishedAt: '2026–27 award year', verifiedAt: '2026-12-08', effectiveFrom: '2026–27 award year',
+    status: 'official guidance', note: 'SAI formula: 12% parent asset conversion, 22%–47% parent income rates, 20% student asset rate; exemptions from asset reporting.'
+  },
+  {
+    id: 'FSA-AVG-2027-28-CH3', title: '2027–28 FSA Handbook, Application and Verification Guide, Ch. 3: Student Aid Index and Pell Grant Eligibility',
+    publisher: 'U.S. Department of Education, Federal Student Aid',
+    url: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility',
+    publishedAt: '2027–28 award year', verifiedAt: '2026-12-08', effectiveFrom: '2027–28 award year',
+    status: 'official guidance', note: 'Same 12% and 20% asset rates; asset-reporting exemptions use 2025 AGI and benefits received in 2025 or 2026.'
   }
 ];
 
