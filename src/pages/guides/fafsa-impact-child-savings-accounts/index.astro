@@ -11,7 +11,7 @@ const rows = [
   { label: '529 owned by a grandparent or other relative', cells: ['Not on the form (grandparents are not FAFSA contributors)', 'Not counted on the FAFSA', 'Not addressed in the handbook text we read'] },
   { label: 'UGMA / UTMA (not a 529)', cells: ['Yes, as the student’s asset', 'Student assets (20%)', 'Interest, dividends, and gains can raise the student’s income'] },
   { label: 'Roth IRA, including a custodial Roth', cells: ['No; retirement plans are excluded', 'Not counted', 'Distributions do count as income'] },
-  { label: 'ABLE account', cells: ['No; explicitly excluded', 'Not counted', 'Not counted as an asset'] },
+  { label: 'ABLE account', cells: ['No; explicitly excluded', 'Not counted', 'No, if spent on qualified disability expenses'] },
   { label: 'Trump Account', cells: ['No FSA guidance found as of December 8, 2026', 'Unconfirmed', 'Distributions are generally restricted before 18'] }
 ];
 ---
@@ -77,7 +77,7 @@ const rows = [
   <h3>Is this advice for my family?</h3>
   <p>No. This guide explains federal FAFSA rules as checked on December 8, 2026. It is not personalized financial aid, legal, or tax advice.</p>
 
-  <NextSteps heading="Keep exploring." links={[
+  <NextSteps heading="Plan the next step." links={[
     { title: 'Compare five account types', description: 'Purpose, control, and trade-offs side by side.', href: '/guides/child-savings-account-comparison/' },
     { title: '529 to Roth IRA rollover rules', description: 'What to do with leftover 529 money.', href: '/guides/529-to-roth-ira-rollover-rules/' },
     { title: 'UGMA and UTMA custodial accounts', description: 'Ownership, the kiddie tax, and financial aid.', href: '/guides/ugma-utma-custodial-accounts/' },
