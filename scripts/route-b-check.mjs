@@ -59,7 +59,7 @@ function countBodyWords(doc) {
   const body = doc.querySelector('.article-body');
   if (!body) return 0;
   const clone = body.cloneNode(true);
-  for (const selector of ['.article-contents', '.next-steps', '.source-box', 'script', 'style', 'svg']) {
+  for (const selector of ['.article-contents', '.next-steps', '.source-box', '.comparison-mobile', 'script', 'style', 'svg']) {
     for (const el of clone.querySelectorAll(selector)) el.remove();
   }
   const text = (clone.textContent ?? '').replace(/\s+/g, ' ').trim();
