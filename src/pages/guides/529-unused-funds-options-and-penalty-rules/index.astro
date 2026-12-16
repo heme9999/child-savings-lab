@@ -3,15 +3,23 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ComparisonTable from '../../../components/ComparisonTable.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, comparison table,
-// worked $30,000 ($20,000 basis + $10,000 earnings) withdrawal example, and FAQ.
+const pub970 = 'https://www.irs.gov/publications/p970';
 const optionRows = [
-  { label: 'Change beneficiary to a family member', cells: ['No federal tax or 10% penalty', 'TODO: Pub 970 qualifying relatives list'] },
-  { label: 'Registered apprenticeships & credentials', cells: ['Tax-free qualified expense', 'TODO: DOL-registered apprenticeships & WIOA/WEAMS credential programs'] },
-  { label: 'Student-loan repayment', cells: ['Tax-free up to $10,000 lifetime', 'TODO: per beneficiary + separate $10,000 per sibling'] },
-  { label: 'Rollover to ABLE account', cells: ['Tax-free within ABLE annual limit', 'TODO: link /guides/able-accounts-for-children/'] },
-  { label: 'Rollover to beneficiary’s Roth IRA', cells: ['Tax-free up to $35,000 lifetime', 'TODO: link /guides/529-to-roth-ira-rollover-rules/'] },
-  { label: 'Scholarship / military academy / disability / death', cells: ['10% penalty waived; earnings still taxed (except death/disability rules)', 'TODO: pro-rata basis vs. earnings rule'] }
+  { label: 'Change beneficiary to a family member', cells: ['No income tax and no 10% additional tax', 'New beneficiary must be on the Publication 970 family list'] },
+  { label: 'Registered apprenticeship or credential program', cells: ['Tax-free qualified expense', 'DOL-registered apprenticeship, or a recognized postsecondary credential program'] },
+  { label: 'Student-loan repayment', cells: ['Tax-free qualified expense', '$10,000 lifetime per person; a separate $10,000 per sibling'] },
+  { label: 'Rollover to an ABLE account', cells: ['Tax-free rollover', 'Same beneficiary or a family member; counts toward the ABLE annual limit ($20,000 in 2026)'] },
+  { label: 'Rollover to the beneficiary’s Roth IRA', cells: ['Tax-free rollover', '$35,000 lifetime; 15-year account and 5-year contribution rules'] },
+  { label: 'Scholarship, military academy, disability, or death', cells: ['10% additional tax waived; earnings still taxed as ordinary income', 'Waiver limited to the scholarship or academy cost for those two exceptions'] },
+  { label: 'Ordinary non-qualified withdrawal', cells: ['Earnings taxed as ordinary income plus the 10% additional tax', 'Contributions (basis) come back tax-free'] }
+];
+const exampleRows = [
+  { label: 'Withdrawal', cells: ['$10,000', '$10,000'] },
+  { label: 'Return of contributions (2/3)', cells: ['$6,666.67, not taxed', '$6,666.67, not taxed'] },
+  { label: 'Earnings (1/3)', cells: ['$3,333.33, taxable', '$3,333.33, taxable'] },
+  { label: 'Income tax at an assumed 22%', cells: ['$733.33', '$733.33'] },
+  { label: '10% additional tax', cells: ['$333.33', '$0 (scholarship exception)'] },
+  { label: 'Total federal tax', cells: ['$1,066.67', '$733.33'] }
 ];
 ---
 <ArticleLayout
@@ -22,9 +30,9 @@ const optionRows = [
   effective="Federal QTP rules checked against IRS Publication 970; state tax recapture rules vary"
   sourceIds={['IRS-PUB-970', 'IRS-529-QA', 'IRS-1099-Q-INSTRUCTIONS', 'IRS-ABLE-OVERVIEW']}
   summary={[
-    'TODO: Unused 529 funds do not disappear—families can change the beneficiary, pay for apprenticeships/credentials, repay up to $10,000 of student loans, or roll over to ABLE or Roth IRA.',
-    'TODO: Scholarship and U.S. military academy exceptions waive only the 10% additional tax; the earnings share of the withdrawal is still taxed as ordinary income.',
-    'TODO: Every non-qualified withdrawal is split pro-rata between tax-free contributions (basis) and taxable earnings.'
+    'Leftover 529 money has several tax-free uses: a new beneficiary in the family, apprenticeships and credential programs, up to $10,000 of student loans, and rollovers to an ABLE account or the beneficiary’s Roth IRA.',
+    'The scholarship, military academy, disability, and death exceptions waive only the 10% additional tax. The earnings in the withdrawal are still taxed as ordinary income.',
+    'Every withdrawal is part contributions and part earnings, in proportion to the account. Only the earnings part can be taxed.'
   ]}
   contents={[
     { id: 'options-overview', label: 'Options for leftover 529 money at a glance' },
@@ -37,36 +45,69 @@ const optionRows = [
   ]}
 >
   <h2 id="options-overview">Options for leftover 529 money at a glance</h2>
-  <p>TODO PLACEHOLDER: Overview of tax-free paths vs. penalty-waived paths vs. ordinary non-qualified withdrawals, with link to <a href="/guides/529-to-roth-ira-rollover-rules/">529 to Roth IRA rollover rules</a>.</p>
+  <p>A child who wins a scholarship, chooses a trade, attends a service academy, or skips college does not make a 529 plan useless. The options fall into three groups: uses that stay completely tax-free, exceptions that remove only the 10% additional tax, and ordinary non-qualified withdrawals. This guide follows <a href={pub970}>IRS Publication 970 (2025), chapter 7</a>, the latest edition as of December 16, 2026. The Roth IRA route has its own guide: <a href="/guides/529-to-roth-ira-rollover-rules/">529 to Roth IRA rollover rules</a>.</p>
   <ComparisonTable
     caption="Federal tax treatment of options for unused 529 plan funds"
-    columns={['Option', 'Federal tax & 10% penalty', 'Key limit or condition']}
+    columns={['Option', 'Federal tax and 10% additional tax', 'Key limit or condition']}
     rows={optionRows}
   />
 
   <h2 id="change-beneficiary">Change the beneficiary to a family member</h2>
-  <p>TODO PLACEHOLDER: Detail the IRS Publication 970 list of qualifying members of the beneficiary’s family and generational/gift-tax caution.</p>
+  <p>The simplest option is often to keep the money in the plan and name a new beneficiary. Publication 970 says a change has no income tax consequences if the new beneficiary is a <strong>member of the current beneficiary’s family</strong>. The list is wide:</p>
+  <ul>
+    <li>the beneficiary’s spouse;</li>
+    <li>a son, daughter, stepchild, foster child, adopted child, or a descendant of any of them;</li>
+    <li>a brother, sister, half-brother, half-sister, stepbrother, or stepsister;</li>
+    <li>the father or mother, or an ancestor of either; a stepfather or stepmother;</li>
+    <li>a niece or nephew; an aunt or uncle;</li>
+    <li>a son-in-law, daughter-in-law, father-in-law, mother-in-law, brother-in-law, or sister-in-law;</li>
+    <li>the spouse of anyone listed above; and a first cousin.</li>
+  </ul>
+  <p>Because a parent is on the list, the account owner can even name themselves and use the money for their own courses. A change to someone in a younger generation, such as a grandchild, can have gift tax consequences, so check those before moving a large balance. The plan may also have its own form and timing rules for a change.</p>
 
   <h2 id="apprenticeships-loans-able">Apprenticeships, credentials, student loans, and ABLE</h2>
-  <p>TODO PLACEHOLDER: Cover DOL-registered apprenticeships, recognized postsecondary credentialing programs (WIOA/WEAMS), lifetime $10,000 student-loan repayment (beneficiary + sibling), and rollovers to <a href="/guides/able-accounts-for-children/">ABLE accounts</a>.</p>
+  <p><strong>Registered apprenticeships.</strong> Fees, books, supplies, and equipment required for an apprenticeship program registered and certified with the Secretary of Labor under the National Apprenticeship Act are qualified expenses. An electrician or plumbing apprentice can use the account tax-free for required tools and course fees.</p>
+  <p><strong>Postsecondary credentials.</strong> Publication 970 also covers expenses for a recognized postsecondary credential program: tuition and fees, books, supplies, equipment, required testing fees, and required continuing education. Recognized programs include those on a state’s WIOA eligible training provider list, programs listed in the VA’s WEAMS directory, and preparation for widely recognized occupational credential exams.</p>
+  <p><strong>Student loans.</strong> Up to <strong>$10,000 in a lifetime</strong> can repay principal or interest on the beneficiary’s qualified student loans. A separate $10,000 can repay loans of each of the beneficiary’s siblings; that amount counts against the sibling’s own $10,000 limit. Interest paid with tax-free 529 earnings cannot also be deducted as student-loan interest.</p>
+  <p><strong>ABLE accounts.</strong> A 529 balance can be rolled over tax-free into an ABLE account for the same beneficiary or a family member. The rollover counts toward the ABLE account’s annual contribution limit, which the IRS sets at <strong>$20,000 for 2026</strong>, together with every other contribution that year. See <a href="/guides/able-accounts-for-children/">ABLE accounts for children</a> for eligibility and benefits rules.</p>
 
   <h2 id="penalty-exceptions">Scholarship, military academy, disability, and death exceptions</h2>
-  <p>TODO PLACEHOLDER: Explain pro-rata allocation (Form 1099-Q Boxes 1–3), scholarship exception, U.S. military academy exception (10 U.S.C. § 2005(d)(3)), and disability/death exceptions.</p>
+  <p>When 529 money is withdrawn and not spent on qualified expenses, two things can apply to the earnings part: ordinary income tax and a 10% additional tax. The withdrawal is split between contributions and earnings in proportion to the whole account. The plan reports the gross distribution in box 1 of Form 1099-Q, earnings in box 2, and basis in box 3, as the <a href="https://www.irs.gov/instructions/i1099q">Form 1099-Q instructions</a> explain.</p>
+  <p>Publication 970 lists situations where the 10% additional tax does not apply. In each, <strong>the earnings are still taxable income</strong>:</p>
+  <ul>
+    <li><strong>Scholarships.</strong> The beneficiary receives a tax-free scholarship or fellowship, veterans’ educational assistance, employer-provided educational assistance, or another tax-free educational payment. The waiver covers withdrawals up to that amount.</li>
+    <li><strong>U.S. military academies.</strong> The beneficiary attends the U.S. Military Academy, Naval Academy, Air Force Academy, Coast Guard Academy, or Merchant Marine Academy. The waiver is limited to the costs of advanced education as defined in 10 U.S.C. 2005(d)(3).</li>
+    <li><strong>Disability.</strong> The beneficiary becomes disabled, as certified by a physician.</li>
+    <li><strong>Death.</strong> The money is paid to the beneficiary’s estate or another beneficiary after the beneficiary’s death.</li>
+    <li><strong>Education credits.</strong> The withdrawal is taxable only because the same expenses were used for the American opportunity or lifetime learning credit.</li>
+  </ul>
 
   <h2 id="worked-example">Worked example: $30,000 account with a $10,000 scholarship</h2>
-  <p>TODO PLACEHOLDER: $30,000 balance ($20,000 basis + $10,000 earnings, i.e., 2/3 basis, 1/3 earnings) comparing an ordinary $10,000 non-qualified withdrawal vs. a $10,000 withdrawal under the scholarship exception.</p>
+  <p>A 529 has a balance of $30,000: $20,000 of contributions and $10,000 of earnings. So two-thirds of any withdrawal is contributions and one-third is earnings. The beneficiary receives a $10,000 tax-free scholarship, and the family withdraws $10,000 that it will not spend on education. Assume the earnings are taxed at 22%.</p>
+  <ComparisonTable
+    caption="Federal tax on a $10,000 non-qualified withdrawal, with and without the scholarship exception"
+    columns={['Item', 'Ordinary non-qualified withdrawal', 'Withdrawal under the scholarship exception']}
+    rows={exampleRows}
+  />
+  <p>The scholarship exception saves the $333.33 additional tax, but it does not make the withdrawal tax-free. The family pays tax on $3,333.33 either way. If the withdrawal is paid to the student rather than the account owner, it is taxed on the student’s return at the student’s rates, and the <a href="/guides/kiddie-tax-rules-form-8615-vs-8814/">kiddie tax</a> can apply to a student under 24. Taking the withdrawal in the same year as the scholarship keeps the records simple.</p>
 
   <h2 id="state-recapture">State income-tax and recapture checks</h2>
-  <p>TODO PLACEHOLDER: Explain why state conformity for apprenticeships, loans, ABLE, Roth rollovers, and non-qualified withdrawals must be checked with the state plan.</p>
+  <p>Federal rules are only half the picture. A state that gave you a deduction for contributions may add it back to income if money leaves for a use the state does not treat as qualified. States do not all follow the federal rules for apprenticeships, student loans, ABLE rollovers, or Roth IRA rollovers. Before any of these moves, read your plan’s disclosure and your state revenue department’s guidance. Our guide to <a href="/guides/529-state-tax-deductions-and-tax-parity-states/">state 529 tax deductions</a> lists the questions to ask.</p>
 
   <h2 id="faq">Common questions</h2>
-  <h3>TODO: FAQ placeholder question</h3>
-  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+  <h3>Is there a deadline to use 529 money?</h3>
+  <p>No federal deadline. The account can stay invested for a future beneficiary, including a grandchild. Some plans have their own rules for inactive accounts, so keep contact details current.</p>
+  <h3>Can I take out only my contributions?</h3>
+  <p>No. Each withdrawal is split between contributions and earnings in proportion to the account.</p>
+  <h3>Does a beneficiary change restart the Roth rollover clock?</h3>
+  <p>The IRS has not said. Our <a href="/guides/529-to-roth-ira-rollover-rules/">Roth rollover guide</a> explains why to check before relying on the original opening date.</p>
+  <h3>Is this tax advice for my family?</h3>
+  <p>No. This guide explains federal 529 rules as checked on December 16, 2026, and is not personal tax advice.</p>
 
   <NextSteps heading="Plan the next step." links={[
-    { title: '529 to Roth IRA rollover rules', description: 'Check the 15-year account rule, 5-year contribution rule, and $35,000 lifetime cap.', href: '/guides/529-to-roth-ira-rollover-rules/' },
-    { title: 'ABLE accounts for children', description: 'See the 2026 $20,000 annual contribution limit and SSI rules for 529-to-ABLE rollovers.', href: '/guides/able-accounts-for-children/' },
-    { title: 'State 529 tax deductions and parity states', description: 'Understand state tax benefits and recapture risks across all 50 states.', href: '/guides/529-state-tax-deductions-and-tax-parity-states/' },
-    { title: '529 plans: a parent’s starting guide', description: 'Review core 529 ownership, costs, and qualified education uses.', href: '/guides/529-plans/' }
+    { title: '529 to Roth IRA rollover rules', description: 'The 15-year account rule, 5-year contribution rule, and $35,000 lifetime cap.', href: '/guides/529-to-roth-ira-rollover-rules/' },
+    { title: 'ABLE accounts for children', description: 'The 2026 $20,000 annual limit and SSI rules for 529-to-ABLE rollovers.', href: '/guides/able-accounts-for-children/' },
+    { title: 'State 529 tax deductions and parity states', description: 'State tax benefits and recapture questions across all 50 states and DC.', href: '/guides/529-state-tax-deductions-and-tax-parity-states/' },
+    { title: '529 plans: a parent’s starting guide', description: 'Core 529 ownership, costs, and qualified education uses.', href: '/guides/529-plans/' }
   ]} />
 </ArticleLayout>

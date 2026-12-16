@@ -353,3 +353,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   .article-body .rules-table th, .article-body .rules-table td { padding: .2rem 0; border-bottom: 0; }
   .rules-table td::before { content: attr(data-label); display: block; margin-top: .45rem; font-size: .78rem; font-weight: 800; color: var(--deep); }
 }
+
+/* Inline SVG diagrams in guides */
+.guide-diagram { margin: 1.75rem auto; max-width: 560px; }
+.guide-diagram svg { display: block; width: 100%; height: auto; }
+.guide-diagram figcaption { margin-top: .6rem; color: var(--ink-soft); font-size: .9rem; line-height: 1.45; }

@@ -189,7 +189,7 @@ export const sources: SourceRecord[] = [
     id: 'IRS-KIDDIE-TAX', title: 'Topic No. 553, Tax on a Child’s Investment and Other Unearned Income (Kiddie Tax)',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/taxtopics/tc553',
-    publishedAt: 'Page last reviewed or updated 2026-09-24', verifiedAt: '2026-12-02', effectiveFrom: 'Current-year Form 8615 and Form 8814 thresholds',
+    publishedAt: 'Page last reviewed or updated 2026-09-24', verifiedAt: '2026-12-16', effectiveFrom: 'Current-year Form 8615 and Form 8814 thresholds',
     status: 'official guidance', note: 'Form 8615 applies when a child’s unearned income is more than $2,700 and an age test is met; the Form 8814 parental election requires gross income under $13,500 from interest and dividends only.'
   },
   {
@@ -224,8 +224,8 @@ export const sources: SourceRecord[] = [
     id: 'IRS-PUB-970', title: 'Publication 970 (2025), Tax Benefits for Education',
     publisher: 'Internal Revenue Service',
     url: 'https://www.irs.gov/publications/p970',
-    publishedAt: '2025 edition', verifiedAt: '2026-12-08', effectiveFrom: 'Tax year 2025 text; check the current edition',
-    status: 'official guidance', note: '529 (QTP) rollovers to Roth IRAs: 15-year account rule, 5-year contribution rule, direct trustee-to-trustee transfer, annual-limit interaction; $10,000 student-loan limit and sibling rule; scholarship exception.'
+    publishedAt: '2025 edition', verifiedAt: '2026-12-16', effectiveFrom: 'Tax year 2025 text; check the current edition',
+    status: 'official guidance', note: '529 (QTP) rollovers to Roth IRAs: 15-year account rule, 5-year contribution rule, direct trustee-to-trustee transfer, annual-limit interaction; $10,000 student-loan limit and sibling rule; registered apprenticeships and postsecondary credentialing expenses; ABLE rollovers; the members-of-the-family list for beneficiary changes; pro-rata earnings on distributions; and the 10% additional-tax exceptions for scholarships, U.S. military academy attendance, death, and disability.'
   },
   {
     id: 'IRS-PUB-590-A', title: 'Publication 590-A (2025), Contributions to Individual Retirement Arrangements',
@@ -282,6 +282,41 @@ export const sources: SourceRecord[] = [
     url: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility',
     publishedAt: '2027–28 award year', verifiedAt: '2026-12-08', effectiveFrom: '2027–28 award year',
     status: 'official guidance', note: 'Same 12% and 20% asset rates; asset-reporting exemptions use 2025 AGI and benefits received in 2025 or 2026.'
+  },
+  {
+    id: 'IRS-REV-PROC-2025-32', title: 'Revenue Procedure 2025-32 (2026 inflation adjustments)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf',
+    publishedAt: '2025-10-09', verifiedAt: '2026-12-16', effectiveFrom: 'Taxable years beginning in 2026',
+    status: 'official guidance', note: 'Section 3.02: the 2026 kiddie tax amount is $1,350, and a child’s gross income must be more than $1,350 but less than $13,500 for the Form 8814 parental election.'
+  },
+  {
+    id: 'IRS-REV-PROC-2026-35', title: 'Revenue Procedure 2026-35 (2027 inflation adjustments)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf',
+    publishedAt: '2026-11-05', verifiedAt: '2026-12-16', effectiveFrom: 'Taxable years beginning in 2027',
+    status: 'official guidance', note: 'Section 3.02: the 2027 kiddie tax amount is $1,400, and the Form 8814 gross-income range is more than $1,400 but less than $14,000. Section 3.17: the 2027 Section 127 educational assistance exclusion is $5,400.'
+  },
+  {
+    id: 'IRS-FORM-8615-INSTRUCTIONS', title: 'Instructions for Form 8615 (2025)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/instructions/i8615',
+    publishedAt: '2025 edition (latest posted as of 2026-12-16)', verifiedAt: '2026-12-16', effectiveFrom: 'Tax year 2025 text; check for a later edition',
+    status: 'form instructions', note: 'Who must file Form 8615: the three age and support tests, at least one living parent, a filing requirement, and no joint return. Used for the rules, not for 2026 or 2027 dollar thresholds.'
+  },
+  {
+    id: 'IRS-FORM-8814-INSTRUCTIONS', title: 'Instructions for Form 8814 (2025)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/instructions/i8814',
+    publishedAt: '2025 edition (latest posted as of 2026-12-16)', verifiedAt: '2026-12-16', effectiveFrom: 'Tax year 2025 text; check for a later edition',
+    status: 'form instructions', note: 'Conditions for the parental election (interest and dividends only, no estimated payments or backup withholding) and the listed effects of a higher parental AGI. Used for the rules, not for 2026 or 2027 dollar thresholds.'
+  },
+  {
+    id: 'IRS-FS-2026-10', title: 'Updates to Frequently Asked Questions About Educational Assistance Programs (FS-2026-10)',
+    publisher: 'Internal Revenue Service',
+    url: 'https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs',
+    publishedAt: 'April 2026 (supersedes FS-2024-22)', verifiedAt: '2026-12-16', effectiveFrom: 'Current Section 127 rules as amended by Public Law 119-21',
+    status: 'official guidance', note: 'Section 127 FAQs: the $5,250 per-calendar-year exclusion, qualified education loan payments as educational assistance, and cost-of-living adjustments for taxable years beginning after 2026.'
   }
 ];
 

@@ -3,13 +3,26 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ComparisonTable from '../../../components/ComparisonTable.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, verified state table
-// (pending owner confirmation on Fact Question #1: lifetime-gift vs. will/trust age-25 distinction
-// in CA/NV/PA), worked example, 3-year transfer checklist, and FAQ.
 const ageRows = [
-  { label: 'Default age 18 states', cells: ['TODO: verify statutory list (e.g., KY, LA, SD; CA/ME/MI/NV/VA default 18 with statutory extension options)', 'TODO: check custodian agreement'] },
-  { label: 'Default age 21 states (mainstream)', cells: ['TODO: majority of states under UTMA', 'TODO: standard UTMA termination age'] },
-  { label: 'States permitting extension up to 25 (or 30)', cells: ['TODO: separate lifetime-gift extensions (FL, OH, OR, TN, VA, WA; WY up to 30) from will/trust-only extensions (CA, NV, PA — confirm with owner)', 'TODO: must be elected at account creation'] }
+  { label: 'Lifetime gifts can be extended past 21', cells: ['AK, FL, OH, OR, TN, WA (default 21, up to 25); VA (default 18, can be set at 21 or 25)', 'The later age must be written into the transfer when the account is opened'] },
+  { label: 'Age 25 only for will, trust, or similar transfers', cells: ['CA, NV (lifetime gifts default 18, up to 21); PA (lifetime gifts at 21)', 'A parent opening an ordinary brokerage UTMA cannot choose 25'] },
+  { label: 'Age 18, with at most a delay to 21', cells: ['KY (18, no delay); MI (18, gifts can be delayed to 21)', 'Check whether your custodian’s form offers the delay'] },
+  { label: 'Most other states', cells: ['Commonly 21 under UTMA, but not uniform', 'Read your state’s statute; we have not checked every state'] }
+];
+
+const statutes = [
+  { label: 'Alaska Stat. §§ 13.46.190, 13.46.195', href: 'https://www.akleg.gov/basis/statutes.asp#13.46.195' },
+  { label: 'Cal. Prob. Code § 3920.5', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=3920.5' },
+  { label: 'Fla. Stat. § 710.123', href: 'http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0710/Sections/0710.123.html' },
+  { label: 'Ky. Rev. Stat. § 385.202', href: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=35819' },
+  { label: 'Mich. Comp. Laws §§ 554.546, 554.547', href: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-546' },
+  { label: 'Nev. Rev. Stat. §§ 167.034, 167.095', href: 'https://www.leg.state.nv.us/NRS/NRS-167.html' },
+  { label: 'Ohio Rev. Code §§ 5814.04, 5814.09', href: 'https://codes.ohio.gov/ohio-revised-code/section-5814.09' },
+  { label: 'Or. Rev. Stat. §§ 126.869, 126.872', href: 'https://www.oregonlegislature.gov/bills_laws/ors/ors126.html' },
+  { label: '20 Pa. C.S. § 5321', href: 'https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.053.021.000..HTM' },
+  { label: 'Tenn. Code § 35-7-121', href: 'https://codes.findlaw.com/tn/title-35-fiduciaries-and-trust-estates/tn-code-sect-35-7-121/' },
+  { label: 'Va. Code §§ 64.2-1908, 64.2-1919', href: 'https://law.lis.virginia.gov/vacode/title64.2/chapter19/section64.2-1919/' },
+  { label: 'Wash. Rev. Code § 11.114.200', href: 'https://app.leg.wa.gov/RCW/default.aspx?cite=11.114.200' }
 ];
 ---
 <ArticleLayout
@@ -18,11 +31,11 @@ const ageRows = [
   description="State-by-state UGMA and UTMA transfer ages (18, 21, or extended up to 25), why gifts are irrevocable, and a 3-year transfer preparation checklist."
   verifiedAt="2026-12-16"
   effective="State UTMA/UGMA statutes govern; verify current state law and the custodian agreement"
-  sourceIds={['FINRA-INVESTING-CHILDREN', 'FINRA-CUSTODIAL', 'IRS-KIDDIE-TAX', 'FSA-AVG-2026-27-CH3']}
+  sourceIds={['FINRA-INVESTING-CHILDREN', 'FINRA-CUSTODIAL', 'IRS-KIDDIE-TAX', 'IRS-REV-PROC-2025-32', 'IRS-REV-PROC-2026-35', 'FSA-AVG-2026-27-CH3']}
   summary={[
-    'TODO: Every UGMA/UTMA deposit is an irrevocable gift; transfer age is set by the governing state statute and account registration, not parental preference later.',
-    'TODO: Most states default to age 21 under UTMA, several default to 18, and specific states permit designating up to age 25 (or 30) at setup.',
-    'TODO: Start preparing 3 years before transfer: cost-basis records, kiddie tax, FAFSA 20% student-asset impact, permissible spending, and broker re-titling.'
+    'Money in a UGMA or UTMA account is an irrevocable gift to the child. State law, not the parent, decides when the child takes control.',
+    'Many states hand over the account at 21, some at 18. Several let a lifetime gift run to 25, while California, Nevada, and Pennsylvania allow 25 only for transfers under a will, trust, or similar instrument.',
+    'Start preparing about three years before the handover: cost-basis records, kiddie tax planning, the FAFSA, spending rules, and the broker’s re-titling steps.'
   ]}
   contents={[
     { id: 'irrevocable-handover', label: 'Why transfer age is a legal rule, not a family choice' },
@@ -34,33 +47,65 @@ const ageRows = [
   ]}
 >
   <h2 id="irrevocable-handover">Why transfer age is a legal rule, not a family choice</h2>
-  <p>TODO PLACEHOLDER: Explain irrevocable gifts, fiduciary duty, governing state law at setup, and why moving states does not automatically rewrite the account’s transfer age.</p>
+  <p>A custodial account under the Uniform Gifts to Minors Act (UGMA) or the Uniform Transfers to Minors Act (UTMA) belongs to the child from the first deposit. The adult named as custodian manages it, but only for the child’s benefit. <a href="https://www.finra.org/investors/insights/investing-children">FINRA’s overview</a> describes the gift as irrevocable and the handover as happening at an age set by state law. Our <a href="/guides/ugma-utma-custodial-accounts/">UGMA and UTMA guide</a> covers the basics.</p>
+  <p>Three things follow. A parent cannot take the money back or move it to a sibling. A parent cannot decide, when the child turns 18, that the child is not ready. And the age is fixed by the state law named when the account was set up, together with any later age written into the transfer at that time. Moving to another state does not normally rewrite it. Most states now use UTMA, though some older accounts were opened under UGMA and keep their original terms.</p>
 
   <h2 id="state-table">UGMA and UTMA transfer ages by state</h2>
-  <p>TODO PLACEHOLDER: Present the verified state-by-state summary table with a clear note to check current state statute and the custodian agreement.</p>
+  <p>The table groups the states whose statutes we read on December 16, 2026. “Lifetime gift” means an ordinary irrevocable gift, such as a parent or grandparent opening a custodial brokerage account. Other transfers, such as from a will, a trust, or a court-approved fiduciary, follow separate rules and sometimes a different default age.</p>
   <ComparisonTable
     caption="UGMA and UTMA age-of-termination categories by state"
-    columns={['Transfer age category', 'States', 'Setup & statutory note']}
+    columns={['Transfer age category', 'States', 'What it means at setup']}
     rows={ageRows}
   />
+  <p><small>In some states that let a lifetime gift run past 21, such as Florida, Ohio, Virginia, Alaska, and Tennessee, the law may give the young adult a window to withdraw at 21, and an extension past 21 may affect whether the gift qualifies for the federal annual gift tax exclusion under the present-interest rules of IRC § 2503(c). Check the specific state statute and the custodian agreement before opening the account.</small></p>
+  <p>Statutes checked:</p>
+  <ul>
+    {statutes.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
+  </ul>
+  <p>States not named here were not checked for this guide. Wyoming is often described as allowing a delay to 30, but we could not read the current statute text, so it is left out. Before relying on any age, read your state’s current statute and your custodian’s account agreement.</p>
 
   <h2 id="extension-rules">How age-25 extensions actually work</h2>
-  <p>TODO PLACEHOLDER: Clarify election-at-creation requirement, lifetime gifts vs. will/trust transfers (pending owner Fact Question #1), and notice rules.</p>
+  <p>A later transfer age is not something a custodian can add later. In the states that allow it for lifetime gifts, the transferor must state it when making the gift, usually in the account title or the custodian’s form. Some examples from the statutes:</p>
+  <ul>
+    <li><strong>Alaska</strong> lets an irrevocable gift name any age from 18 to 25. The title can also give the young adult a right to take the money during the six months after turning 21.</li>
+    <li><strong>Florida</strong> allows 25 for gifts and will or trust transfers, but the young adult can demand the money at 21 unless the giver followed a statutory notice procedure.</li>
+    <li><strong>Ohio</strong> allows a gift to be delayed to 25, and the young adult can request delivery within 60 days after turning 21 unless the gift instrument says otherwise.</li>
+    <li><strong>Tennessee</strong> allows up to 25 if the instrument says so. For a lifetime gift, the instrument must also state that the delay makes it a gift of a future interest.</li>
+    <li><strong>Virginia</strong> defaults to 18. Adding “(21)” or “(25)” after the act’s name in the title sets a later age; with 25, the young adult can still ask for delivery at 21 during a set window.</li>
+    <li><strong>California, Nevada, and Pennsylvania</strong> allow 25 only when a will, trust, or similar instrument directs it. In California and Nevada a lifetime gift defaults to 18 and can run to 21 at most; in Pennsylvania it ends at 21.</li>
+  </ul>
+  <p>Many brokerages offer only their default age on the online form. If you want a later age that your state allows, ask the custodian before funding the account.</p>
 
   <h2 id="worked-example">Worked example: planning ahead of an age-21 transfer</h2>
-  <p>TODO PLACEHOLDER: Illustrate a teen’s $35,000 UTMA balance across ages 18–21 covering cost basis, kiddie tax room, FAFSA 20% impact, and re-titling.</p>
+  <p>A grandparent opened a UTMA account for a child in a state where it passes at 21. At 18, the account holds $35,000 of index fund shares bought for $20,000, so $15,000 of the value is unrealized gain. The student is starting college and is still supported by the parents.</p>
+  <ul>
+    <li><strong>FAFSA.</strong> The account is the student’s asset, assessed at 20% in the <a href="/guides/fafsa-impact-child-savings-accounts/">FAFSA formula</a>. At $35,000, that adds $7,000 to the Student Aid Index each year it is reported.</li>
+    <li><strong>Kiddie tax.</strong> As a full-time student under 24 who does not provide more than half of their own support, the student is still covered by the <a href="/guides/kiddie-tax-rules-form-8615-vs-8814/">kiddie tax</a>. In 2026, up to $2,700 of unearned income ($2,800 in 2027) avoids the parents’ rate. If the student has no other income, long-term gains within that amount can be realized at little or no federal tax. Dividends use up the same room.</li>
+    <li><strong>Spending.</strong> Paying tuition, books, or a laptop for the student from the account is allowed, since it benefits the student. Selling shares to do it realizes gains, so plan sales within the kiddie tax tiers.</li>
+  </ul>
+  <p>Over three years, the family realizes some gains each year within the tier limits, pays part of the college costs from the account, and keeps records of every sale. By 21, a smaller account passes to the student with a higher cost basis and fewer surprises.</p>
 
   <h2 id="three-year-checklist">3-year pre-transfer preparation checklist</h2>
-  <p>TODO PLACEHOLDER: Five-part checklist covering cost-basis records, kiddie tax &amp; gain harvesting, FAFSA 20% student asset rate, permissible spending for the minor’s benefit, and conversation + broker re-titling steps.</p>
+  <ol>
+    <li><strong>Gather cost-basis records.</strong> Download purchase history, reinvested dividends, and any gift-of-shares records. The young adult will need them to report future sales.</li>
+    <li><strong>Plan the kiddie tax and gain harvesting.</strong> Estimate each year’s dividends, then decide how much gain to realize within the tier limits.</li>
+    <li><strong>Plan for the FAFSA.</strong> The account counts as a student asset at 20%. Spending it on the student’s needs before the FAFSA is signed, or moving it to a custodial 529 (which can change how it is reported), are options; selling shares first can create taxable gains.</li>
+    <li><strong>Keep spending for the child’s benefit.</strong> Spending must benefit the child. Ordinary living costs that parents are expected to provide can be challenged. Keep receipts.</li>
+    <li><strong>Talk it through and re-title.</strong> Explain the account to the young adult well before the date. Ask the broker for its transfer steps: usually the young adult opens an account in their own name, the shares move in kind (keeping their cost basis), and the custodian closes the custodial account.</li>
+  </ol>
 
   <h2 id="faq">Common questions</h2>
-  <h3>TODO: FAQ placeholder question</h3>
-  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+  <h3>Can the custodian delay the transfer if the child is not ready?</h3>
+  <p>No. Once the state age is reached, the custodian must hand over the property. Only a later age set in the original transfer, where state law allows one, changes that.</p>
+  <h3>What if we moved to another state?</h3>
+  <p>The account usually stays governed by the state law named when it was created. Check the account title and agreement.</p>
+  <h3>Is this legal advice for my family?</h3>
+  <p>No. This guide summarizes the state statutes we read on December 16, 2026, and is not legal or tax advice.</p>
 
   <NextSteps heading="Plan the next step." links={[
-    { title: 'UGMA and UTMA custodial accounts', description: 'Core rules on ownership, fiduciary duties, taxes, and alternatives.', href: '/guides/ugma-utma-custodial-accounts/' },
-    { title: '2026 & 2027 kiddie tax rules', description: 'Thresholds ($2,700 / $2,800) and Form 8615 vs. Form 8814 before harvesting gains.', href: '/guides/kiddie-tax-rules-form-8615-vs-8814/' },
-    { title: 'How child savings accounts affect FAFSA', description: 'Why UGMA/UTMA balances are assessed at the 20% student asset rate.', href: '/guides/fafsa-impact-child-savings-accounts/' },
-    { title: 'Compare five account types', description: 'See custodial accounts side by side with 529 plans, Trump Accounts, Roth IRAs, and ABLE.', href: '/guides/child-savings-account-comparison/' }
+    { title: 'UGMA and UTMA custodial accounts', description: 'Core rules on ownership, custodian duties, taxes, and alternatives.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: '2026 and 2027 kiddie tax rules', description: 'Thresholds ($2,700 and $2,800) and Form 8615 vs. Form 8814 before harvesting gains.', href: '/guides/kiddie-tax-rules-form-8615-vs-8814/' },
+    { title: 'How child savings accounts affect FAFSA', description: 'Why UGMA and UTMA balances are assessed at the 20% student asset rate.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: 'Compare five account types', description: 'Custodial accounts beside 529 plans, Trump Accounts, Roth IRAs, and ABLE.', href: '/guides/child-savings-account-comparison/' }
   ]} />
 </ArticleLayout>
