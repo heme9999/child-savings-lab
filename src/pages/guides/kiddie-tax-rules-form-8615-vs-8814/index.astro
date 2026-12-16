@@ -1,0 +1,73 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import KiddieTaxLadderDiagram from '../../../components/diagrams/KiddieTaxLadderDiagram.astro';
+
+// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, tables, worked examples, FAQ,
+// and expands sourceIds once IRS-REV-PROC-2025-32, IRS-REV-PROC-2026-35, IRS-FORM-8615-INSTRUCTIONS,
+// and IRS-FORM-8814-INSTRUCTIONS are added to src/data/sources.ts.
+const thresholdRows = [
+  { label: 'Tier 1: Tax-free unearned income', cells: ['Up to $1,350', 'Up to $1,400', 'TODO: covered by dependent standard deduction'] },
+  { label: 'Tier 2: Taxed at child’s rate', cells: ['Next $1,350 ($1,351–$2,700)', 'Next $1,400 ($1,401–$2,800)', 'TODO: child rate note'] },
+  { label: 'Tier 3: Taxed at parent’s rate', cells: ['Over $2,700', 'Over $2,800', 'TODO: Form 8615 note'] },
+  { label: 'Form 8814 election gross-income range', cells: ['More than $1,350 and less than $13,500', 'More than $1,400 and less than $14,000', 'TODO: interest & dividends only'] }
+];
+---
+<ArticleLayout
+  title="2026 & 2027 Kiddie Tax Rules: Thresholds and Form 8615 vs. 8814"
+  documentTitle="2026–2027 Kiddie Tax Rules: Form 8615 vs. 8814 | Child Savings Lab"
+  description="2026 ($2,700) and 2027 ($2,800) kiddie tax thresholds, age and support tests, worked examples, and when Form 8615 beats Form 8814."
+  verifiedAt="2026-12-16"
+  effective="2026 (Rev. Proc. 2025-32; Topic 553) and 2027 (Rev. Proc. 2026-35) federal rules"
+  sourceIds={['IRS-KIDDIE-TAX', 'IRS-IR-2026-133']}
+  summary={[
+    'TODO: 2026 three-tier thresholds ($1,350 / $1,350 / over $2,700) and 2027 inflation-adjusted thresholds ($1,400 / $1,400 / over $2,800).',
+    'TODO: Age and support tests (under 18, age 18, and full-time students age 19–23).',
+    'TODO: Form 8615 (child return) vs. Form 8814 (parent election) trade-offs, including AGI and FAFSA effects.'
+  ]}
+  contents={[
+    { id: 'thresholds', label: '2026 and 2027 thresholds at a glance' },
+    { id: 'who-is-covered', label: 'Who is subject to the kiddie tax' },
+    { id: 'income-types', label: 'Ordinary interest vs. qualified dividends and capital gains' },
+    { id: 'form-8615-vs-8814', label: 'Form 8615 vs. Form 8814' },
+    { id: 'worked-examples', label: 'Worked examples' },
+    { id: 'planning-checks', label: 'Practical checks for custodial accounts' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="thresholds">2026 and 2027 thresholds at a glance</h2>
+  <p>TODO PLACEHOLDER: Explain the 2026 and 2027 kiddie tax three-tier structure citing Rev. Proc. 2025-32, IRS Topic No. 553, and Rev. Proc. 2026-35.</p>
+  <ComparisonTable
+    caption="Federal kiddie tax thresholds for tax years 2026 and 2027"
+    columns={['Rule', '2026 (filed 2027)', '2027 (filed 2028)', 'Notes']}
+    rows={thresholdRows}
+  />
+  <KiddieTaxLadderDiagram />
+
+  <h2 id="who-is-covered">Who is subject to the kiddie tax</h2>
+  <p>TODO PLACEHOLDER: Detail the age tests (under 18, age 18 with earned income at most half of support, full-time student 19–23 with earned income at most half of support), living-parent test, filing requirement, and non-joint-return test.</p>
+
+  <h2 id="income-types">Ordinary interest vs. qualified dividends and capital gains</h2>
+  <p>TODO PLACEHOLDER: Contrast ordinary unearned income (bank interest, non-qualified dividends, short-term gains) with preferential-rate qualified dividends and long-term capital gains.</p>
+
+  <h2 id="form-8615-vs-8814">Form 8615 vs. Form 8814</h2>
+  <p>TODO PLACEHOLDER: Compare eligibility, $13,500 (2026) / $14,000 (2027) cap, why Form 8814 raises parent AGI (affecting credits, deductions, NIIT, and FAFSA), and the potential higher tax on qualified dividends/capital gain distributions.</p>
+
+  <h2 id="worked-examples">Worked examples</h2>
+  <p>TODO PLACEHOLDER: Worked numeric scenarios for 2026 and 2027 showing Tier 1, Tier 2, and Tier 3 tax calculations and Form 8615 vs. Form 8814 comparison.</p>
+
+  <h2 id="planning-checks">Practical checks for custodial accounts</h2>
+  <p>TODO PLACEHOLDER: Connect to UGMA/UTMA investing, gain harvesting, and record-keeping.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>TODO: FAQ placeholder question</h3>
+  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'UGMA and UTMA custodial accounts', description: 'Ownership, transfer age, taxes, and financial-aid effects.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: 'UGMA and UTMA age of majority by state', description: 'State transfer ages (18, 21, or 25) and a 3-year preparation checklist.', href: '/guides/ugma-utma-age-of-majority-by-state/' },
+    { title: 'How child savings accounts affect FAFSA', description: 'Compare parent-owned 529s against student-owned custodial accounts.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: 'Gift tax and grandparent savings', description: '2026 ($19,000) and 2027 ($20,000) annual exclusions and Form 709 rules.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

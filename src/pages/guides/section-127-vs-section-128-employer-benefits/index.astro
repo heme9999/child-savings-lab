@@ -1,0 +1,82 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, two comparison tables,
+// worked example, 6-question open-enrollment checklist, FAQ, and expands sourceIds once
+// IRS-SEC-127-FS-2026-10 and IRS-REV-PROC-2026-35 are added to src/data/sources.ts.
+const ruleRows = [
+  { label: 'Who benefits', cells: ['Employee only (tuition, fees, books, employee’s own student loans)', 'Employee or employee’s dependent under age 18 (Trump Account)'] },
+  { label: '2026 annual exclusion', cells: ['$5,250 per employee', '$2,500 per employee (counts inside child’s $5,000 total cap)'] },
+  { label: '2027 annual exclusion', cells: ['$5,400 per employee (Rev. Proc. 2026-35)', '$2,500 per employee (not indexed until after 2027)'] },
+  { label: 'Regulatory status', cells: ['Established statute; updated IRS FAQs in FS-2026-10', 'Temporary rules (TD 10056) & DOL TR 2026-02; detailed employer regs proposed'] }
+];
+
+const payrollRows = [
+  { label: 'Federal income tax exclusion', cells: ['Excluded up to cap under qualified written plan', 'Excluded up to $2,500 per employee under qualified program'] },
+  { label: 'FICA / FUTA & W-2 reporting', cells: ['TODO: verify Section 127 FICA/FUTA exclusion', 'TODO: FICA/FUTA generally apply; W-2 Box 12 Code TA'] },
+  { label: 'Can both be used in one year?', cells: ['TODO: separate IRC sections (127 vs. 128)', 'TODO: employer must offer each under its own written plan'] }
+];
+---
+<ArticleLayout
+  title="Section 127 vs. Section 128 Employer Benefits (2026–2027 Guide)"
+  documentTitle="Section 127 vs. Section 128 Employer Benefits | Child Savings Lab"
+  description="Compare Section 127 educational assistance ($5,250 in 2026; $5,400 in 2027) and Section 128 Trump Account contributions ($2,500), plus an HR checklist."
+  verifiedAt="2026-12-16"
+  effective="2026–2027 federal rules (FS-2026-10, Rev. Proc. 2026-35, TD 10056, DOL TR 2026-02; detailed Section 128 employer rules remain proposed)"
+  sourceIds={['IRS-IR-2026-133', 'TREASURY-TD-10056', 'DOL-TR-2026-02', 'IRS-PROPOSED-EMPLOYER-2026', 'IRS-IRB-2025-52']}
+  summary={[
+    'TODO: Section 127 covers the employee’s own tuition and student-loan repayment—$5,250 in 2026 and indexed to $5,400 in 2027 under Rev. Proc. 2026-35.',
+    'TODO: Section 128 lets an employer contribute up to $2,500 per employee per year (2026–2027) to a child’s or dependent’s Trump Account, inside the child’s $5,000 total limit.',
+    'TODO: Detailed Section 128 employer implementation rules remain proposed; separate interim rules from proposed provisions before open enrollment.'
+  ]}
+  contents={[
+    { id: 'side-by-side', label: 'Section 127 vs. Section 128 at a glance' },
+    { id: 'section-127', label: 'How Section 127 educational assistance works' },
+    { id: 'section-128', label: 'How Section 128 Trump Account contributions work' },
+    { id: 'payroll-and-tax', label: 'Payroll taxes, reporting, and combining both benefits' },
+    { id: 'worked-example', label: 'Worked example: parent with student loans and a toddler' },
+    { id: 'open-enrollment-checklist', label: '6-question open-enrollment checklist for HR and employees' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="side-by-side">Section 127 vs. Section 128 at a glance</h2>
+  <p>TODO PLACEHOLDER: Compare the two separate employer tax exclusions and link <a href="/employers/trump-account-benefit-guide/">the employer Trump Account benefit guide</a>.</p>
+  <ComparisonTable
+    caption="Core statutory rules: IRC Section 127 vs. IRC Section 128 (2026–2027)"
+    columns={['Feature', 'Section 127 (Educational Assistance)', 'Section 128 (Trump Account Contribution)']}
+    rows={ruleRows}
+  />
+
+  <h2 id="section-127">How Section 127 educational assistance works</h2>
+  <p>TODO PLACEHOLDER: Cover employee-only scope (no dependents unless independently employees), permanent student-loan repayment, $5,250 (2026) → $5,400 (2027) indexing, written plan, mandatory notice, and nondiscrimination rules per FS-2026-10 and Rev. Proc. 2026-35.</p>
+
+  <h2 id="section-128">How Section 128 Trump Account contributions work</h2>
+  <p>TODO PLACEHOLDER: Cover $2,500 per-employee cap (not per child), interaction with the child’s $5,000 annual limit, TD 10056 activation gate, DOL TR 2026-02 ERISA safe-harbor conditions, and clearly separate current interim rules from proposed employer regulations.</p>
+
+  <h2 id="payroll-and-tax">Payroll taxes, reporting, and combining both benefits</h2>
+  <p>TODO PLACEHOLDER: Explain payroll tax differences and how an employee can coordinate both benefits if offered.</p>
+  <ComparisonTable
+    caption="Payroll, tax, and coordination comparison: Section 127 vs. Section 128"
+    columns={['Tax or admin detail', 'Section 127', 'Section 128']}
+    rows={payrollRows}
+  />
+
+  <h2 id="worked-example">Worked example: parent with student loans and a toddler</h2>
+  <p>TODO PLACEHOLDER: Concrete 2026 and 2027 numeric example showing a parent receiving Section 127 student-loan repayment alongside Section 128 Trump Account contributions and remaining family room under the child’s $5,000 cap.</p>
+
+  <h2 id="open-enrollment-checklist">6-question open-enrollment checklist for HR and employees</h2>
+  <p>TODO PLACEHOLDER: Six concrete questions covering written plan status, 2027 cap updates, per-employee vs. per-child allocation, receiving account activation, payroll taxes, and coordination with personal contributions.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>TODO: FAQ placeholder question</h3>
+  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'Employer Trump Account benefit guide', description: 'Detailed HR and payroll checklist covering TD 10056, DOL TR 2026-02, and proposed rules.', href: '/employers/trump-account-benefit-guide/' },
+    { title: 'Trump Account contribution limits', description: 'See how employer deposits fit inside the shared $5,000 annual limit.', href: '/contributions/trump-account-contribution-limits/' },
+    { title: 'First-year baby savings order', description: 'Coordinate employer Section 128 benefits with HYSA, 529 plans, and the $1,000 pilot.', href: '/guides/first-year-baby-savings-account-order/' },
+    { title: 'Trump Account growth calculator', description: 'Model an annual employer contribution alongside family deposits.', href: '/tools/trump-account-growth-calculator/' }
+  ]} />
+</ArticleLayout>

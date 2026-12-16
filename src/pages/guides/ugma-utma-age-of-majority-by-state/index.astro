@@ -1,0 +1,66 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, verified state table
+// (pending owner confirmation on Fact Question #1: lifetime-gift vs. will/trust age-25 distinction
+// in CA/NV/PA), worked example, 3-year transfer checklist, and FAQ.
+const ageRows = [
+  { label: 'Default age 18 states', cells: ['TODO: verify statutory list (e.g., KY, LA, SD; CA/ME/MI/NV/VA default 18 with statutory extension options)', 'TODO: check custodian agreement'] },
+  { label: 'Default age 21 states (mainstream)', cells: ['TODO: majority of states under UTMA', 'TODO: standard UTMA termination age'] },
+  { label: 'States permitting extension up to 25 (or 30)', cells: ['TODO: separate lifetime-gift extensions (FL, OH, OR, TN, VA, WA; WY up to 30) from will/trust-only extensions (CA, NV, PA — confirm with owner)', 'TODO: must be elected at account creation'] }
+];
+---
+<ArticleLayout
+  title="UGMA and UTMA Age of Majority by State (18 vs. 21 vs. 25)"
+  documentTitle="UGMA and UTMA Age of Majority by State (18–25) | Child Savings Lab"
+  description="State-by-state UGMA and UTMA transfer ages (18, 21, or extended up to 25), why gifts are irrevocable, and a 3-year transfer preparation checklist."
+  verifiedAt="2026-12-16"
+  effective="State UTMA/UGMA statutes govern; verify current state law and the custodian agreement"
+  sourceIds={['FINRA-INVESTING-CHILDREN', 'FINRA-CUSTODIAL', 'IRS-KIDDIE-TAX', 'FSA-AVG-2026-27-CH3']}
+  summary={[
+    'TODO: Every UGMA/UTMA deposit is an irrevocable gift; transfer age is set by the governing state statute and account registration, not parental preference later.',
+    'TODO: Most states default to age 21 under UTMA, several default to 18, and specific states permit designating up to age 25 (or 30) at setup.',
+    'TODO: Start preparing 3 years before transfer: cost-basis records, kiddie tax, FAFSA 20% student-asset impact, permissible spending, and broker re-titling.'
+  ]}
+  contents={[
+    { id: 'irrevocable-handover', label: 'Why transfer age is a legal rule, not a family choice' },
+    { id: 'state-table', label: 'UGMA and UTMA transfer ages by state' },
+    { id: 'extension-rules', label: 'How age-25 extensions actually work' },
+    { id: 'worked-example', label: 'Worked example: planning ahead of an age-21 transfer' },
+    { id: 'three-year-checklist', label: '3-year pre-transfer preparation checklist' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="irrevocable-handover">Why transfer age is a legal rule, not a family choice</h2>
+  <p>TODO PLACEHOLDER: Explain irrevocable gifts, fiduciary duty, governing state law at setup, and why moving states does not automatically rewrite the account’s transfer age.</p>
+
+  <h2 id="state-table">UGMA and UTMA transfer ages by state</h2>
+  <p>TODO PLACEHOLDER: Present the verified state-by-state summary table with a clear note to check current state statute and the custodian agreement.</p>
+  <ComparisonTable
+    caption="UGMA and UTMA age-of-termination categories by state"
+    columns={['Transfer age category', 'States', 'Setup & statutory note']}
+    rows={ageRows}
+  />
+
+  <h2 id="extension-rules">How age-25 extensions actually work</h2>
+  <p>TODO PLACEHOLDER: Clarify election-at-creation requirement, lifetime gifts vs. will/trust transfers (pending owner Fact Question #1), and notice rules.</p>
+
+  <h2 id="worked-example">Worked example: planning ahead of an age-21 transfer</h2>
+  <p>TODO PLACEHOLDER: Illustrate a teen’s $35,000 UTMA balance across ages 18–21 covering cost basis, kiddie tax room, FAFSA 20% impact, and re-titling.</p>
+
+  <h2 id="three-year-checklist">3-year pre-transfer preparation checklist</h2>
+  <p>TODO PLACEHOLDER: Five-part checklist covering cost-basis records, kiddie tax &amp; gain harvesting, FAFSA 20% student asset rate, permissible spending for the minor’s benefit, and conversation + broker re-titling steps.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>TODO: FAQ placeholder question</h3>
+  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'UGMA and UTMA custodial accounts', description: 'Core rules on ownership, fiduciary duties, taxes, and alternatives.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: '2026 & 2027 kiddie tax rules', description: 'Thresholds ($2,700 / $2,800) and Form 8615 vs. Form 8814 before harvesting gains.', href: '/guides/kiddie-tax-rules-form-8615-vs-8814/' },
+    { title: 'How child savings accounts affect FAFSA', description: 'Why UGMA/UTMA balances are assessed at the 20% student asset rate.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: 'Compare five account types', description: 'See custodial accounts side by side with 529 plans, Trump Accounts, Roth IRAs, and ABLE.', href: '/guides/child-savings-account-comparison/' }
+  ]} />
+</ArticleLayout>

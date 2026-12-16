@@ -1,0 +1,76 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import State529DecisionFlowDiagram from '../../../components/diagrams/State529DecisionFlowDiagram.astro';
+
+// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, 50-state + DC four-group
+// comparison table (no unverified per-state dollar caps), break-even fee math example, and FAQ.
+const groupRows = [
+  { label: 'Tax-parity states (9)', cells: ['AZ, AR*, KS, ME*, MN*, MO, MT, OH, PA', 'TODO: any state’s 529 qualifies (*see state caveats)'] },
+  { label: 'Home-plan-only deduction (25)', cells: ['AL, CO, CT, DE, DC, GA, ID, IL, IA, LA, MD, MA, MI, MS, NE, NJ, NM, NY, ND, OK, RI, SC, VA, WV, WI', 'TODO: must use home state’s plan'] },
+  { label: 'Tax-credit states (4 + MN optional)', cells: ['IN, OR, UT, VT (plus MN optional credit vs. subtraction)', 'TODO: direct reduction of state tax bill'] },
+  { label: 'No state income tax (9) or no 529 benefit (4)', cells: ['No income tax: AK, FL, NV, NH, SD, TN, TX, WA, WY · No 529 break: CA, HI, KY, NC', 'TODO: evaluate any state’s plan on fees & options'] }
+];
+---
+<ArticleLayout
+  title="State 529 Tax Deductions, Credits, and Tax-Parity States (2026–2027)"
+  documentTitle="State 529 Deductions, Credits and Parity States | Child Savings Lab"
+  description="How all 50 states and DC treat 529 contributions in 2026–2027: the 9 tax-parity states, credit states, home-plan deductions, and break-even fee math."
+  verifiedAt="2026-12-16"
+  effective="2026–2027 state 529 tax-treatment framework; verify current-year caps with your state revenue department"
+  sourceIds={['IRS-529-QA', 'SEC-529-INTRO', 'SEC-529-QUESTIONS']}
+  summary={[
+    'TODO: Federal law gives no 529 contribution deduction; state income-tax treatment falls into four broad groups across 50 states and DC.',
+    'TODO: Nine tax-parity states extend a state tax benefit to out-of-state 529 plans; four states (plus Minnesota optionally) offer a tax credit.',
+    'TODO: In a home-plan-only state, compare upfront state tax savings against ongoing fund and program fees over your time horizon.'
+  ]}
+  contents={[
+    { id: 'four-groups', label: 'How all 50 states and DC group' },
+    { id: 'tax-parity', label: 'The 9 tax-parity states' },
+    { id: 'home-plan-deductions', label: 'Home-plan-only deduction rules' },
+    { id: 'tax-credits', label: 'Tax-credit states' },
+    { id: 'no-benefit-states', label: 'No-income-tax and no-deduction states' },
+    { id: 'break-even-example', label: 'Worked break-even example: tax break vs. fees' },
+    { id: 'verify-state-rules', label: 'What to check with your state DOR' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="four-groups">How all 50 states and DC group</h2>
+  <p>TODO PLACEHOLDER: Introduce the 4-group framework across all 50 states + DC and remind readers that state caps and recapture rules change yearly.</p>
+  <ComparisonTable
+    caption="529 state income-tax treatment groups across all 50 states and Washington, D.C."
+    columns={['Group', 'Jurisdictions', 'Key rule']}
+    rows={groupRows}
+  />
+  <State529DecisionFlowDiagram />
+
+  <h2 id="tax-parity">The 9 tax-parity states</h2>
+  <p>TODO PLACEHOLDER: Explain AZ, AR (partial parity / lower out-of-state cap), KS, ME (AGI limit), MN (credit or subtraction), MO, MT, OH, and PA.</p>
+
+  <h2 id="home-plan-deductions">Home-plan-only deduction rules</h2>
+  <p>TODO PLACEHOLDER: Cover per-taxpayer vs. per-beneficiary limits, non-owner/grandparent contributor rules, excess contribution carryforwards, and rollover recapture.</p>
+
+  <h2 id="tax-credits">Tax-credit states</h2>
+  <p>TODO PLACEHOLDER: Explain why credits differ from deductions (IN, OR, UT, VT, and MN’s optional credit).</p>
+
+  <h2 id="no-benefit-states">No-income-tax and no-deduction states</h2>
+  <p>TODO PLACEHOLDER: Cover the 9 no-broad-income-tax states and 4 income-tax states without a 529 deduction (CA, HI, KY, NC).</p>
+
+  <h2 id="break-even-example">Worked break-even example: tax break vs. fees</h2>
+  <p>TODO PLACEHOLDER: Pure-math comparison of a higher-fee home-state plan with a state deduction vs. a lower-fee out-of-state index plan (no provider rankings).</p>
+
+  <h2 id="verify-state-rules">What to check with your state DOR</h2>
+  <p>TODO PLACEHOLDER: Checklist for verifying state caps, carryforwards, contribution deadlines, and recapture on rollovers or 529-to-Roth transfers.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>TODO: FAQ placeholder question</h3>
+  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: '529 plans: a parent’s starting guide', description: 'Ownership, qualified use, fees, and questions to ask before opening.', href: '/guides/529-plans/' },
+    { title: 'Unused 529 plan money and penalty rules', description: 'Beneficiary changes, scholarships, apprenticeships, and non-qualified tax math.', href: '/guides/529-unused-funds-options-and-penalty-rules/' },
+    { title: '529 to Roth IRA rollover rules', description: 'How unused 529 funds can roll to the beneficiary’s Roth IRA and state recapture risks.', href: '/guides/529-to-roth-ira-rollover-rules/' },
+    { title: 'Gift tax and grandparent savings', description: 'How grandparent 529 contributions interact with state deductions and gift limits.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

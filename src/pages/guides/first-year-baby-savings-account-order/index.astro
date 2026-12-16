@@ -1,0 +1,72 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import NewbornSavingsTreeDiagram from '../../../components/diagrams/NewbornSavingsTreeDiagram.astro';
+
+// Phase 1 scaffold — Phase 2 (Claude) fills full 1,100–1,600-word body, 4-stage priority table,
+// worked $100–$300/month newborn budget example, SVG decision tree, and FAQ.
+const stageRows = [
+  { label: 'Stage 1: Household liquidity', cells: ['Parent-owned HYSA / emergency fund', 'TODO: protect cash flow before locking money in child accounts'] },
+  { label: 'Stage 2: Federal claim & pilot', cells: ['Trump Account claim + separate $1,000 pilot (born 2025–2028)', 'TODO: zero out-of-pocket cost; check eligibility & Form 4547'] },
+  { label: 'Stage 3: Primary goal bucket', cells: ['529 (education), Section 128 (employer match), UTMA (flexible), or ABLE (disability)', 'TODO: match account rules to goal'] },
+  { label: 'Stage 4: Family & grandparent gifts', cells: ['Coordinated 529, Trump Account ($5,000 cap), or UTMA gifts', 'TODO: avoid exceeding shared annual caps'] }
+];
+---
+<ArticleLayout
+  title="First-Year Baby Savings Order: Trump Account, 529, HYSA & UTMA"
+  documentTitle="First-Year Baby Savings Order: Account Priority | Child Savings Lab"
+  description="How to prioritize $100–$300 a month in a baby’s first year across emergency HYSA, Trump Account claiming and $1,000 pilot, 529 plans, UTMA, and ABLE."
+  verifiedAt="2026-12-16"
+  effective="2026–2027 federal rules for Trump Accounts, 529 plans, UTMA, and ABLE"
+  sourceIds={['TREASURY-TD-10056', 'IRS-TRUMP-ACCOUNTS', 'IRS-FORM-4547-INSTRUCTIONS', 'SEC-529-INTRO', 'FINRA-INVESTING-CHILDREN', 'IRS-ABLE-OVERVIEW']}
+  summary={[
+    'TODO: On a $100–$300/month budget, keep immediate household liquidity in a parent HYSA before locking dollars into restricted child accounts.',
+    'TODO: Confirm Trump Account setup/claim and the separate $1,000 federal pilot for U.S. citizen children born 2025–2028.',
+    'TODO: Pick one primary monthly bucket by goal—529 for education, Section 128 if an employer contributes, UTMA for flexible gifts, or ABLE for disability—and coordinate grandparent gifts.'
+  ]}
+  contents={[
+    { id: 'order-overview', label: 'The four-stage first-year order' },
+    { id: 'stage-1-hysa', label: 'Stage 1: Short-term liquidity in a parent HYSA' },
+    { id: 'stage-2-trump-pilot', label: 'Stage 2: Claim the Trump Account and $1,000 pilot' },
+    { id: 'stage-3-main-bucket', label: 'Stage 3: Choose your main monthly bucket by goal' },
+    { id: 'stage-4-grandparents', label: 'Stage 4: Coordinate family and grandparent gifts' },
+    { id: 'worked-example', label: 'Worked examples: $100/month vs. $250/month budgets' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="order-overview">The four-stage first-year order</h2>
+  <p>TODO PLACEHOLDER: Frame the first-year priority sequence for new parents allocating $100–$300 per month.</p>
+  <ComparisonTable
+    caption="Four-stage savings priority order during a baby’s first 12 months"
+    columns={['Stage', 'Account or action', 'Why it comes here']}
+    rows={stageRows}
+  />
+  <NewbornSavingsTreeDiagram />
+
+  <h2 id="stage-1-hysa">Stage 1: Short-term liquidity in a parent HYSA</h2>
+  <p>TODO PLACEHOLDER: Explain why parental emergency savings and pediatric/childcare cash cushions come before irrevocable or age-locked child accounts.</p>
+
+  <h2 id="stage-2-trump-pilot">Stage 2: Claim the Trump Account and $1,000 pilot</h2>
+  <p>TODO PLACEHOLDER: Distinguish account claim/activation from the separate $1,000 pilot election for children born 2025–2028; link <a href="/tools/trump-account-eligibility-checker/">Trump Account eligibility checker</a> and <a href="/forms/form-4547-guide/">Form 4547 guide</a>.</p>
+
+  <h2 id="stage-3-main-bucket">Stage 3: Choose your main monthly bucket by goal</h2>
+  <p>TODO PLACEHOLDER: Map goals to 529 plan (college/education), employer Section 128 Trump Account contribution, UTMA (flexible gift), or ABLE (disability).</p>
+
+  <h2 id="stage-4-grandparents">Stage 4: Coordinate family and grandparent gifts</h2>
+  <p>TODO PLACEHOLDER: Show how to route birthday and holiday gifts without breaching shared $5,000 Trump Account or $20,000 ABLE limits; link <a href="/guides/gift-tax-and-grandparent-savings-for-kids/">gift tax and grandparent savings guide</a>.</p>
+
+  <h2 id="worked-example">Worked examples: $100/month vs. $250/month budgets</h2>
+  <p>TODO PLACEHOLDER: Two concrete first-year family scenarios showing how monthly cash flow and gifts split across accounts.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>TODO: FAQ placeholder question</h3>
+  <p>TODO PLACEHOLDER: Include FAQ answers plus one restrained educational-scope sentence.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'Trump Account eligibility checker', description: 'Check auto-account claiming, activation, and the separate $1,000 pilot election.', href: '/tools/trump-account-eligibility-checker/' },
+    { title: 'Form 4547 guide', description: 'Understand when Form 4547 is needed and how official filing paths work.', href: '/forms/form-4547-guide/' },
+    { title: 'Trump Account vs. 529 plan', description: 'Compare long-term growth-period rules against education-focused tax benefits.', href: '/compare/trump-account-vs-529/' },
+    { title: 'Gift tax and grandparent savings', description: 'Coordinate grandparent contributions, 529 superfunding, and annual exclusions.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>
