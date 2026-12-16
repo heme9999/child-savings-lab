@@ -2,7 +2,7 @@
 interface Props { kind: 'status' | 'growth' | 'compare'; }
 const { kind } = Astro.props;
 ---
-<svg class="goal-illustration" viewBox="0 0 144 100" fill="none" aria-hidden="true">
+<svg class="goal-illustration" width="125" height="88" viewBox="0 0 144 100" fill="none" aria-hidden="true">
   {kind === 'status' && <>
     <circle cx="83" cy="48" r="39" fill="#d6e3cb"/>
     <rect x="35" y="19" width="60" height="68" rx="8" fill="#fffdf4" stroke="#245848" stroke-width="2.5"/>

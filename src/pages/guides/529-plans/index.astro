@@ -2,22 +2,49 @@
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 ---
-<ArticleLayout title="529 Plans: A Parent’s Starting Guide" description="Learn what a 529 plan does, who controls it, how qualified education use affects taxes, and which costs and state rules to check before choosing a plan." verifiedAt="2026-10-10" effective="Educational overview reviewed October 10, 2026; state and plan terms vary" sourceIds={['SEC-529-INTRO','SEC-529-QUESTIONS','IRS-529-QA']} summary={[
+<ArticleLayout title="529 Plans: A Parent’s Starting Guide" description="Learn what a 529 plan does, who controls it, how qualified education use affects taxes, and which costs and state rules to check before choosing a plan." verifiedAt="2026-12-16" effective="Educational overview reviewed December 16, 2026; state and plan terms vary" sourceIds={['IRS-PUB-970','SEC-529-INTRO','SEC-529-QUESTIONS','IRS-529-QA']} summary={[
   'A 529 is an education-focused account, not a guaranteed investment return.',
   'Compare your state’s incentives, total fees, and investment choices together.',
   'Qualified use matters. Check the rules for your tax year before withdrawing.'
 ]} contents={[
-  { id: 'purpose', label: 'What a 529 is for' }, { id: 'ownership', label: 'Ownership and control' },
-  { id: 'taxes', label: 'Tax treatment and qualified use' }, { id: 'compare-plans', label: 'A plan-comparison checklist' },
-  { id: 'change-of-plans', label: 'If the education plan changes' }
+  { id: 'purpose', label: 'What a 529 is for' }, { id: 'qualified-uses', label: 'What counts as a qualified use' },
+  { id: 'ownership', label: 'Ownership and control' }, { id: 'taxes', label: 'Tax treatment and qualified use' },
+  { id: 'worked-example', label: 'Worked example: qualified vs. non-qualified' }, { id: 'compare-plans', label: 'A plan-comparison checklist' },
+  { id: 'change-of-plans', label: 'If the education plan changes' }, { id: 'faq', label: 'Common questions' }
 ]}>
   <h2 id="purpose">What a 529 is for</h2>
   <p>A 529 plan helps save for education. Education savings plans invest money in a menu of options; prepaid tuition plans purchase future tuition units or credits under specific program terms. Their risks and restrictions differ. Investment-based plans can lose value, and a state-sponsored label is not a universal guarantee. See the <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/introduction-529-plans-investor-bulletin">SEC’s January 2026 introduction</a>.</p>
+  <h2 id="qualified-uses">What counts as a qualified use</h2>
+  <p>Federal law decides which withdrawals are tax-free; your state and your plan can add their own conditions. The table below summarizes the federal categories described in <a href="https://www.irs.gov/publications/p970">IRS Publication 970</a> and the SEC’s January 2026 bulletin. Amounts and categories have changed several times in recent years, so check the rules for the tax year in which the money comes out.</p>
+  <div class="reference-examples" role="region" aria-label="Federal qualified uses of 529 money" tabindex="0">
+    <table>
+      <caption>Federal qualified uses of 529 money (check the applicable tax year)</caption>
+      <thead><tr><th scope="col">Use</th><th scope="col">Federal treatment</th><th scope="col">What to check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">College tuition and required fees</th><td>Qualified at an eligible college, university, or vocational school</td><td>Subtract tax-free scholarships or other aid used for the same costs.</td></tr>
+        <tr><th scope="row">Books, supplies, equipment, computers, and internet access</th><td>Qualified when required for enrollment or used mainly by the student while enrolled</td><td>Keep receipts that match the withdrawal year.</td></tr>
+        <tr><th scope="row">Room and board</th><td>Qualified for students enrolled at least half-time</td><td>Limited to the school’s cost-of-attendance allowance, or the actual charge for campus housing.</td></tr>
+        <tr><th scope="row">K–12 tuition and certain K–12 costs</th><td>Qualified up to an annual federal cap per student</td><td>The cap and the list of covered costs changed under 2025 law; confirm the figure for your tax year and whether your state follows it.</td></tr>
+        <tr><th scope="row">Registered apprenticeships and recognized credentials</th><td>Fees, books, supplies, and equipment can qualify</td><td>The apprenticeship must be registered with the Department of Labor; credential programs must meet the federal definition.</td></tr>
+        <tr><th scope="row">Student loan repayment</th><td>Up to $10,000 lifetime for the beneficiary, plus a separate $10,000 for each sibling</td><td>Interest paid with tax-free 529 money cannot also be deducted as student loan interest.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Anything outside these categories is a non-qualified withdrawal for federal purposes, even if it is a sensible family expense such as a car or a laptop bought before enrollment.</p>
   <h2 id="ownership">Ownership and control</h2>
   <p>The account holder and the student beneficiary have different roles. The owner generally controls an ordinary 529 account; a custodial 529 funded with the child’s property can have different restrictions. Read the plan’s rules on successor owners, changing beneficiaries, and withdrawals rather than assuming the child receives unrestricted control at 18.</p>
   <h2 id="taxes">Tax treatment and qualified use</h2>
   <p>Contributions are not deductible for federal income-tax purposes. Earnings used for qualified education expenses are generally federally tax-free. State deductions, credits, and withdrawal treatment vary. A nonqualified withdrawal may trigger income tax and an additional federal tax on its earnings portion, subject to exceptions. Start with the <a href="https://www.irs.gov/newsroom/529-plans-questions-and-answers">IRS overview</a>, then verify current-year rules.</p>
   <div class="callout"><strong>Check the year, not just the headline.</strong> Older official pages can still display historical K–12 limits. The dated 2026 SEC bulletin discusses expanded education uses. This guide does not calculate a withdrawal limit or determine whether a particular expense qualifies.</div>
+  <h2 id="worked-example">Worked example: qualified vs. non-qualified withdrawals</h2>
+  <p><strong>This is a hypothetical illustration, not a forecast.</strong> Real returns go up and down, plans charge fees, and tax rates differ by family. The numbers only show how the federal rules divide a withdrawal.</p>
+  <p>Suppose a parent deposits $200 at the end of every month for 18 years (216 deposits) and the account earns a constant hypothetical 5% a year, compounded monthly, with no fees. Total deposits are $200 × 216 = $43,200. The ending balance would be about $69,840, so about $26,640 of it, or 38.1%, is earnings.</p>
+  <ul>
+    <li><strong>Used for qualified expenses:</strong> if the full $69,840 pays qualified costs in the same year, the $26,640 of earnings is free of federal income tax.</li>
+    <li><strong>A $10,000 non-qualified withdrawal:</strong> each withdrawal is treated as part deposits and part earnings, in the same proportion as the account. The earnings portion is $10,000 × $26,640 ÷ $69,840 = $3,814.43. The other $6,185.57 is a return of deposits and is not taxed again.</li>
+    <li><strong>Federal cost of that withdrawal:</strong> at a hypothetical 22% income-tax rate, tax on the earnings portion is $839.18. The 10% additional tax on the same earnings portion is $381.44. Together that is $1,220.62, about 12% of the amount withdrawn, not 32% of the whole $10,000.</li>
+  </ul>
+  <p>Your state may also tax the earnings and may recapture a deduction you claimed on the deposits. The additional 10% does not apply in some cases, such as withdrawals up to the amount of a tax-free scholarship; income tax on the earnings still does. The <a href="/guides/529-unused-funds-options-and-penalty-rules/">guide to unused 529 money</a> walks through those exceptions.</p>
   <h2 id="compare-plans">A plan-comparison checklist</h2>
   <p>Use the <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-10">SEC’s questions to consider</a> and each plan’s offering documents. Write down:</p>
   <ul>
@@ -29,11 +56,23 @@ import NextSteps from '../../../components/NextSteps.astro';
   </ul>
   <h2 id="change-of-plans">If the education plan changes</h2>
   <p>A different beneficiary, later education, or a qualifying rollover may be worth investigating. A 529-to-Roth IRA rollover is restricted, not an unrestricted cash-out: account-age, contribution, beneficiary, and other conditions require review. Before moving money, ask the plan and a tax professional about federal and state consequences, financial aid, and records to keep.</p>
+  <p>If you are still deciding whether a 529 is the right account at all, the <a href="/guides/child-savings-account-comparison/">comparison of five child savings accounts</a> and <a href="/compare/trump-account-vs-529/">Trump Account vs. 529</a> set the options side by side.</p>
   <p>This is independent education, not a plan ranking, enrollment service, or personalized tax or investment advice. No provider pays for placement in this guide.</p>
-  <NextSteps heading="Keep the goal in view." links={[
-    { title: 'Compare five account types', description: 'Include custodial accounts, Roth IRAs, and ABLE programs.', href: '/guides/child-savings-account-comparison/' },
-    { title: 'Trump Account vs. 529', description: 'See how education and long-term investing purposes differ.', href: '/compare/trump-account-vs-529/' },
-    { title: 'UGMA and UTMA custodial accounts', description: 'A flexible gift account the child controls at the state transfer age.', href: '/guides/ugma-utma-custodial-accounts/' },
-    { title: 'Custodial Roth IRA for kids', description: 'Retirement saving for a child with earned income.', href: '/guides/custodial-roth-ira-for-kids/' }
+  <h2 id="faq">Common questions</h2>
+  <h3>Do I have to use my own state’s 529 plan?</h3>
+  <p>No. You can generally open any state’s plan, and the money can be used at eligible schools in any state. The trade-off is taxes: some states give a deduction or credit only for their own plan, some reward any plan, and some offer nothing. Compare that benefit with the fees and investment choices of each plan. Our guide to <a href="/guides/529-state-tax-deductions-and-tax-parity-states/">state 529 tax deductions and parity states</a> shows how to weigh them.</p>
+  <h3>What if my child doesn’t go to college or gets a scholarship?</h3>
+  <p>You have options before a taxable withdrawal. You can keep the money for later study, change the beneficiary to another eligible family member, or use it for an apprenticeship or student loans within the limits above. A scholarship lets you withdraw up to its amount without the 10% additional tax, though income tax on the earnings still applies. See <a href="/guides/529-unused-funds-options-and-penalty-rules/">options and penalty rules for unused 529 money</a>.</p>
+  <h3>Can leftover 529 money go into a Roth IRA?</h3>
+  <p>In limited cases. The 529 must have been open for at least 15 years, the money moved must not include deposits from the last five years, the beneficiary needs earned income, each year’s rollover counts against the IRA contribution limit, and there is a $35,000 lifetime cap. The <a href="/guides/529-to-roth-ira-rollover-rules/">529 to Roth IRA rollover guide</a> covers each condition.</p>
+  <h3>Is a grandparent-owned 529 better than a parent-owned one?</h3>
+  <p>It depends on who should keep control and how gifts are planned. The owner decides on withdrawals and beneficiary changes, so a parent-owned plan keeps those choices with the parents, while a grandparent-owned plan stays with the grandparent and needs a named successor owner. Large deposits can use the gift-tax rules described in our <a href="/guides/gift-tax-and-grandparent-savings-for-kids/">gift tax and grandparent savings guide</a>.</p>
+  <h3>How does a 529 affect FAFSA financial aid?</h3>
+  <p>A 529 owned by a parent for the student is reported as a parent asset, which weighs far less than money the student owns. A grandparent-owned 529 is not reported on the current FAFSA. Individual colleges using their own aid forms may still ask about it. The <a href="/guides/fafsa-impact-child-savings-accounts/">FAFSA guide</a> explains the formula.</p>
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'State 529 tax deductions and parity states', description: 'Weigh a home-state deduction against plan fees.', href: '/guides/529-state-tax-deductions-and-tax-parity-states/' },
+    { title: '529 to Roth IRA rollover rules', description: 'The 15-year rule, the five-year rule, and the $35,000 cap.', href: '/guides/529-to-roth-ira-rollover-rules/' },
+    { title: 'Unused 529 money', description: 'Beneficiary changes, scholarships, and penalty exceptions.', href: '/guides/529-unused-funds-options-and-penalty-rules/' },
+    { title: 'How 529 plans affect FAFSA', description: 'Parent, student, and grandparent ownership compared.', href: '/guides/fafsa-impact-child-savings-accounts/' }
   ]} />
 </ArticleLayout>

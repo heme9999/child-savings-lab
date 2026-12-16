@@ -4,25 +4,86 @@ import ComparisonTable from '../../../components/ComparisonTable.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
 const ageRows = [
-  { label: 'Lifetime gifts can be extended past 21', cells: ['AK, FL, OH, OR, TN, WA (default 21, up to 25); VA (default 18, can be set at 21 or 25)', 'The later age must be written into the transfer when the account is opened'] },
+  { label: 'Lifetime gifts can be extended past 21', cells: ['AK, FL, OH, OR, TN, WA (default 21, up to 25); VA (default 18, can be set at 21 or 25); WY (default 21, up to 30)', 'The later age must be written into the transfer when the account is opened'] },
   { label: 'Age 25 only for will, trust, or similar transfers', cells: ['CA, NV (lifetime gifts default 18, up to 21); PA (lifetime gifts at 21)', 'A parent opening an ordinary brokerage UTMA cannot choose 25'] },
-  { label: 'Age 18, with at most a delay to 21', cells: ['KY (18, no delay); MI (18, gifts can be delayed to 21)', 'Check whether your custodian’s form offers the delay'] },
-  { label: 'Most other states', cells: ['Commonly 21 under UTMA, but not uniform', 'Read your state’s statute; we have not checked every state'] }
+  { label: 'Age 18, with at most a delay to 21', cells: ['KY, MS, SD (18, no delay); DC, ME, MI, OK (18, gifts can be delayed to 21)', 'Check whether your custodian’s form offers the delay'] },
+  { label: 'Age 22', cells: ['LA (22 for all transfers since 2023)', 'No later age can be chosen'] },
+  { label: 'Age 21, no extension', cells: ['All other states; most end fiduciary and obligor transfers at 18 (19 in AL and NE)', 'AR, NJ, NC, and NY let the giver choose an earlier age instead'] }
+];
+
+const stateRows = [
+  { state: 'Alabama', act: 'UTMA', age: '21 for gifts, wills, and trusts; 19 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Ala. Code § 35-5A-21' },
+  { state: 'Alaska', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'A lifetime gift, will, or trust may name any age from 18 to 25 at creation; the title may also give a six-month withdrawal right at 21.', cite: 'Alaska Stat. §§ 13.46.190, 13.46.195' },
+  { state: 'Arizona', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Ariz. Rev. Stat. § 14-7670' },
+  { state: 'Arkansas', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'The transferor may set an earlier age from 18 to 21 at creation. No extension past 21.', cite: 'Ark. Code Ann. § 9-26-220' },
+  { state: 'California', act: 'UTMA', age: '18 for all transfers', note: 'A lifetime gift may be delayed to 21; a will, trust, nomination, or power of appointment may be delayed to 25. The later age must be stated at transfer.', cite: 'Cal. Prob. Code §§ 3920, 3920.5' },
+  { state: 'Colorado', act: 'UTMA', age: '21 for all transfers', note: 'No extension past 21.', cite: 'Colo. Rev. Stat. § 11-50-121' },
+  { state: 'Connecticut', act: 'UTMA', age: '21 for all transfers', note: 'No extension past 21. The custodian may move the property into a qualifying minor’s trust.', cite: 'Conn. Gen. Stat. § 45a-559e' },
+  { state: 'Delaware', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Del. Code tit. 12, § 4520' },
+  { state: 'District of Columbia', act: 'UTMA', age: '18 for all transfers', note: 'For a gift, will, or trust, the transferor may choose 21 at creation by adding “(21)” after the act’s name.', cite: 'D.C. Code §§ 21-309(d), 21-320' },
+  { state: 'Florida', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'A lifetime gift, will, or trust may be extended to 25 at creation. For a lifetime gift, the young adult can compel distribution at 21 during a 30-day window after written notice from the custodian.', cite: 'Fla. Stat. § 710.123' },
+  { state: 'Georgia', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Ga. Code Ann. § 44-5-130' },
+  { state: 'Hawaii', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Haw. Rev. Stat. § 553A-20' },
+  { state: 'Idaho', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Idaho Code § 68-820' },
+  { state: 'Illinois', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: '760 ILCS 20/21' },
+  { state: 'Indiana', act: 'UTMA', age: '21 for all transfers', note: 'No extension past 21.', cite: 'Ind. Code § 30-2-8.5-35' },
+  { state: 'Iowa', act: 'UTMA', age: '21 for all transfers', note: 'No extension past 21.', cite: 'Iowa Code § 565B.20' },
+  { state: 'Kansas', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Kan. Stat. Ann. § 38-1721' },
+  { state: 'Kentucky', act: 'UTMA', age: '18 for all transfers', note: 'No extension past 18.', cite: 'Ky. Rev. Stat. § 385.202' },
+  { state: 'Louisiana', act: 'UTMA', age: '22 for all transfers (earlier on judicial emancipation)', note: 'Raised from 18 to 22 in 2023. No extension past 22.', cite: 'La. Rev. Stat. § 9:770' },
+  { state: 'Maine', act: 'UTMA', age: '18 for all transfers', note: 'For a gift, will, or trust, the transferor may set a later age up to 21 in writing at creation.', cite: 'Me. Rev. Stat. tit. 33, § 1671' },
+  { state: 'Maryland', act: 'UTMA', age: '21 for gifts, wills, trusts, and fiduciary transfers; 18 for obligor transfers', note: 'No extension past 21.', cite: 'Md. Code, Est. & Trusts § 13-320' },
+  { state: 'Massachusetts', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Mass. Gen. Laws ch. 201A, § 20' },
+  { state: 'Michigan', act: 'UTMA', age: '18 for all transfers', note: 'A gift, will, or trust may delay the transfer to 21 using the statutory wording at creation.', cite: 'Mich. Comp. Laws §§ 554.546, 554.547' },
+  { state: 'Minnesota', act: 'UTMA', age: '21 for all transfers', note: 'No extension past 21. If the custodian fails to transfer, the young adult can use a statutory affidavit procedure.', cite: 'Minn. Stat. § 527.40' },
+  { state: 'Mississippi', act: 'UTMA', age: '18 for all transfers', note: 'Lowered from 21 to 18 for gifts, wills, and trusts in 2023. No extension.', cite: 'Miss. Code Ann. § 91-20-41' },
+  { state: 'Missouri', act: 'Missouri Transfers to Minors Law (UTMA-style)', age: '21 for donor transfers; other transfers can end at 18 on the minor’s request', note: 'No extension past 21.', cite: 'Mo. Rev. Stat. § 404.051' },
+  { state: 'Montana', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Mont. Code Ann. § 72-26-803' },
+  { state: 'Nebraska', act: 'UTMA', age: '21 for gifts, wills, and trusts; 19 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Neb. Rev. Stat. § 43-2721' },
+  { state: 'Nevada', act: 'UTMA', age: '18 for all transfers', note: 'A lifetime gift may be delayed to 21; a will, trust, nomination, or power of appointment may be delayed to 25. The later age must be stated at transfer.', cite: 'Nev. Rev. Stat. §§ 167.034, 167.095' },
+  { state: 'New Hampshire', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21. The custodian may transfer to a qualified minor’s trust without a court order.', cite: 'N.H. Rev. Stat. Ann. § 463-A:20' },
+  { state: 'New Jersey', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'The transferor may set an earlier age from 18 to 21 at creation. No extension past 21.', cite: 'N.J. Stat. Ann. §§ 46:38A-31, 46:38A-52' },
+  { state: 'New Mexico', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'N.M. Stat. Ann. § 46-7-31' },
+  { state: 'New York', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'The donor may choose 18 instead of 21 at creation. No extension past 21.', cite: 'N.Y. Est. Powers & Trusts Law §§ 7-6.20, 7-6.21' },
+  { state: 'North Carolina', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'The transferor may set an earlier age from 18 to 21 at creation. No extension past 21.', cite: 'N.C. Gen. Stat. § 33A-20' },
+  { state: 'North Dakota', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'N.D. Cent. Code § 47-24.1-20' },
+  { state: 'Ohio', act: 'UTMA (Ohio Transfers to Minors Act)', age: '21 by default', note: 'The transferor may set 18 to 21, or extend a lifetime gift, will, or trust to 25 at creation. For a lifetime gift past 21, the young adult has 60 days after turning 21 to request delivery unless the instrument says otherwise.', cite: 'Ohio Rev. Code §§ 5814.04, 5814.09' },
+  { state: 'Oklahoma', act: 'UTMA', age: '18 for all transfers', note: 'For a gift, will, or trust, the transferor may set a later age up to 21 at creation.', cite: 'Okla. Stat. tit. 58, § 1221' },
+  { state: 'Oregon', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'A lifetime gift, will, or trust may delay the transfer to 25 if specified at creation.', cite: 'Or. Rev. Stat. §§ 126.869, 126.872' },
+  { state: 'Pennsylvania', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'A will, trust, nomination, or power of appointment may delay the transfer to 25. An ordinary lifetime gift cannot be delayed past 21.', cite: '20 Pa. Cons. Stat. §§ 5320, 5321' },
+  { state: 'Rhode Island', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'R.I. Gen. Laws § 18-7-21' },
+  { state: 'South Carolina', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'Replaced UGMA with UTMA in 2022; accounts opened under the old act keep its terms. No extension past 21.', cite: 'S.C. Code Ann. § 63-5-700' },
+  { state: 'South Dakota', act: 'UTMA', age: '18 for all transfers', note: 'No extension past 18.', cite: 'S.D. Codified Laws § 55-10A-22' },
+  { state: 'Tennessee', act: 'UTMA', age: '21 by default', note: 'The instrument may extend the transfer to 25. For a lifetime gift, it must state that the delay makes it a gift of a future interest.', cite: 'Tenn. Code Ann. § 35-7-121' },
+  { state: 'Texas', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Tex. Prop. Code § 141.021' },
+  { state: 'Utah', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'Recodified from § 75-5a-121. No extension past 21.', cite: 'Utah Code Ann. § 75A-8-121' },
+  { state: 'Vermont', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'Replaced UGMA with UTMA in 2015; accounts opened under the old act keep its terms. No extension past 21.', cite: 'Vt. Stat. Ann. tit. 14, § 3230' },
+  { state: 'Virginia', act: 'UTMA', age: '18 by default', note: 'The transferor may set 21 or 25 by adding “(21)” or “(25)” after the act’s name. For a lifetime gift set to 25, the young adult may demand the property at 21 during a 30-day window.', cite: 'Va. Code Ann. §§ 64.2-1908, 64.2-1919' },
+  { state: 'Washington', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'For transfers on or after July 1, 2007, the transferor may extend the transfer to 25 at creation, and financial institutions must offer the option.', cite: 'Wash. Rev. Code § 11.114.200' },
+  { state: 'West Virginia', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'W. Va. Code § 36-7-20' },
+  { state: 'Wisconsin', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'No extension past 21.', cite: 'Wis. Stat. § 54.892' },
+  { state: 'Wyoming', act: 'UTMA', age: '21 for gifts, wills, and trusts; 18 for fiduciary and obligor transfers', note: 'The transferor may set an age up to 30 at creation, including for lifetime gifts. A custodian may also extend the term by written notice; the young adult can compel distribution within 90 days of that notice.', cite: 'Wyo. Stat. Ann. §§ 34-13-133, 34-13-138, 34-13-139' }
 ];
 
 const statutes = [
   { label: 'Alaska Stat. §§ 13.46.190, 13.46.195', href: 'https://www.akleg.gov/basis/statutes.asp#13.46.195' },
+  { label: 'D.C. Code §§ 21-309, 21-320', href: 'https://code.dccouncil.gov/us/dc/council/code/sections/21-320' },
   { label: 'Cal. Prob. Code § 3920.5', href: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PROB&sectionNum=3920.5' },
   { label: 'Fla. Stat. § 710.123', href: 'http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0710/Sections/0710.123.html' },
   { label: 'Ky. Rev. Stat. § 385.202', href: 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=35819' },
+  { label: 'La. Rev. Stat. § 9:770', href: 'https://codes.findlaw.com/la/revised-statutes/la-rev-stat-tit-9-sect-770.html' },
   { label: 'Mich. Comp. Laws §§ 554.546, 554.547', href: 'https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-546' },
+  { label: 'Miss. Code Ann. § 91-20-41', href: 'https://law.justia.com/codes/mississippi/title-91/chapter-20/section-91-20-41/' },
   { label: 'Nev. Rev. Stat. §§ 167.034, 167.095', href: 'https://www.leg.state.nv.us/NRS/NRS-167.html' },
   { label: 'Ohio Rev. Code §§ 5814.04, 5814.09', href: 'https://codes.ohio.gov/ohio-revised-code/section-5814.09' },
   { label: 'Or. Rev. Stat. §§ 126.869, 126.872', href: 'https://www.oregonlegislature.gov/bills_laws/ors/ors126.html' },
   { label: '20 Pa. C.S. § 5321', href: 'https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/20/00.053.021.000..HTM' },
+  { label: 'S.C. Code Ann. §§ 63-5-601 to 63-5-715', href: 'https://www.scstatehouse.gov/code/t63c005.php' },
   { label: 'Tenn. Code § 35-7-121', href: 'https://codes.findlaw.com/tn/title-35-fiduciaries-and-trust-estates/tn-code-sect-35-7-121/' },
   { label: 'Va. Code §§ 64.2-1908, 64.2-1919', href: 'https://law.lis.virginia.gov/vacode/title64.2/chapter19/section64.2-1919/' },
-  { label: 'Wash. Rev. Code § 11.114.200', href: 'https://app.leg.wa.gov/RCW/default.aspx?cite=11.114.200' }
+  { label: '14 V.S.A. § 3230', href: 'https://legislature.vermont.gov/statutes/section/14/115/03230' },
+  { label: 'Wash. Rev. Code § 11.114.200', href: 'https://app.leg.wa.gov/RCW/default.aspx?cite=11.114.200' },
+  { label: 'Wyo. Stat. §§ 34-13-133, 34-13-138, 34-13-139', href: 'https://codes.findlaw.com/wy/title-34-property-conveyances-and-security-transactions/wy-st-sect-34-13-139.html' }
 ];
 ---
 <ArticleLayout
@@ -34,12 +95,13 @@ const statutes = [
   sourceIds={['FINRA-INVESTING-CHILDREN', 'FINRA-CUSTODIAL', 'IRS-KIDDIE-TAX', 'IRS-REV-PROC-2025-32', 'IRS-REV-PROC-2026-35', 'FSA-AVG-2026-27-CH3']}
   summary={[
     'Money in a UGMA or UTMA account is an irrevocable gift to the child. State law, not the parent, decides when the child takes control.',
-    'Many states hand over the account at 21, some at 18. Several let a lifetime gift run to 25, while California, Nevada, and Pennsylvania allow 25 only for transfers under a will, trust, or similar instrument.',
+    'Many states hand over the account at 21, some at 18, and Louisiana at 22. Several let a lifetime gift run to 25 (Wyoming to 30), while California, Nevada, and Pennsylvania allow 25 only for transfers under a will, trust, or similar instrument.',
     'Start preparing about three years before the handover: cost-basis records, kiddie tax planning, the FAFSA, spending rules, and the broker’s re-titling steps.'
   ]}
   contents={[
     { id: 'irrevocable-handover', label: 'Why transfer age is a legal rule, not a family choice' },
     { id: 'state-table', label: 'UGMA and UTMA transfer ages by state' },
+    { id: 'all-states', label: 'All 50 states and DC' },
     { id: 'extension-rules', label: 'How age-25 extensions actually work' },
     { id: 'worked-example', label: 'Worked example: planning ahead of an age-21 transfer' },
     { id: 'three-year-checklist', label: '3-year pre-transfer preparation checklist' },
@@ -51,18 +113,28 @@ const statutes = [
   <p>Three things follow. A parent cannot take the money back or move it to a sibling. A parent cannot decide, when the child turns 18, that the child is not ready. And the age is fixed by the state law named when the account was set up, together with any later age written into the transfer at that time. Moving to another state does not normally rewrite it. Most states now use UTMA, though some older accounts were opened under UGMA and keep their original terms.</p>
 
   <h2 id="state-table">UGMA and UTMA transfer ages by state</h2>
-  <p>The table groups the states whose statutes we read on December 16, 2026. “Lifetime gift” means an ordinary irrevocable gift, such as a parent or grandparent opening a custodial brokerage account. Other transfers, such as from a will, a trust, or a court-approved fiduciary, follow separate rules and sometimes a different default age.</p>
+  <p>The first table groups the 50 states and the District of Columbia by their transfer-to-minors statutes as read on December 16, 2026; the full list follows. “Lifetime gift” means an ordinary irrevocable gift, such as a parent or grandparent opening a custodial brokerage account. Other transfers, such as from a will, a trust, or a court-approved fiduciary, follow separate rules and sometimes a different default age.</p>
   <ComparisonTable
     caption="UGMA and UTMA age-of-termination categories by state"
     columns={['Transfer age category', 'States', 'What it means at setup']}
     rows={ageRows}
   />
   <p><small>In some states that let a lifetime gift run past 21, such as Florida, Ohio, Virginia, Alaska, and Tennessee, the law may give the young adult a window to withdraw at 21, and an extension past 21 may affect whether the gift qualifies for the federal annual gift tax exclusion under the present-interest rules of IRC § 2503(c). Check the specific state statute and the custodian agreement before opening the account.</small></p>
-  <p>Statutes checked:</p>
+  <p>Statutes linked for the states discussed in this guide (every state’s citation is in the full table below):</p>
   <ul>
     {statutes.map((s) => <li><a href={s.href}>{s.label}</a></li>)}
   </ul>
-  <p>States not named here were not checked for this guide. Wyoming is often described as allowing a delay to 30, but we could not read the current statute text, so it is left out. Before relying on any age, read your state’s current statute and your custodian’s account agreement.</p>
+
+  <h2 id="all-states">All 50 states and DC</h2>
+  <p>Every state and the District of Columbia now uses a Uniform Transfers to Minors Act or, in Missouri, a similar transfers-to-minors law. Some accounts opened years ago under an older Uniform Gifts to Minors Act still follow that act’s terms.</p>
+  <div class="reference-examples" role="region" aria-label="All 51 jurisdictions UTMA transfer ages" tabindex="0">
+    <table>
+      <caption>Custodial account transfer ages in all 50 states and the District of Columbia</caption>
+      <thead><tr><th scope="col">State / Jurisdiction</th><th scope="col">Act (UTMA / UGMA)</th><th scope="col">Default Transfer Age</th><th scope="col">Optional Extension &amp; Key Statutory Note</th></tr></thead>
+      <tbody>{stateRows.map((row) => <tr><th scope="row">{row.state}</th><td>{row.act}</td><td>{row.age}</td><td>{row.note} <small>({row.cite})</small></td></tr>)}</tbody>
+    </table>
+  </div>
+  <p><small>Table note: “Gifts, wills, and trusts” are transfers a person chooses to make; “fiduciary and obligor transfers” come from an executor, trustee, or someone who owes the child money without a document naming a custodian. Ages change when legislatures amend these acts. Before opening an account or relying on an age, read your state’s current statute and the custodian’s account agreement. Accounts opened under an older UGMA keep the terms of the law in force when they were opened.</small></p>
 
   <h2 id="extension-rules">How age-25 extensions actually work</h2>
   <p>A later transfer age is not something a custodian can add later. In the states that allow it for lifetime gifts, the transferor must state it when making the gift, usually in the account title or the custodian’s form. Some examples from the statutes:</p>
@@ -72,6 +144,7 @@ const statutes = [
     <li><strong>Ohio</strong> allows a gift to be delayed to 25, and the young adult can request delivery within 60 days after turning 21 unless the gift instrument says otherwise.</li>
     <li><strong>Tennessee</strong> allows up to 25 if the instrument says so. For a lifetime gift, the instrument must also state that the delay makes it a gift of a future interest.</li>
     <li><strong>Virginia</strong> defaults to 18. Adding “(21)” or “(25)” after the act’s name in the title sets a later age; with 25, the young adult can still ask for delivery at 21 during a set window.</li>
+    <li><strong>Wyoming</strong> lets the transferor choose any age up to 30 when the transfer is made, including for a lifetime gift. Separately, a custodian may extend the term by written notice, but the young adult can compel immediate distribution within 90 days of that notice.</li>
     <li><strong>California, Nevada, and Pennsylvania</strong> allow 25 only when a will, trust, or similar instrument directs it. In California and Nevada a lifetime gift defaults to 18 and can run to 21 at most; in Pennsylvania it ends at 21.</li>
   </ul>
   <p>Many brokerages offer only their default age on the online form. If you want a later age that your state allows, ask the custodian before funding the account.</p>
@@ -96,7 +169,7 @@ const statutes = [
 
   <h2 id="faq">Common questions</h2>
   <h3>Can the custodian delay the transfer if the child is not ready?</h3>
-  <p>No. Once the state age is reached, the custodian must hand over the property. Only a later age set in the original transfer, where state law allows one, changes that.</p>
+  <p>Generally no. Once the state age is reached, the custodian must hand over the property. Only a later age set in the original transfer, where state law allows one, changes that. Wyoming is a narrow exception: a custodian may propose an extension by written notice under Wyo. Stat. § 34-13-139, and the young adult can still demand distribution within 90 days.</p>
   <h3>What if we moved to another state?</h3>
   <p>The account usually stays governed by the state law named when it was created. Check the account title and agreement.</p>
   <h3>Is this legal advice for my family?</h3>
