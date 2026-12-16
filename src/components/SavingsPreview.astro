@@ -8,7 +8,7 @@ const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency
   <div class="preview-body">
     <div class="preview-heading-row">
       <h2 id="preview-heading">Estimate a Trump Account balance at 18</h2>
-      <svg class="preview-sprout" viewBox="0 0 64 72" aria-hidden="true"><circle cx="36" cy="25" r="24" fill="#f5d88c"/><path d="M30 60V29M30 43C10 44 8 26 8 26c19-2 23 8 22 17ZM30 33C29 15 48 12 48 12c5 15-6 21-18 21Z" fill="#91b69c" stroke="#173f37" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 61h27l-4 8H21Z" fill="#dba586" stroke="#173f37" stroke-width="2.5"/></svg>
+      <svg class="preview-sprout" width="42" height="48" viewBox="0 0 64 72" aria-hidden="true"><circle cx="36" cy="25" r="24" fill="#f5d88c"/><path d="M30 60V29M30 43C10 44 8 26 8 26c19-2 23 8 22 17ZM30 33C29 15 48 12 48 12c5 15-6 21-18 21Z" fill="#91b69c" stroke="#173f37" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 61h27l-4 8H21Z" fill="#dba586" stroke="#173f37" stroke-width="2.5"/></svg>
     </div>
     <div class="preview-presets" role="group" aria-label="Monthly family contribution">
       <button type="button" data-monthly="50" aria-pressed="false" disabled>$50<span> / month</span></button>
@@ -21,7 +21,7 @@ const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency
       <p><span id="preview-contributed">{usd(example.totalContributed)}</span> contributed · <span id="preview-growth">{usd(example.investmentGrowth)}</span> modeled change</p>
     </div>
     <figure class="preview-chart">
-      <svg viewBox="0 0 360 160" preserveAspectRatio="none" role="img" aria-labelledby="preview-chart-title" aria-describedby="preview-chart-description">
+      <svg width="360" height="105" viewBox="0 0 360 160" preserveAspectRatio="none" role="img" aria-labelledby="preview-chart-title" aria-describedby="preview-chart-description">
         <title id="preview-chart-title">Illustrative savings over time</title>
         <desc id="preview-chart-description">The solid line shows the modeled balance; the dashed line shows contributions. This is a hypothetical illustration, not market history or a forecast.</desc>
         <path d="M8 16H352M8 80H352M8 144H352" stroke="#d9e1d8" stroke-width="1"/>

@@ -4,7 +4,7 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { referenceScenarios } from '../../data/reference-scenarios';
 const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 ---
-<ArticleLayout title="Research and calculator methodology" description="How Child Savings Lab verifies rules, labels uncertainty, calculates projections, protects privacy, and keeps comparisons independent." verifiedAt="2026-12-04" verificationScope="December 4 re-check: the growth-period end, the $5,000 and $2,500 limits, the pilot birth window, and the 0.10% fund-fee ceiling against the IRS Trump Accounts page, the Form 4547 instructions, and Section 530A; and the Federal Register status of TD 10056 and its companion proposal. Claim and gift sources keep their November 27 review." effective="Current checker and growth calculator; individual source records have their own review dates" sourceIds={['TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS','IRS-FORM-4547-INSTRUCTIONS','IRS-PROPOSED-INVESTMENTS-2026']}>
+<ArticleLayout title="Research and calculator methodology" description="How Child Savings Lab verifies rules, labels uncertainty, calculates projections, protects privacy, and keeps comparisons independent." verifiedAt="2026-12-16" verificationScope="December 16: the claims and gifts review description was rewritten for readers. December 4 re-check: the growth-period end, the $5,000 and $2,500 limits, the pilot birth window, and the 0.10% fund-fee ceiling against the IRS Trump Accounts page, the Form 4547 instructions, and Section 530A; and the Federal Register status of TD 10056 and its companion proposal. Claim and gift sources keep their November 27 review." effective="Current checker and growth calculator; individual source records have their own review dates" sourceIds={['TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS','IRS-FORM-4547-INSTRUCTIONS','IRS-PROPOSED-INVESTMENTS-2026']}>
   <h2>Source hierarchy</h2>
   <p>We begin with statutes, IRS forms and instructions, Treasury or IRS guidance, Federal Register material, and Department of Labor releases. Financial institutions and publishers may inform industry context, but they do not define federal rules.</p>
   <h2>Rule records</h2>
@@ -33,11 +33,13 @@ const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency
   <p>Accounts are compared by purpose, eligibility, ownership and control, contribution framework, tax treatment, investment limits, withdrawal rules, and age transitions. No account or provider receives a higher position because of compensation.</p>
   <h2 id="claim-updates">Reviewing account claims and gifts</h2>
   <p>We identify the date and group for each reported claim rate. Donor statements, program-wide totals and market prices describe different things. Gift eligibility is a separate question for each program. We use official account and donor records to check delivery and record unknowns when those records do not answer a question. See the <a href="/sources/#claim-update-sources">November 27 sources</a>.</p>
+  <p>Claims and gifts are reviewed against a few fixed principles:</p>
   <ul>
-    <li>After the November 30, 2026 comment deadline, check for extensions, new Treasury or IRS instructions and publication of any final rule. Review affected statements when controlling guidance changes.</li>
-    <li>In December 2026, check the announced company-share transfer, eligible account definition and cutoff. Recheck the personal-share transfer when its stated June 2027 window arrives or new details become public.</li>
-    <li>Keep the November 25 close as a dated market illustration. Revisit the price context when the announced gift’s status changes.</li>
+    <li>Temporary Treasury and IRS rules are treated as in effect until they are replaced or withdrawn. Proposed rules are labeled as proposed and are not presented as final until Treasury or the IRS publishes final guidance.</li>
+    <li>Corporate and individual gift pledges are described as announced commitments. Eligibility, cutoff dates and transfer mechanics are updated only when the program or the donor publishes them, and unanswered details stay marked as unknown.</li>
+    <li>Market prices quoted for share-based gifts carry their date and are historical illustrations, not current values.</li>
   </ul>
+  <p>When controlling guidance or a donor announcement changes, the affected pages, their review dates and the <a href="/changelog/">changelog</a> are updated together.</p>
   <h2>Corrections</h2>
   <p>If an important rule is wrong or outdated, we update the rule record, affected pages, verification date, and tests together. Contact details are on the <a href="/contact/">contact page</a>.</p>
   <TrumpRuleNote />

@@ -1,12 +1,12 @@
 ---
 import { formatReviewDate } from '../lib/dates';
 import { siteAuthor } from '../data/site';
-interface Props { date: string; effective: string; verificationUrl?: string; verificationScope?: string; }
-const { date, effective, verificationUrl, verificationScope } = Astro.props;
+interface Props { date: string; effective: string; verificationUrl?: string; verificationScope?: string; dateLabel?: string; }
+const { date, effective, verificationUrl, verificationScope, dateLabel = 'Last verified' } = Astro.props;
 ---
 <div class="article-meta">
   <p class="author-byline">Written by <a href={siteAuthor.href} rel="author">{siteAuthor.name}</a> · Not a licensed adviser</p>
-  <p>Last verified: <time datetime={date} data-review-date>{formatReviewDate(date)}</time>{verificationUrl && <> against <a href={verificationUrl}>IRS.gov</a></>}</p>
+  <p>{dateLabel}: <time datetime={date} data-review-date>{formatReviewDate(date)}</time>{verificationUrl && <> against <a href={verificationUrl}>IRS.gov</a></>}</p>
   {verificationScope && <p>{verificationScope}</p>}
   <details>
     <summary>Review scope &amp; publication</summary>

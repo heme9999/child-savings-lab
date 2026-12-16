@@ -8,6 +8,9 @@ import { readBuildManifest, validateSitemapConsistency } from './lib/site-manife
 const root = resolve('dist');
 const baselineDir = resolve('.orca-baseline');
 const baselinePath = join(baselineDir, 'seo-baseline.json');
+// Later rounds (e.g. the final cleanup) keep a newer TDH + /authors/ snapshot here; used when the
+// Route B Phase 0 snapshot is not present in the current workspace.
+const cleanupBaselinePath = join(baselineDir, 'cleanup-baseline.json');
 
 export const NEW_GUIDE_ROUTES = [
   '/guides/kiddie-tax-rules-form-8615-vs-8814/',
@@ -59,7 +62,7 @@ function countBodyWords(doc) {
   const body = doc.querySelector('.article-body');
   if (!body) return 0;
   const clone = body.cloneNode(true);
-  for (const selector of ['.article-contents', '.next-steps', '.source-box', 'script', 'style', 'svg']) {
+  for (const selector of ['.article-contents', '.next-steps', '.source-box', '.comparison-mobile', 'script', 'style', 'svg']) {
     for (const el of clone.querySelectorAll(selector)) el.remove();
   }
   const text = (clone.textContent ?? '').replace(/\s+/g, ' ').trim();
@@ -95,11 +98,17 @@ const manifest = readBuildManifest(root);
 const pageByRoute = new Map(manifest.pages.map((p) => [p.route, p]));
 
 // 1. SEO Baseline comparison + /authors/ bio byte check
-if (!existsSync(baselinePath)) {
+const usingCleanupBaseline = !existsSync(baselinePath) && existsSync(cleanupBaselinePath);
+if (!existsSync(baselinePath) && !usingCleanupBaseline) {
   blockers.push(`Missing Phase 0 baseline snapshot: ${baselinePath}`);
 } else {
-  const baseline = JSON.parse(readFileSync(baselinePath, 'utf8'));
-  info.push(`Loaded Phase 0 baseline (${baseline.publicPageCount} public pages, commit ${baseline.gitCommit.slice(0, 7)})`);
+  const baseline = JSON.parse(readFileSync(usingCleanupBaseline ? cleanupBaselinePath : baselinePath, 'utf8'));
+  if (usingCleanupBaseline) {
+    // The cleanup snapshot stores the bio hashes under authorsBio, with the text hash taken on whitespace-normalized text.
+    baseline.authorsBioTextSha256 = baseline.authorsBio?.textSha256;
+    baseline.authorsBioHtmlSha256 = baseline.authorsBio?.htmlSha256;
+  }
+  info.push(`Loaded ${usingCleanupBaseline ? 'cleanup' : 'Phase 0'} baseline (${baseline.publicPageCount} public pages, commit ${baseline.gitCommit.slice(0, 7)})`);
 
   for (const expected of baseline.pages) {
     const built = pageByRoute.get(expected.route);
@@ -135,7 +144,8 @@ if (!existsSync(baselinePath)) {
     const bioHtml = bioEl?.innerHTML ?? '';
     dom.window.close();
 
-    if (sha256(bioText) !== baseline.authorsBioTextSha256) {
+    const bioTextForHash = usingCleanupBaseline ? bioText.replace(/\s+/g, ' ').trim() : bioText;
+    if (sha256(bioTextForHash) !== baseline.authorsBioTextSha256) {
       blockers.push('[/authors/ bio] Text content of /authors/ .article-body changed vs Phase 0 baseline');
     }
     if (sha256(bioHtml) !== baseline.authorsBioHtmlSha256) {
@@ -369,11 +379,15 @@ if (homePage) {
     }
   }
 }
+// The final cleanup (task 3.4) caps the comparison page's NextSteps at 4–6 links, so a new guide may be
+// linked from the comparison page or, failing that, from both / and /tools/.
 const comparisonPage = pageByRoute.get('/guides/child-savings-account-comparison/');
 if (comparisonPage) {
   for (const route of NEW_GUIDE_ROUTES) {
-    if (!comparisonPage.html.includes(`href="${route}"`)) {
-      blockers.push(`[Nav comparison] Missing link to ${route}`);
+    const link = `href="${route}"`;
+    const linkedElsewhere = Boolean(homePage?.html.includes(link) && toolsPage?.html.includes(link));
+    if (!comparisonPage.html.includes(link) && !linkedElsewhere) {
+      blockers.push(`[Nav comparison] Missing link to ${route} (not on the comparison page, nor on both / and /tools/)`);
     }
   }
 }
