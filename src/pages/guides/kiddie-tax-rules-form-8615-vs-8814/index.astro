@@ -1,0 +1,125 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import KiddieTaxLadderDiagram from '../../../components/diagrams/KiddieTaxLadderDiagram.astro';
+
+const rp2025 = 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf';
+const rp2026 = 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf';
+const topic553 = 'https://www.irs.gov/taxtopics/tc553';
+const i8615 = 'https://www.irs.gov/instructions/i8615';
+const i8814 = 'https://www.irs.gov/instructions/i8814';
+
+const thresholdRows = [
+  { label: 'Tier 1: no tax', cells: ['First $1,350', 'First $1,400', 'Covered by the child’s dependent standard deduction'] },
+  { label: 'Tier 2: child’s own rate', cells: ['Next $1,350 ($1,351–$2,700)', 'Next $1,400 ($1,401–$2,800)', 'Usually 10% for ordinary income; qualified dividends can be 0%'] },
+  { label: 'Tier 3: parent’s rate', cells: ['Over $2,700', 'Over $2,800', 'Figured on Form 8615 with the parent’s rates'] },
+  { label: 'Form 8814 election range', cells: ['More than $1,350 and less than $13,500', 'More than $1,400 and less than $14,000', 'Interest and dividends only; child’s gross income test'] }
+];
+
+const formRows = [
+  { label: 'Whose return', cells: ['The child files a return and attaches Form 8615', 'The parent reports the child’s income; the child usually files no return'] },
+  { label: 'Income allowed', cells: ['Any unearned income, including gains, plus earned income', 'Only interest and dividends (including capital gain distributions and Alaska Permanent Fund dividends)'] },
+  { label: 'Age limit', cells: ['Under 18, 18, or a full-time student 19–23, with support tests', 'Under 19, or a full-time student under 24'] },
+  { label: 'Effect on parent AGI', cells: ['None', 'Raises it, which can reduce credits and deductions and change the FAFSA'] },
+  { label: 'Qualified dividends in tier 2', cells: ['Taxed at the child’s rates, often 0%', 'Taxed at 10%: up to $135 more in 2026 and $140 more in 2027'] }
+];
+---
+<ArticleLayout
+  title="2026 & 2027 Kiddie Tax Rules: Thresholds and Form 8615 vs. 8814"
+  documentTitle="2026–2027 Kiddie Tax Rules: Form 8615 vs. 8814 | Child Savings Lab"
+  description="2026 ($2,700) and 2027 ($2,800) kiddie tax thresholds, age and support tests, worked examples, and when Form 8615 beats Form 8814."
+  verifiedAt="2026-12-16"
+  effective="2026 (Rev. Proc. 2025-32; Topic 553) and 2027 (Rev. Proc. 2026-35) federal rules"
+  sourceIds={['IRS-REV-PROC-2025-32', 'IRS-KIDDIE-TAX', 'IRS-REV-PROC-2026-35', 'IRS-FORM-8615-INSTRUCTIONS', 'IRS-FORM-8814-INSTRUCTIONS', 'IRS-IR-2026-133']}
+  summary={[
+    'For 2026, a child’s first $1,350 of unearned income is tax-free, the next $1,350 is taxed at the child’s rate, and anything over $2,700 is taxed at the parent’s rate. For 2027 the figures are $1,400, $1,400, and $2,800.',
+    'The rules reach children under 18, 18-year-olds, and full-time students aged 19 to 23 whose earned income does not cover more than half of their support.',
+    'Form 8615 keeps the income on the child’s return. Form 8814 moves it to the parent’s return, which is simpler but raises the parent’s AGI.'
+  ]}
+  contents={[
+    { id: 'thresholds', label: '2026 and 2027 thresholds at a glance' },
+    { id: 'who-is-covered', label: 'Who is subject to the kiddie tax' },
+    { id: 'income-types', label: 'Ordinary interest vs. qualified dividends and capital gains' },
+    { id: 'form-8615-vs-8814', label: 'Form 8615 vs. Form 8814' },
+    { id: 'worked-examples', label: 'Worked examples' },
+    { id: 'planning-checks', label: 'Practical checks for custodial accounts' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="thresholds">2026 and 2027 thresholds at a glance</h2>
+  <p>The “kiddie tax” stops families from moving investment income into a child’s name just to have it taxed at a lower rate. It does not tax a child’s wages from a job. It applies to <strong>unearned income</strong>: interest, dividends, capital gains, taxable scholarship amounts, and similar income, including the earnings in a <a href="/guides/ugma-utma-custodial-accounts/">UGMA or UTMA custodial account</a>.</p>
+  <p>The thresholds move with inflation. For tax year 2026, <a href={rp2025}>Revenue Procedure 2025-32, section 3.02</a>, sets the base amount at $1,350, and <a href={topic553}>IRS Topic No. 553</a> uses the resulting $2,700 and $13,500 thresholds. For tax year 2027, <a href={rp2026}>Revenue Procedure 2026-35, section 3.02</a>, raises the base amount to $1,400 and the Form 8814 limit to $14,000. The table assumes a child whose only income is unearned income.</p>
+  <ComparisonTable
+    caption="Federal kiddie tax thresholds for tax years 2026 and 2027"
+    columns={['Rule', '2026 (filed in 2027)', '2027 (filed in 2028)', 'What it means']}
+    rows={thresholdRows}
+  />
+  <KiddieTaxLadderDiagram />
+
+  <h2 id="who-is-covered">Who is subject to the kiddie tax</h2>
+  <p>Form 8615 is required when the child’s unearned income is more than $2,700 in 2026 ($2,800 in 2027) and every one of these conditions is met. The rules come from the <a href={i8615}>Instructions for Form 8615 (2025 edition)</a>, the latest edition posted as of December 16, 2026.</p>
+  <ul>
+    <li><strong>An age test.</strong> At the end of the year the child was (1) under 18; (2) exactly 18, and earned income was not more than half of the child’s own support; or (3) a full-time student at least 19 and under 24, and earned income was not more than half of the child’s own support.</li>
+    <li><strong>At least one parent</strong> was alive at the end of the year.</li>
+    <li><strong>The child must file a return</strong> for the year.</li>
+    <li><strong>The child does not file a joint return.</strong></li>
+  </ul>
+  <p>The support test matters most for older teenagers. A 20-year-old full-time student whose summer wages cover only a small part of tuition, housing, and food is still inside the rules. A 20-year-old who works full time and pays most of their own way is generally outside them.</p>
+
+  <h2 id="income-types">Ordinary interest vs. qualified dividends and capital gains</h2>
+  <p>Not all unearned income is taxed the same way, even inside the kiddie tax.</p>
+  <ul>
+    <li><strong>Ordinary income:</strong> bank and bond interest, non-qualified dividends, and short-term capital gains. In tier 2 it is taxed at the child’s ordinary rate, usually 10%. In tier 3 it is taxed at the parent’s ordinary rate.</li>
+    <li><strong>Qualified dividends and long-term capital gains:</strong> these keep their lower capital-gain rates. In tier 2 they are taxed at the child’s capital-gain rate, which is often 0%. In tier 3 they are taxed at the capital-gain rate that would apply on the parent’s return.</li>
+  </ul>
+  <p>So investment choice matters: a stock index fund paying mostly qualified dividends usually creates less taxable income each year than a savings account or bond fund of the same size.</p>
+
+  <h2 id="form-8615-vs-8814">Form 8615 vs. Form 8814</h2>
+  <p>There are two ways to report the income. The default is <strong>Form 8615</strong>, attached to the child’s own return. A parent can instead elect <strong>Form 8814</strong> and report the child’s income on the parent’s return, if the conditions in the <a href={i8814}>Instructions for Form 8814 (2025 edition)</a> are met: the child’s income is only interest and dividends, the child’s gross income is more than $1,350 and less than $13,500 for 2026 ($1,400 and $14,000 for 2027), and the child made no estimated tax payments and had no federal income tax withheld, including backup withholding.</p>
+  <ComparisonTable
+    caption="Form 8615 compared with the Form 8814 parental election"
+    columns={['Point', 'Form 8615 (child’s return)', 'Form 8814 (parent’s election)']}
+    rows={formRows}
+  />
+  <p>Form 8814 saves filing a second return, but the IRS instructions list its costs. The amount added to the parent’s return raises the parent’s adjusted gross income (AGI). A higher AGI can reduce or remove deductions and credits that phase out with income, including the child tax credit, education credits, the earned income credit, the child and dependent care credit, and IRA and student-loan interest deductions. A higher parent AGI also feeds into the <a href="/guides/fafsa-impact-child-savings-accounts/">FAFSA Student Aid Index</a> two years later. And because the election taxes the second tier at a flat 10%, a child with qualified dividends or capital gain distributions can pay up to $135 more for 2026 ($140 more for 2027) than under Form 8615.</p>
+
+  <h2 id="worked-examples">Worked examples</h2>
+  <p>These use whole-dollar figures, a child with no earned income, and a parent in the 24% bracket. State income tax is ignored.</p>
+  <h3>Example 1: $4,000 of interest in 2026</h3>
+  <p>A 12-year-old’s custodial account earns $4,000 of bank and bond interest.</p>
+  <ul>
+    <li>Tier 1: the first $1,350 is covered by the standard deduction. Tax: $0.</li>
+    <li>Tier 2: the next $1,350 is taxed at the child’s 10% rate. Tax: $135.</li>
+    <li>Tier 3: the remaining $1,300 ($4,000 − $2,700) is taxed at the parent’s 24% rate. Tax: $312.</li>
+    <li>Total federal tax: <strong>$447</strong>, reported on Form 8615.</li>
+  </ul>
+  <h3>Example 2: the same $4,000 in 2027</h3>
+  <p>With the higher 2027 thresholds, tier 2 covers $1,400 (tax $140) and only $1,200 reaches the parent’s rate (tax $288). Total: <strong>$428</strong>, or $19 less for the same income.</p>
+  <h3>Example 3: the parental election</h3>
+  <p>For Example 1, the parent could elect Form 8814 because the income is all interest and below $13,500. The parent adds $1,300 to their own income and pays the tax on it, plus a separate $135 (10% of the second $1,350). The tax is about the same, $447, but the parent’s AGI is $1,300 higher. If that pushes the family past an income phase-out, the real cost of the election is higher than it looks.</p>
+
+  <h2 id="planning-checks">Practical checks for custodial accounts</h2>
+  <ul>
+    <li><strong>Use the tier 2 room deliberately.</strong> In a year when the child’s other income is low, selling some appreciated shares to realize gains that fall in tiers 1 and 2 can reset the cost basis at little or no tax.</li>
+    <li><strong>Watch the year of a large sale.</strong> Selling a whole position in one year can push most of the gain into tier 3.</li>
+    <li><strong>Keep cost-basis records</strong> for every purchase, reinvested dividend, and gift of shares. The custodian’s records may not go back far enough.</li>
+    <li><strong>Check the transfer year.</strong> The kiddie tax can apply to a full-time student until 24, even after a custodial account has passed to the young adult at the <a href="/guides/ugma-utma-age-of-majority-by-state/">state age of majority</a>.</li>
+    <li><strong>Check state rules.</strong> State income tax returns can treat a child’s investment income differently from the federal return; check your state’s instructions.</li>
+  </ul>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Does the kiddie tax apply to a child’s job income?</h3>
+  <p>No. Wages and self-employment income are earned income, taxed at the child’s own rates. A child with a job may also be able to contribute to a <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA</a>.</p>
+  <h3>Do 529 plan earnings count?</h3>
+  <p>Not while they stay in the plan or are used for qualified expenses. Earnings in a non-qualified withdrawal paid to the child can be unearned income.</p>
+  <h3>Is this tax advice for my family?</h3>
+  <p>No. This guide explains the federal rules as checked on December 16, 2026, and is not personal tax advice.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'UGMA and UTMA custodial accounts', description: 'Ownership, transfer age, taxes, and financial-aid effects.', href: '/guides/ugma-utma-custodial-accounts/' },
+    { title: 'UGMA and UTMA age of majority by state', description: 'State transfer ages and a 3-year preparation checklist.', href: '/guides/ugma-utma-age-of-majority-by-state/' },
+    { title: 'How child savings accounts affect FAFSA', description: 'Parent-owned 529s compared with student-owned custodial accounts.', href: '/guides/fafsa-impact-child-savings-accounts/' },
+    { title: 'Gift tax and grandparent savings', description: '2026 ($19,000) and 2027 ($20,000) annual exclusions and Form 709 rules.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

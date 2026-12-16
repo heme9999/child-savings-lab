@@ -1,0 +1,108 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import NewbornSavingsTreeDiagram from '../../../components/diagrams/NewbornSavingsTreeDiagram.astro';
+
+const stageRows = [
+  { label: 'Stage 1: Household cash', cells: ['A parent-owned high-yield savings account', 'New-baby costs are uneven; money in child accounts is locked or restricted'] },
+  { label: 'Stage 2: Federal account and pilot', cells: ['Claim the Trump Account; elect the $1,000 pilot if born 2025–2028', 'No out-of-pocket cost; the pilot needs its own election'] },
+  { label: 'Stage 3: Main monthly account', cells: ['529 for education; employer Trump Account deposits; UTMA for a flexible gift; ABLE for a disability', 'Each account’s rules fit a different goal'] },
+  { label: 'Stage 4: Family gifts', cells: ['Route gifts to the account that fits, within shared limits', 'Trump Account and ABLE limits are per child, shared by every contributor'] }
+];
+
+const goalRows = [
+  { label: 'College or training', cells: ['529 plan', 'Tax-free for qualified education; parent keeps control'] },
+  { label: 'Employer offers a contribution', cells: ['Trump Account (Section 128)', 'Up to $2,500 per employee a year, inside the child’s $5,000 limit'] },
+  { label: 'Flexible gift for any purpose', cells: ['UGMA or UTMA account', 'Irrevocable; child takes control at the state age'] },
+  { label: 'Child has a qualifying disability', cells: ['ABLE account', '$20,000 annual limit in 2026; protects some benefits'] }
+];
+---
+<ArticleLayout
+  title="First-Year Baby Savings Order: Trump Account, 529, HYSA & UTMA"
+  documentTitle="First-Year Baby Savings Order: Account Priority | Child Savings Lab"
+  description="How to prioritize $100–$300 a month in a baby’s first year across emergency HYSA, Trump Account claiming and $1,000 pilot, 529 plans, UTMA, and ABLE."
+  verifiedAt="2026-12-16"
+  effective="2026–2027 federal rules for Trump Accounts, 529 plans, UTMA, and ABLE"
+  sourceIds={['TREASURY-TD-10056', 'IRS-TRUMP-ACCOUNTS', 'IRS-FORM-4547-INSTRUCTIONS', 'SEC-529-INTRO', 'FINRA-INVESTING-CHILDREN', 'IRS-ABLE-OVERVIEW']}
+  summary={[
+    'With $100 to $300 a month, build a cash cushion in a parent’s own savings account before putting money where it is locked up.',
+    'Claim the child’s Trump Account, and if the child was born from 2025 through 2028, make the separate $1,000 pilot election. Neither costs anything.',
+    'Then choose one main account by goal: a 529 for education, the Trump Account if an employer contributes, UTMA for a flexible gift, or ABLE for a disability. Send family gifts to the same plan.'
+  ]}
+  contents={[
+    { id: 'order-overview', label: 'The four-stage first-year order' },
+    { id: 'stage-1-hysa', label: 'Stage 1: Short-term liquidity in a parent HYSA' },
+    { id: 'stage-2-trump-pilot', label: 'Stage 2: Claim the Trump Account and $1,000 pilot' },
+    { id: 'stage-3-main-bucket', label: 'Stage 3: Choose your main monthly bucket by goal' },
+    { id: 'stage-4-grandparents', label: 'Stage 4: Coordinate family and grandparent gifts' },
+    { id: 'worked-example', label: 'Worked examples: $100/month vs. $250/month budgets' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="order-overview">The four-stage first-year order</h2>
+  <p>New parents hear about many child accounts at once, usually when time and money are shortest. A small monthly budget goes further when it follows an order: keep the household steady first, collect the free federal money, then pick one main account that fits the goal. The order below is a way to sequence decisions, not a ranking of products.</p>
+  <ComparisonTable
+    caption="Four-stage savings priority order during a baby’s first 12 months"
+    columns={['Stage', 'Account or action', 'Why it comes here']}
+    rows={stageRows}
+  />
+  <NewbornSavingsTreeDiagram />
+
+  <h2 id="stage-1-hysa">Stage 1: Short-term liquidity in a parent HYSA</h2>
+  <p>The first year brings costs that are hard to predict: medical bills, childcare deposits, unpaid leave, equipment, and the car seat that does not fit. Every account built for a child restricts access in some way. A 529 taxes and penalizes earnings spent on non-education costs. A UTMA deposit belongs to the child forever. A Trump Account generally cannot be withdrawn before the year the child turns 18.</p>
+  <p>So the first dollars usually belong in a savings account in a parent’s own name, at an insured bank or credit union, where they can be used for anything. How big that cushion should be depends on job security, leave pay, and other savings. A common approach is to set a target, such as one month of expenses, and split new money between the cushion and later stages once it is reached.</p>
+
+  <h2 id="stage-2-trump-pilot">Stage 2: Claim the Trump Account and $1,000 pilot</h2>
+  <p>This stage costs nothing, so it should not wait until the cushion is complete. There are two separate steps.</p>
+  <ul>
+    <li><strong>Claim and activate the account.</strong> Under the temporary rules in TD 10056, Treasury began opening accounts automatically from October 1, 2026. An automatically opened account must be claimed and activated before it can receive family or employer contributions. Start at the <a href="https://www.irs.gov/trumpaccounts">IRS Trump Accounts page</a> or TrumpAccounts.gov.</li>
+    <li><strong>Elect the $1,000 pilot contribution.</strong> A U.S. citizen child born from January 1, 2025, through December 31, 2028, with a valid Social Security number, may qualify for a one-time $1,000 federal deposit. It requires its own election, even if the account was opened automatically, and it does not count toward the $5,000 annual limit.</li>
+  </ul>
+  <p>The <a href="/tools/trump-account-eligibility-checker/">Trump Account eligibility checker</a> sorts out which steps are left, and the <a href="/forms/form-4547-guide/">Form 4547 guide</a> explains when the form is still needed. A child born outside the pilot window can still have an account; only the $1,000 deposit depends on the birth date.</p>
+
+  <h2 id="stage-3-main-bucket">Stage 3: Choose your main monthly bucket by goal</h2>
+  <p>With a cushion started and the federal steps done, pick one main account for regular deposits. Splitting $100 a month across four accounts adds paperwork without adding money.</p>
+  <ComparisonTable
+    caption="Matching the main monthly account to the family’s goal"
+    columns={['Goal', 'Main account', 'Key rule']}
+    rows={goalRows}
+  />
+  <ul>
+    <li><strong>Education:</strong> a <a href="/guides/529-plans/">529 plan</a> grows tax-free for qualified education, and your state may give a deduction or credit. See <a href="/guides/529-state-tax-deductions-and-tax-parity-states/">state 529 tax deductions</a>.</li>
+    <li><strong>An employer contribution:</strong> if an employer offers Section 128 contributions to a child’s Trump Account, that is money the family would not otherwise get. The account must be activated first. See <a href="/guides/section-127-vs-section-128-employer-benefits/">Section 127 vs. Section 128</a>.</li>
+    <li><strong>A flexible gift:</strong> a custodial account can be used for anything that benefits the child, but it becomes the child’s property at <a href="/guides/ugma-utma-age-of-majority-by-state/">the state age of majority</a> and counts heavily on the FAFSA.</li>
+    <li><strong>A disability:</strong> an <a href="/guides/able-accounts-for-children/">ABLE account</a> is designed to protect eligibility for some public benefits.</li>
+  </ul>
+  <p>The <a href="/compare/trump-account-vs-529/">Trump Account vs. 529 comparison</a> covers the most common choice in more detail.</p>
+
+  <h2 id="stage-4-grandparents">Stage 4: Coordinate family and grandparent gifts</h2>
+  <p>Grandparents often want to help, and their gifts can be larger than the monthly budget. A short message saying where gifts go avoids three problems:</p>
+  <ul>
+    <li><strong>Shared limits.</strong> The Trump Account limit of $5,000 a year is per child and includes family and employer contributions together. The ABLE limit of $20,000 in 2026 also counts every contributor.</li>
+    <li><strong>Ownership.</strong> A gift to a parent-owned 529 stays under the parent’s control. A gift to a UTMA becomes the child’s.</li>
+    <li><strong>Gift tax paperwork.</strong> Gifts up to $19,000 per person in 2026 and $20,000 in 2027 generally need no gift tax return. See <a href="/guides/gift-tax-and-grandparent-savings-for-kids/">gift tax and grandparent savings</a>.</li>
+  </ul>
+
+  <h2 id="worked-example">Worked examples: $100/month vs. $250/month budgets</h2>
+  <p>These two hypothetical families show the order in practice. The amounts are illustrations, not advice.</p>
+  <h3>Family A: $100 a month, thin savings</h3>
+  <p>Their baby was born in March 2026. In month one they claim the Trump Account and make the pilot election, at no cost. For the first six months, all $100 goes to the parents’ savings account, building a $600 cushion for childcare gaps. From month seven, $50 a month goes to a 529 and $50 continues to savings. When the grandparents send $500 for the first birthday, it goes to the 529 as well. After 12 months: $900 in savings, $800 in the 529, and the $1,000 pilot deposit in the Trump Account once processed.</p>
+  <h3>Family B: $250 a month, savings in place</h3>
+  <p>These parents already have an emergency fund. One parent’s employer contributes $1,000 a year to employees’ children’s Trump Accounts. They activate the account in the first month so the employer deposits can start, and elect the pilot. Each month $150 goes to a 529 and $100 to savings for childcare costs. A grandparent gives $2,000 to the Trump Account. That account then receives $3,000 of contributions for the year: $1,000 from the employer and $2,000 from the grandparent, within the $5,000 limit. The pilot deposit does not count toward that limit.</p>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Should the $1,000 pilot wait until we have savings?</h3>
+  <p>No. The election costs nothing, so there is no reason to delay it.</p>
+  <h3>Can we open several accounts at once?</h3>
+  <p>Yes, but each has its own rules and statements. With a small budget, one main account plus the free Trump Account steps is usually easier to keep up.</p>
+  <h3>Is this advice for my family?</h3>
+  <p>No. This guide explains a general order based on federal rules checked on December 16, 2026, and is not personal financial advice.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'Trump Account eligibility checker', description: 'Check account claiming, activation, and the separate $1,000 pilot election.', href: '/tools/trump-account-eligibility-checker/' },
+    { title: 'Form 4547 guide', description: 'When Form 4547 is still needed and how the official filing paths work.', href: '/forms/form-4547-guide/' },
+    { title: 'Trump Account vs. 529 plan', description: 'Growth-period rules compared with education-focused tax benefits.', href: '/compare/trump-account-vs-529/' },
+    { title: 'Gift tax and grandparent savings', description: 'Grandparent contributions, 529 superfunding, and annual exclusions.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
+  ]} />
+</ArticleLayout>

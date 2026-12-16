@@ -1,0 +1,39 @@
+---
+// 2026 vs. 2027 kiddie tax three-tier ladder. Figures: Rev. Proc. 2025-32 sec. 3.02 (2026)
+// and Rev. Proc. 2026-35 sec. 3.02 (2027). Portrait viewBox keeps text legible at 360px.
+const years = [
+  { year: '2026', y: 64, tier: '$1,350', top: '$2,700', limit: '$13,500' },
+  { year: '2027', y: 214, tier: '$1,400', top: '$2,800', limit: '$14,000' }
+];
+const steps = [
+  { x: 16, w: 116, dy: 52, h: 40, fill: '#dcebe1', text: '#123a3a', label: 'No tax' },
+  { x: 140, w: 116, dy: 34, h: 58, fill: '#8cc5a7', text: '#123a3a', label: 'Child’s rate' },
+  { x: 264, w: 120, dy: 14, h: 78, fill: '#123a3a', text: '#fffefa', label: 'Parent’s rate' }
+];
+---
+<figure class="guide-diagram">
+  <svg role="img" aria-label="2026 vs. 2027 kiddie tax three-tier ladder. In 2026 the first $1,350 of a child’s unearned income is not taxed, the next $1,350 is taxed at the child’s rate, and income over $2,700 is taxed at the parent’s rate. In 2027 the tiers are $1,400, $1,400, and over $2,800." viewBox="0 0 400 372" width="400" height="372" style="display:block;width:100%;height:auto;" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <title id="kiddie-ladder-title">2026 vs. 2027 Kiddie Tax 3-Tier Ladder</title>
+    <desc id="kiddie-ladder-desc">Two three-step ladders compare how a child’s unearned income is taxed in 2026 and 2027.</desc>
+    <rect x="1" y="1" width="398" height="370" rx="14" fill="#fffefa" stroke="#cad8d0" stroke-width="2" />
+    <text x="16" y="30" fill="#123a3a" font-size="16" font-weight="700">Kiddie tax ladder: 2026 vs. 2027</text>
+    <text x="16" y="49" fill="#496260" font-size="11.5">A child’s unearned income, climbing from left to right</text>
+    {years.map((yr) => (
+      <g>
+        <text x="16" y={yr.y + 16} fill="#123a3a" font-size="14" font-weight="700">{yr.year}</text>
+        {steps.map((s) => (
+          <g>
+            <rect x={s.x} y={yr.y + s.dy} width={s.w} height={s.h} rx="6" fill={s.fill} />
+            <text x={s.x + s.w / 2} y={yr.y + s.dy + s.h / 2 + 4.5} text-anchor="middle" fill={s.text} font-size="13" font-weight="700">{s.label}</text>
+          </g>
+        ))}
+        <line x1="16" y1={yr.y + 98} x2="384" y2={yr.y + 98} stroke="#cad8d0" stroke-width="1.5" />
+        <text x="74" y={yr.y + 116} text-anchor="middle" fill="#173232" font-size="12.5">First {yr.tier}</text>
+        <text x="198" y={yr.y + 116} text-anchor="middle" fill="#173232" font-size="12.5">Next {yr.tier}</text>
+        <text x="324" y={yr.y + 116} text-anchor="middle" fill="#173232" font-size="12.5" font-weight="700">Over {yr.top}</text>
+        <text x="16" y={yr.y + 136} fill="#496260" font-size="11">Form 8814 election only if gross income is under {yr.limit}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Federal kiddie tax tiers for a child whose only income is unearned income. Sources: Rev. Proc. 2025-32 and Rev. Proc. 2026-35, section 3.02.</figcaption>
+</figure>

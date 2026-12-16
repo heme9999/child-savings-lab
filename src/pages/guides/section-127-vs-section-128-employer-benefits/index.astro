@@ -1,0 +1,117 @@
+---
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+import ComparisonTable from '../../../components/ComparisonTable.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+const fs202610 = 'https://www.irs.gov/newsroom/updates-to-frequently-asked-questions-about-educational-assistance-programs';
+const rp2026 = 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf';
+
+const ruleRows = [
+  { label: 'Who benefits', cells: ['The employee only: tuition, fees, books, and the employee’s own student loans', 'A Trump Account for the employee or the employee’s dependent'] },
+  { label: '2026 annual exclusion', cells: ['$5,250 per employee', '$2,500 per employee (inside the child’s $5,000 total limit)'] },
+  { label: '2027 annual exclusion', cells: ['$5,400 per employee (Rev. Proc. 2026-35, sec. 3.17)', '$2,500 per employee (indexing begins after 2027)'] },
+  { label: 'Rule status', cells: ['Long-standing statute; IRS FAQs updated in FS-2026-10', 'Statute plus temporary rules (TD 10056) and DOL TR 2026-02; detailed employer rules are proposed, not final'] }
+];
+
+const payrollRows = [
+  { label: 'Federal income tax', cells: ['Excluded up to the annual limit under a qualifying written plan', 'Excluded up to $2,500 under a qualifying program'] },
+  { label: 'Social Security, Medicare, and FUTA', cells: ['Also excluded within the limit', 'Not excluded unless another exclusion applies'] },
+  { label: 'Form W-2', cells: ['Excluded amounts are not reported as wages', 'Reported in box 12 with code TA for 2026'] },
+  { label: 'Using both in one year', cells: ['Allowed; separate Code sections and separate limits', 'Allowed; each benefit needs its own plan or program'] }
+];
+---
+<ArticleLayout
+  title="Section 127 vs. Section 128 Employer Benefits (2026–2027 Guide)"
+  documentTitle="Section 127 vs. Section 128 Employer Benefits | Child Savings Lab"
+  description="Compare Section 127 educational assistance ($5,250 in 2026; $5,400 in 2027) and Section 128 Trump Account contributions ($2,500), plus an HR checklist."
+  verifiedAt="2026-12-16"
+  effective="2026–2027 federal rules (FS-2026-10, Rev. Proc. 2026-35, TD 10056, DOL TR 2026-02; detailed Section 128 employer rules remain proposed)"
+  sourceIds={['IRS-FS-2026-10', 'IRS-REV-PROC-2026-35', 'TREASURY-TD-10056', 'DOL-TR-2026-02', 'IRS-PROPOSED-EMPLOYER-2026', 'IRS-IRB-2025-52']}
+  summary={[
+    'Section 127 lets an employer pay for an employee’s own education or student loans tax-free: up to $5,250 in 2026 and $5,400 in 2027.',
+    'Section 128 lets an employer put up to $2,500 a year per employee into a child’s or dependent’s Trump Account. It counts inside the child’s $5,000 annual limit.',
+    'The two benefits are separate and can be used together. Section 127 also avoids payroll taxes; Section 128 does not. Detailed Section 128 employer rules are still proposed.'
+  ]}
+  contents={[
+    { id: 'side-by-side', label: 'Section 127 vs. Section 128 at a glance' },
+    { id: 'section-127', label: 'How Section 127 educational assistance works' },
+    { id: 'section-128', label: 'How Section 128 Trump Account contributions work' },
+    { id: 'payroll-and-tax', label: 'Payroll taxes, reporting, and combining both benefits' },
+    { id: 'worked-example', label: 'Worked example: parent with student loans and a toddler' },
+    { id: 'open-enrollment-checklist', label: '6-question open-enrollment checklist for HR and employees' },
+    { id: 'faq', label: 'Common questions' }
+  ]}
+>
+  <h2 id="side-by-side">Section 127 vs. Section 128 at a glance</h2>
+  <p>Both benefits let an employer pay money that the employee does not count as taxable income, and both show up in benefits menus at open enrollment. They answer different questions. Section 127 helps with the employee’s <strong>own</strong> education and student debt. Section 128 helps build a <strong>child’s</strong> long-term account. HR teams setting up the Trump Account side should also read our <a href="/employers/trump-account-benefit-guide/">employer Trump Account benefit guide</a>.</p>
+  <ComparisonTable
+    caption="Core statutory rules: IRC Section 127 vs. IRC Section 128 (2026–2027)"
+    columns={['Feature', 'Section 127 (educational assistance)', 'Section 128 (Trump Account contribution)']}
+    rows={ruleRows}
+  />
+
+  <h2 id="section-127">How Section 127 educational assistance works</h2>
+  <p>An educational assistance program is a separate written plan under which an employer pays for an employee’s education. The IRS updated its questions and answers in <a href={fs202610}>FS-2026-10</a> (April 2026), which supersedes FS-2024-22 and reflects the changes made by Public Law 119-21.</p>
+  <ul>
+    <li><strong>What it covers.</strong> Tuition, fees, books, supplies, and equipment for undergraduate or graduate courses, plus principal or interest payments on the employee’s own qualified education loans. The courses do not have to be related to the job.</li>
+    <li><strong>How much.</strong> Up to $5,250 per calendar year for 2026, counting loan payments and other assistance together. The limit is now adjusted for inflation for years after 2026; <a href={rp2026}>Revenue Procedure 2026-35, section 3.17</a>, sets it at <strong>$5,400 for 2027</strong>.</li>
+    <li><strong>Who.</strong> Employees only. A spouse or child is not covered unless they are also an employee.</li>
+    <li><strong>Plan rules.</strong> The plan must be in writing, must not favor highly compensated employees, must not give more than 5% of the year’s benefits to owners of more than 5% of the business, and employees must be told about it. Employees cannot be offered cash instead.</li>
+  </ul>
+  <p>Payments above the limit are generally taxable wages unless another exclusion, such as a job-related working condition fringe benefit, applies. Loan interest paid tax-free through the plan cannot also be deducted as student-loan interest.</p>
+
+  <h2 id="section-128">How Section 128 Trump Account contributions work</h2>
+  <p>Section 128 was added by Public Law 119-21 alongside the Trump Account rules in Section 530A. It lets an employer contribute to the Trump Account of an employee or an employee’s dependent.</p>
+  <ul>
+    <li><strong>How much.</strong> Up to $2,500 per employee per year is excluded from income for 2026 and 2027. The limit is per employee, not per child: an employee with three children still has one $2,500 limit. Inflation adjustments start after 2027.</li>
+    <li><strong>The child’s total limit.</strong> Employer contributions count inside the child’s $5,000 annual limit, together with contributions from parents, grandparents, and anyone else. See <a href="/contributions/trump-account-contribution-limits/">Trump Account contribution limits</a>.</li>
+    <li><strong>Account must be active.</strong> Under TD 10056, an automatically opened account must be claimed and activated before it can receive employer contributions.</li>
+    <li><strong>ERISA.</strong> DOL Technical Release 2026-02 says employer contributions generally do not create an ERISA plan if participation is voluntary and the employer stays out of investment decisions, among other conditions.</li>
+    <li><strong>Rule status.</strong> The detailed employer rules, covering written plans, nondiscrimination testing, employee certifications, and salary reduction, are in proposed regulations published in 2026. They are <strong>not final</strong>. Employers should keep the statute, the current temporary rules, and the proposals separate in their planning.</li>
+  </ul>
+
+  <h2 id="payroll-and-tax">Payroll taxes, reporting, and combining both benefits</h2>
+  <p>The biggest practical difference is payroll tax. Section 127 assistance within the limit is excluded from federal income tax and from Social Security, Medicare, and federal unemployment taxes. Section 128 contributions are excluded from federal income tax and income tax withholding, but Treasury and the IRS state there is no matching exclusion from FICA or FUTA wages unless another exclusion applies.</p>
+  <ComparisonTable
+    caption="Payroll, tax, and coordination comparison: Section 127 vs. Section 128"
+    columns={['Tax or admin detail', 'Section 127', 'Section 128']}
+    rows={payrollRows}
+  />
+  <p>Because they are separate Code sections with separate limits, an employee can receive both in the same year. Using one does not reduce the other. State income tax treatment can differ from federal treatment, especially for the newer Section 128.</p>
+
+  <h2 id="worked-example">Worked example: parent with student loans and a toddler</h2>
+  <p>A hypothetical employee has $30,000 of their own student loans and a two-year-old with an activated Trump Account. The employer offers both benefits. Assume a 22% federal income tax bracket and the 7.65% employee share of FICA.</p>
+  <h3>2026</h3>
+  <ul>
+    <li><strong>Section 127:</strong> the employer pays $5,250 toward the loans. Compared with receiving the same amount as taxable pay, the employee avoids about $1,155 of income tax (22%) and $402 of FICA (7.65%), roughly $1,557 in total.</li>
+    <li><strong>Section 128:</strong> the employer deposits $1,500 in the child’s Trump Account. The employee avoids $330 of income tax, but FICA of about $115 still applies.</li>
+    <li><strong>Family room:</strong> the child’s account can take another $3,500 from family members in 2026 ($5,000 − $1,500).</li>
+  </ul>
+  <h3>2027</h3>
+  <p>If the employer raises its loan benefit to the new $5,400 limit and its Trump Account deposit to the full $2,500, the employee can receive $5,400 tax-free toward the loans, and the child’s account has $2,500 of room left for family contributions. If the other parent’s employer also contributes $2,500, the child’s $5,000 limit is fully used by employers alone.</p>
+
+  <h2 id="open-enrollment-checklist">6-question open-enrollment checklist for HR and employees</h2>
+  <ol>
+    <li><strong>Is there a written Section 127 plan, and does it cover student-loan payments as well as tuition?</strong> Some plans cover only courses.</li>
+    <li><strong>What is the plan’s 2027 limit?</strong> The legal maximum rises to $5,400, but the plan may set a lower amount.</li>
+    <li><strong>How is the Section 128 amount allocated?</strong> Ask whether it is per employee and how it is split among several children, since the $2,500 exclusion is per employee.</li>
+    <li><strong>Has each child’s Trump Account been claimed and activated, and how will the employer confirm it?</strong></li>
+    <li><strong>How will payroll treat each benefit?</strong> Check FICA, state wage treatment, and the code TA entry in box 12 of Form W-2.</li>
+    <li><strong>How will family contributions stay under the child’s $5,000 limit?</strong> Count both parents’ employers, grandparents, and your own deposits.</li>
+  </ol>
+
+  <h2 id="faq">Common questions</h2>
+  <h3>Can Section 127 pay for my child’s tuition?</h3>
+  <p>No. It covers only the employee’s own education and loans. A child who later becomes an employee could receive it in their own right.</p>
+  <h3>Does a Section 128 deposit reduce my own 401(k) or IRA limit?</h3>
+  <p>No. It counts only toward the child’s Trump Account limit.</p>
+  <h3>Is this tax or benefits advice for my employer?</h3>
+  <p>No. This guide explains federal rules as checked on December 16, 2026, and is not tax, payroll, or benefits advice.</p>
+
+  <NextSteps heading="Plan the next step." links={[
+    { title: 'Employer Trump Account benefit guide', description: 'HR and payroll checklist covering TD 10056, DOL TR 2026-02, and proposed rules.', href: '/employers/trump-account-benefit-guide/' },
+    { title: 'Trump Account contribution limits', description: 'How employer deposits fit inside the shared $5,000 annual limit.', href: '/contributions/trump-account-contribution-limits/' },
+    { title: 'First-year baby savings order', description: 'Coordinate employer deposits with savings, 529 plans, and the $1,000 pilot.', href: '/guides/first-year-baby-savings-account-order/' },
+    { title: 'Trump Account growth calculator', description: 'Model an annual employer contribution alongside family deposits.', href: '/tools/trump-account-growth-calculator/' }
+  ]} />
+</ArticleLayout>
