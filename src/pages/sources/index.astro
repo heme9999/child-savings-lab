@@ -5,7 +5,7 @@ import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import { sources } from '../../data/sources';
 import { claimContextSources } from '../../data/claim-sources';
 import TrumpRuleNote from '../../components/TrumpRuleNote.astro';
-const libraryReviewedAt = '2026-12-16';
+const libraryReviewedAt = '2026-12-22';
 ---
 <BaseLayout title="Primary source library" description="The official government and regulatory sources used by Child Savings Lab, with status, historical limitations, and individual verification dates." verifiedAt={libraryReviewedAt}>
   <div class="shell"><Breadcrumbs items={[{label:'Home',href:'/'},{label:'Sources'}]} /></div>
@@ -33,7 +33,7 @@ const libraryReviewedAt = '2026-12-16';
     </div>
     <section class="article-body" id="claim-update-sources" aria-labelledby="claim-sources-heading">
       <h2 id="claim-sources-heading">Account claims and gifts: November 27 source check</h2>
-      <p>Government guidance describes account rules. Donor statements and news coverage provide dated context about specific gifts and claims.</p>
+      <p>Government guidance describes account rules. Donor statements and news coverage provide dated context about specific gifts and claims. The December 21, 2026 White House release and Reuters report were added in the December 22, 2026 source check; the other entries keep their November 27 check.</p>
       <ul>
         {claimContextSources.map(source => (
           <li><a href={source.url}>{source.title}</a>. {source.publisher}, {source.date}. {source.scope}</li>
