@@ -1,19 +1,19 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
-import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDeposits, proposedRule, reportedClaims, spacexAnnouncement, temporaryRule, transferStatement, treasuryEnrollment } from '../../../data/claim-sources';
+import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDeposits, proposedRule, reportedClaims, reutersSpacexDeposit, spacexAnnouncement, temporaryRule, transferStatement, treasuryEnrollment, whiteHouseDec21 } from '../../../data/claim-sources';
 ---
-<ArticleLayout title="Trump Account Timeline: Key Dates 2025–2028" description="A dated, source-linked Trump Account timeline: the 2025 law, IRS forms and rules, the October 2026 automatic enrollment, gifts, and what comes next." verifiedAt="2026-12-02" effective="Events through December 2, 2026; upcoming dates as announced" sourceIds={['IRS-IRB-2025-52','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026','IRS-PROPOSED-INVESTMENTS-2026','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS']} summary={[
+<ArticleLayout title="Trump Account Timeline: Key Dates 2025–2028" description="A dated, source-linked Trump Account timeline: the 2025 law, IRS forms and rules, the October 2026 automatic enrollment, gifts, and what comes next." verifiedAt="2026-12-22" effective="Events through December 21, 2026; upcoming dates as announced" sourceIds={['IRS-IRB-2025-52','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026','IRS-PROPOSED-INVESTMENTS-2026','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS']} summary={[
   'Each entry shows what kind of event it is: law, final or temporary rule, proposed rule, official data, or a private announcement.',
   'Proposed rules and announced gifts can still change. Check the linked source before acting.',
   'We add new entries as official sources publish them and show the date of the latest check.'
 ]} contents={[
   { id: 'how-to-read', label: 'How to read this timeline' }, { id: 'year-2025', label: '2025: the law and the first form' },
   { id: 'first-half-2026', label: 'January–September 2026: rules take shape' }, { id: 'october-2026', label: 'October 2026: automatic enrollment' },
-  { id: 'november-2026', label: 'November 2026: claims, gifts, and comments' }, { id: 'coming-up', label: 'Coming up' },
+  { id: 'november-2026', label: 'November 2026: claims, gifts, and comments' }, { id: 'december-2026', label: 'December 2026: SpaceX share deposit' }, { id: 'coming-up', label: 'Coming up' },
   { id: 'updates', label: 'How this page is updated' }
 ]}>
-  <p>Trump Accounts moved from a new law to tens of millions of open accounts in about 15 months. This timeline lists the dates that matter to families, with a link to the source for each one. It was last checked on December 2, 2026.</p>
+  <p>Trump Accounts moved from a new law to tens of millions of open accounts in about 15 months. This timeline lists the dates that matter to families, with a link to the source for each one. It was last checked on December 22, 2026.</p>
 
   <h2 id="how-to-read">How to read this timeline</h2>
   <p>Each entry has a label so you can see how firm it is:</p>
@@ -61,9 +61,13 @@ import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDepo
     <li><strong>November 30, 2026 — Proposed rule.</strong> The public-comment period for the companion proposal to TD 10056 closed. The temporary rules remain in effect.</li>
   </ul>
 
+  <h2 id="december-2026">December 2026: SpaceX share deposit</h2>
+  <ul>
+    <li><strong>December 21, 2026 — Official release / Reported.</strong> The <a href={whiteHouseDec21}>White House reports</a> more than 70 million Trump Accounts, over 30 million accounts with funds waiting to be claimed, more than $13 billion deposited since July 4, 2026, and SpaceX shares deposited into more than 9 million claimed accounts (2 shares per claimed account from SpaceX and Elon Musk). <a href={reutersSpacexDeposit}>Reuters reports</a> additional distributions are planned monthly as more parents activate accounts.</li>
+  </ul>
+
   <h2 id="coming-up">Coming up</h2>
   <ul>
-    <li><strong>December 2026 — Announced.</strong> The SpaceX company share transfer Musk described. Which accounts qualify and how transfers work are still unconfirmed.</li>
     <li><strong>After 2027 — Law.</strong> Cost-of-living adjustments to the $5,000 annual limit and the $2,500 employer limit begin.</li>
     <li><strong>June 2027 — Announced.</strong> The timing Musk gave for his own share pledge.</li>
     <li><strong>December 31, 2028 — Law.</strong> The last birth date eligible for the $1,000 pilot contribution. The pilot covers U.S. citizen children born January 1, 2025 through December 31, 2028.</li>

@@ -15,9 +15,13 @@ export const treasuryAnnualReport = 'https://home.treasury.gov/system/files/266/
 export const spacexAnnouncement = 'https://s21.q4cdn.com/184289198/files/doc_news/2026/Nov/25/SpaceX-to-Invest-in-the-Next-Generation-of-Americans.pdf';
 export const stockReporting = 'https://www.brecorder.com/news/40450832/musk-pledges-two-spacex-shares-for-every-american-child';
 export const transferStatement = 'https://x.com/elonmusk/status/2125832205301878841';
+export const whiteHouseDec21 = 'https://www.whitehouse.gov/releases/2026/12/trump-accounts-top-13-billion-as-president-trump-urges-parents-to-claim-their-childrens-accounts-today/';
+export const reutersSpacexDeposit = 'https://www.channelnewsasia.com/business/musk-spacex-begin-distributing-shares-millions-children-in-us-6730706';
 export const ssaFirstNumber = 'https://www.ssa.gov/number-card/request-number-first-time';
 
 export const claimContextSources = [
+  { title: 'Trump Accounts Top $13 Billion as President Trump Urges Parents to Claim Their Children’s Accounts TODAY!', publisher: 'The White House', date: 'December 21, 2026', url: whiteHouseDec21, scope: 'More than 70 million accounts, over 30 million with funds waiting to be claimed, more than $13 billion deposited since July 4, 2026, and SpaceX shares deposited into more than 9 million claimed accounts (2 shares per claimed account). Promotional statements in the release are not repeated as rules.' },
+  { title: 'Musk, SpaceX begin distributing shares to millions of children in US', publisher: 'Reuters via CNA', date: 'December 21, 2026', url: reutersSpacexDeposit, scope: 'Reports shares worth roughly $2.8 billion deposited into about 9.2 million accounts, Musk’s statement that more shares will be distributed monthly as parents activate accounts, and that the SpaceX and Musk gifts depend on claiming while Dell deposits do not.' },
   { title: 'Automatic enrollment announcement', publisher: 'U.S. Treasury', date: 'October 1, 2026', url: treasuryEnrollment, scope: 'Enrollment count and official rollout.' },
   { title: 'First-week account claims', publisher: 'Bloomberg Law', date: 'October 2026', url: reportedClaims, scope: 'Reported remarks by Treasury tax counsel Helen Morrison in her personal capacity, covering the first week after enrollment.' },
   { title: 'First-week claim figures in context', publisher: 'Fortune', date: 'November 10, 2026', url: fortuneClaims, scope: 'Commentary citing Bloomberg Law’s reporting on claims.' },
