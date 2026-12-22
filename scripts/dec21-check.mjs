@@ -46,7 +46,7 @@ const REQUIRED_COPY = {
     'SpaceX shares deposited',
     'On December 21, 2026, SpaceX shares were deposited into more than 9 million claimed Trump Accounts — 2 shares per claimed account from SpaceX and Elon Musk, per the White House. Unclaimed accounts did not receive the December 21 deposit; additional distributions are planned monthly as parents claim and activate accounts, though future eligibility and amounts are not guaranteed.',
     'More than 70 million children now have a Trump Account in their name, and over 30 million accounts already have funds waiting to be claimed, the White House said on December 21, 2026. More than $13 billion has been deposited since July 4, 2026. See full eligibility rules, dates and sources.',
-    'December 21, 2026 update. At a White House “Claim Your Account” event, SpaceX shares were deposited into more than 9 million claimed accounts, and parents were urged to claim at TrumpAccounts.gov or in the Trump Accounts app. Claiming, the $1,000 pilot election, and any donated-share deposit are separate steps — check the official account record for what your child has actually received.',
+    'December 21, 2026 update. At a “Claim Your Account” event announced by the White House, SpaceX shares were deposited into more than 9 million claimed accounts, and parents were urged to claim at TrumpAccounts.gov or in the Trump Accounts app. Claiming, the $1,000 pilot election, and any donated-share deposit are separate steps — check the official account record for what your child has actually received.',
     'Account and pilot rules checked November 27, 2026 against IRS.gov; enrollment and SpaceX deposit figures updated December 22, 2026 from the December 21 White House release.',
     'Homepage contribution summary checked November 27, 2026 against IRS instructions.'
   ],
@@ -58,7 +58,7 @@ const REQUIRED_COPY = {
     'about 9.2 million',
     'roughly $2.8 billion',
     'SpaceX share deposit',
-    'December 21, 2026 update. At a White House “Claim Your Account” event, SpaceX shares were deposited into more than 9 million claimed accounts, and parents were urged to claim at TrumpAccounts.gov or in the Trump Accounts app. Claiming, the $1,000 pilot election, and any donated-share deposit are separate steps — check the official account record for what your child has actually received.',
+    'December 21, 2026 update. At a “Claim Your Account” event announced by the White House, SpaceX shares were deposited into more than 9 million claimed accounts, and parents were urged to claim at TrumpAccounts.gov or in the Trump Accounts app. Claiming, the $1,000 pilot election, and any donated-share deposit are separate steps — check the official account record for what your child has actually received.',
     'Did my child get SpaceX shares? Only claimed accounts received the December 21, 2026 deposit (2 shares per claimed account, per the White House). If the account has not been claimed, claim it at TrumpAccounts.gov, then check the official record. Additional shares are planned monthly as more parents activate accounts, according to SpaceX/Musk statements reported December 21 by Reuters. Share value moves with the market',
     'IRS temporary rules retain their November 27, 2026 check'
   ],
