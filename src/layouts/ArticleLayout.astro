@@ -8,6 +8,8 @@ interface Props {
   title: string;
   documentTitle?: string;
   description: string;
+  /** Optional search-snippet text; defaults to `description`, which is always the visible lede. */
+  metaDescription?: string;
   eyebrow?: string;
   sourceIds?: string[];
   verifiedAt?: string;
@@ -23,6 +25,7 @@ const {
   title,
   documentTitle,
   description,
+  metaDescription,
   eyebrow = 'Independent family finance guide',
   sourceIds = [],
   verifiedAt = '2026-10-08',
@@ -34,7 +37,7 @@ const {
   contents = []
 } = Astro.props;
 ---
-<BaseLayout title={title} documentTitle={documentTitle} description={description} type="article" verifiedAt={verifiedAt}>
+<BaseLayout title={title} documentTitle={documentTitle} description={metaDescription ?? description} type="article" verifiedAt={verifiedAt}>
   <div class="shell">
     <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: title }]} />
   </div>
