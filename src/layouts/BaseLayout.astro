@@ -32,6 +32,12 @@ const socialImage = new URL(socialCard.path, site);
     <meta name="google-adsense-account" content={siteVerification.adsenseAccount} />
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${siteAnalytics.ga4MeasurementId}`}></script>
     <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(siteAnalytics.ga4MeasurementId)});`} />
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", ${JSON.stringify(siteAnalytics.clarityProjectId)});`}
+      />
+    )}
     <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${siteVerification.adsenseAccount}`} crossorigin="anonymous"></script>
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <link rel="canonical" href={canonical} />
