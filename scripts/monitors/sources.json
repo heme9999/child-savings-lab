@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "federalRegister": {
+    "documentsEndpoint": "https://www.federalregister.gov/api/v1/documents.json",
+    "publicInspectionEndpoint": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+    "agencies": [
+      "internal-revenue-service",
+      "treasury-department"
+    ],
+    "lookbackDays": 30,
+    "perPage": 50,
+    "keywords": [
+      "Trump Account",
+      "530A",
+      "Section 128",
+      "TD 10056",
+      "Form 4547"
+    ],
+    "highPriorityTypes": [
+      "Rule",
+      "Proposed Rule",
+      "Notice"
+    ],
+    "defaultImpactPages": [
+      "/trump-accounts/",
+      "/guides/trump-account-timeline/",
+      "/sources/"
+    ]
+  },
+  "targets": [
+    {
+      "id": "irs-trump-accounts",
+      "name": "IRS Trump Accounts Overview",
+      "url": "https://www.irs.gov/trumpaccounts",
+      "sourceId": "IRS-TRUMP-ACCOUNTS",
+      "mode": "page",
+      "selector": "main#content",
+      "revisionSelector": ".pup-content-revision",
+      "stripSelectors": [
+        ".pup-in-page-search",
+        ".hidden"
+      ],
+      "severity": "HIGH",
+      "impactPages": [
+        "/trump-accounts/",
+        "/guides/trump-account-claim-troubleshooting/",
+        "/tools/trump-account-eligibility-checker/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "irs-trump-faq",
+      "name": "IRS Trump Accounts FAQ",
+      "url": "https://www.irs.gov/faqs/trump-accounts-frequently-asked-questions",
+      "sourceId": "IRS-TRUMP-FAQ",
+      "mode": "page",
+      "selector": "main#content",
+      "revisionSelector": ".pup-content-revision",
+      "stripSelectors": [
+        ".pup-in-page-search",
+        ".hidden"
+      ],
+      "severity": "HIGH",
+      "impactPages": [
+        "/guides/trump-account-claim-troubleshooting/",
+        "/trump-accounts/",
+        "/forms/form-4547-guide/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "irs-form-4547-about",
+      "name": "IRS About Form 4547",
+      "url": "https://www.irs.gov/forms-pubs/about-form-4547",
+      "sourceId": "IRS-FORM-4547",
+      "mode": "page",
+      "selector": "main#content",
+      "revisionSelector": ".pup-content-revision",
+      "trackRevisionPattern": "(?:Rev\\.|Revised|Page Last Reviewed or Updated)[:\\s]*([A-Za-z0-9\\-/ ]+)",
+      "stripSelectors": [
+        ".pup-in-page-search",
+        ".hidden"
+      ],
+      "severity": "HIGH",
+      "impactPages": [
+        "/forms/form-4547-guide/",
+        "/tools/trump-account-eligibility-checker/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "irs-form-4547-instructions",
+      "name": "IRS Instructions for Form 4547",
+      "url": "https://www.irs.gov/instructions/i4547",
+      "sourceId": "IRS-FORM-4547-INSTRUCTIONS",
+      "mode": "page",
+      "selector": "main#content",
+      "revisionSelector": "p.pubdate",
+      "trackRevisionPattern": "(?:Revised:\\s*|\\()(\\d{2}/\\d{4})\\)?",
+      "stripSelectors": [
+        ".pup-in-page-search",
+        ".hidden"
+      ],
+      "severity": "HIGH",
+      "impactPages": [
+        "/forms/form-4547-guide/",
+        "/contributions/trump-account-contribution-limits/",
+        "/tools/trump-account-eligibility-checker/",
+        "/tools/trump-account-growth-calculator/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "irs-form-4547-pdf",
+      "name": "IRS Form 4547 PDF (HEAD metadata)",
+      "url": "https://www.irs.gov/pub/irs-pdf/f4547.pdf",
+      "sourceId": "IRS-FORM-4547",
+      "mode": "pdf-meta",
+      "severity": "HIGH",
+      "impactPages": [
+        "/forms/form-4547-guide/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "trumpaccounts-gov",
+      "name": "TrumpAccounts.gov Portal",
+      "url": "https://trumpaccounts.gov/",
+      "sourceId": "TRUMPACCOUNTS-GOV",
+      "mode": "page",
+      "selector": "main#main-content",
+      "stripSelectors": [],
+      "severity": "HIGH",
+      "impactPages": [
+        "/trump-accounts/",
+        "/guides/trump-account-claim-troubleshooting/",
+        "/guides/trump-account-timeline/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "whitehouse-releases",
+      "name": "White House Releases (Trump Account / SpaceX filter)",
+      "url": "https://www.whitehouse.gov/releases/",
+      "mode": "links",
+      "selector": "main#wp--skip-link--target",
+      "includeKeywords": [
+        "Trump Account",
+        "SpaceX"
+      ],
+      "severity": "MEDIUM",
+      "impactPages": [
+        "/trump-accounts/",
+        "/guides/trump-account-timeline/",
+        "/guides/trump-account-claim-troubleshooting/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "whitehouse-search-trump-account",
+      "name": "White House Search (Trump Account)",
+      "url": "https://www.whitehouse.gov/?s=Trump+Account",
+      "mode": "links",
+      "selector": "main#wp--skip-link--target",
+      "includeKeywords": [
+        "Trump Account",
+        "SpaceX"
+      ],
+      "severity": "MEDIUM",
+      "impactPages": [
+        "/trump-accounts/",
+        "/guides/trump-account-timeline/",
+        "/sources/"
+      ]
+    },
+    {
+      "id": "irs-newsroom",
+      "name": "IRS Newsroom (Inflation Adjustments / Section 127 / 530A filter)",
+      "url": "https://www.irs.gov/newsroom",
+      "mode": "links",
+      "selector": "main#content",
+      "stripSelectors": [
+        ".pup-in-page-search",
+        ".hidden"
+      ],
+      "includeKeywords": [
+        "Trump Account",
+        "530A",
+        "Section 127",
+        "Section 128",
+        "inflation adjustments",
+        "IRA limit",
+        "gift tax"
+      ],
+      "severity": "MEDIUM",
+      "impactPages": [
+        "/contributions/trump-account-contribution-limits/",
+        "/guides/section-127-vs-section-128-employer-benefits/",
+        "/guides/gift-tax-and-grandparent-savings-for-kids/",
+        "/guides/kiddie-tax-rules-form-8615-vs-8814/",
+        "/sources/"
+      ]
+    }
+  ]
+}

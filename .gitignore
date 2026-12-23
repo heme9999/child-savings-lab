@@ -4,6 +4,6 @@ dist/
 .sites-runtime/
 .DS_Store
 *.log
-.orca-brief.md
-.orca-handoff.md
+.orca-*
 .orca-baseline/
+.monitor-state/

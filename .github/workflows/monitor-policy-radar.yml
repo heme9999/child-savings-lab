@@ -1,0 +1,104 @@
+name: Monitor — Official Policy Radar
+
+on:
+  schedule:
+    - cron: '0 1,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# Both monitor workflows write the same monitor-state branch: one shared queue, never cancelled.
+concurrency:
+  group: monitor-state
+  cancel-in-progress: false
+
+jobs:
+  policy-radar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout monitor scripts (read-only, no persisted credentials)
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Checkout or initialize orphan monitor-state branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth_b64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::${auth_b64}"
+          auth_header="AUTHORIZATION: basic ${auth_b64}"
+          rm -rf .monitor-state
+          git init .monitor-state
+          git -C .monitor-state config user.name "github-actions[bot]"
+          git -C .monitor-state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .monitor-state remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git -C .monitor-state -c "http.https://github.com/.extraheader=${auth_header}" ls-remote --exit-code --heads origin monitor-state >/dev/null 2>&1; then
+            git -C .monitor-state -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
+            git -C .monitor-state checkout -B monitor-state FETCH_HEAD
+          else
+            git -C .monitor-state checkout --orphan monitor-state
+          fi
+          mkdir -p .monitor-state/state
+
+      - name: Run official policy radar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          NOTIFY_WEBHOOK_TYPE: ${{ secrets.NOTIFY_WEBHOOK_TYPE }}
+        run: node scripts/monitors/policy-radar.mjs --state-dir .monitor-state/state
+
+      - name: Commit and push updated state to monitor-state branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE_FILE: state/policy-snapshots.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth_b64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::${auth_b64}"
+          auth_header="AUTHORIZATION: basic ${auth_b64}"
+          cd .monitor-state
+          if [[ ! -f "$STATE_FILE" ]]; then
+            echo "No state file written."
+            exit 0
+          fi
+          if [[ -z "$(git status --porcelain -- "$STATE_FILE")" ]]; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          # Conflict-free update: keep only this workflow's state file, re-apply it on the latest remote tip.
+          saved="${RUNNER_TEMP}/policy-snapshots.json"
+          cp "$STATE_FILE" "$saved"
+          for attempt in 1 2 3 4 5; do
+            if git -c "http.https://github.com/.extraheader=${auth_header}" ls-remote --exit-code --heads origin monitor-state >/dev/null 2>&1; then
+              git -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
+              git reset --hard FETCH_HEAD
+            fi
+            mkdir -p state
+            cp "$saved" "$STATE_FILE"
+            git add "$STATE_FILE"
+            if git diff --cached --quiet; then
+              echo "Remote monitor-state already has this state."
+              exit 0
+            fi
+            git commit -m "chore(monitor): update policy-radar state [skip ci]"
+            if git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}/5); retrying on the latest monitor-state."
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push monitor state after 5 attempts."
+          exit 1
