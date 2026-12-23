@@ -12,6 +12,17 @@
 
 export const GSC_API_BASE = 'https://searchconsole.googleapis.com/webmasters/v3/sites';
 export const DEFAULT_SITE_URL = 'sc-domain:childsavingslab.com';
+export const GSC_TIME_ZONE = 'America/Los_Angeles';
+export const QUERY_DAYS = 16;
+export const HISTORY_RETENTION_DAYS = 90;
+
+export const MAIN_PAGE = '/forms/form-4547-guide/';
+export const MAIN_PAGE_DROP_THRESHOLD = 0.4;
+export const MAIN_PAGE_MIN_BASELINE = 100;
+export const SITEWIDE_DROP_THRESHOLD = 0.45;
+export const BREAKOUT_MIN_IMPRESSIONS = 100;
+export const BREAKOUT_MULTIPLIER = 2;
+export const GENERATIVE_AI_DISALLOWED_DIMENSIONS = ['query', 'searchAppearance', 'brandedClassification'];
 
 export const CORE_WATCHED_PAGES = [
   '/forms/form-4547-guide/',
@@ -37,25 +48,74 @@ export const DEC8_PAGES = [
 
 export const BREAKOUT_WATCHED_PAGES = [...ROUTE_B_PAGES, ...DEC8_PAGES];
 
+// ---------- dates ----------
+
+/**
+ * Calendar date (YYYY-MM-DD) of `now` in Pacific Time.
+ * @param {Date} now
+ * @returns {string}
+ */
+export function pacificDate(now) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: GSC_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+}
+
+/**
+ * Add whole days to a YYYY-MM-DD date string (calendar arithmetic, timezone independent).
+ * @param {string} date
+ * @param {number} days
+ * @returns {string}
+ */
+export function addDays(date, days) {
+  const d = new Date(`${date}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The `count` dates immediately before `date` (oldest first).
+ * @param {string} date
+ * @param {number} [count=7]
+ * @returns {string[]}
+ */
+export function trailingDates(date, count = 7) {
+  return Array.from({ length: count }, (_, i) => addDays(date, i - count));
+}
+
 /**
  * Compute the 16-day query range and T-2 / T-3 / baseline (T-9..T-3) dates in Pacific Time.
  * @param {Date} [now=new Date()]
- * @returns {{ startDate: string, endDate: string, latestCompleteDate: string, priorCompleteDate: string, baselineDates: string[], isMondayUtc: boolean }}
+ * @returns {{ todayPt: string, startDate: string, endDate: string, latestCompleteDate: string, priorCompleteDate: string, baselineDates: string[], isMonday: boolean }}
  */
 export function computeDateWindow(now = new Date()) {
-  void now;
-  throw new Error('TODO(phase-2): implement computeDateWindow');
+  const todayPt = pacificDate(now);
+  const latestCompleteDate = addDays(todayPt, -2);
+  return {
+    todayPt,
+    startDate: addDays(latestCompleteDate, -(QUERY_DAYS - 1)),
+    endDate: latestCompleteDate,
+    latestCompleteDate,
+    priorCompleteDate: addDays(todayPt, -3),
+    baselineDates: trailingDates(latestCompleteDate, 7),
+    isMonday: new Date(`${todayPt}T12:00:00Z`).getUTCDay() === 1
+  };
 }
+
+// ---------- request ----------
 
 /**
  * Build a validated GSC Search Analytics query request body.
  * Throws if `scope === 'generativeAi'` attempts to include disallowed dimensions (`query`, `searchAppearance`, `brandedClassification`).
- * @param {{ startDate: string, endDate: string, scope: 'overall' | 'generativeAi', rowLimit?: number, dataState?: 'final' | 'all' }} params
+ * @param {{ startDate: string, endDate: string, scope: 'overall' | 'generativeAi', dimensions?: string[], rowLimit?: number, startRow?: number, dataState?: 'final' | 'all' }} params
  * @returns {object}
  */
 export function buildSearchAnalyticsBody(params) {
-  void params;
-  throw new Error('TODO(phase-2): implement buildSearchAnalyticsBody');
+  const { startDate, endDate, scope, dimensions = ['date', 'page'], rowLimit = 5000, startRow = 0, dataState = 'final' } = params;
+  if (scope !== 'overall' && scope !== 'generativeAi') throw new Error(`Unsupported scope: ${scope}`);
+  if (scope === 'generativeAi') {
+    const bad = dimensions.filter((d) => GENERATIVE_AI_DISALLOWED_DIMENSIONS.includes(d));
+    if (bad.length) throw new Error(`scope "generativeAi" does not support dimension(s): ${bad.join(', ')}`);
+  }
+  return { startDate, endDate, type: 'web', scope, dimensions: [...dimensions], dataState, rowLimit, startRow };
 }
 
 /**
@@ -64,8 +124,34 @@ export function buildSearchAnalyticsBody(params) {
  * @returns {string}
  */
 export function normalizePagePath(pageUrl) {
-  void pageUrl;
-  throw new Error('TODO(phase-2): implement normalizePagePath');
+  let path;
+  try {
+    path = new URL(pageUrl).pathname;
+  } catch {
+    path = String(pageUrl ?? '').split(/[?#]/)[0] || '/';
+  }
+  if (!path.startsWith('/')) path = `/${path}`;
+  const last = path.split('/').pop();
+  if (last && !last.includes('.')) path = `${path}/`;
+  return path;
+}
+
+// ---------- merge ----------
+
+/** @returns {{ overallClicks: number, overallImpressions: number, aiClicks: number, aiImpressions: number, classicClicks: number, classicImpressions: number }} */
+export function emptyMetrics() {
+  return { overallClicks: 0, overallImpressions: 0, aiClicks: 0, aiImpressions: 0, classicClicks: 0, classicImpressions: 0 };
+}
+
+function finalizeClassic(m) {
+  m.classicClicks = Math.max(0, m.overallClicks - m.aiClicks);
+  m.classicImpressions = Math.max(0, m.overallImpressions - m.aiImpressions);
+  return m;
+}
+
+function num(value) {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
 /**
@@ -73,36 +159,250 @@ export function normalizePagePath(pageUrl) {
  * Enforces `classic = Math.max(0, overall - generativeAi)` and never reads `position` from `generativeAi` rows.
  * @param {{ rows?: Array<object> }} overallResponse
  * @param {{ rows?: Array<object> }} aiResponse
- * @returns {{ byDate: Record<string, { sitewide: { overallClicks: number, overallImpressions: number, aiClicks: number, aiImpressions: number, classicClicks: number, classicImpressions: number }, pages: Record<string, { overallClicks: number, overallImpressions: number, aiClicks: number, aiImpressions: number, classicClicks: number, classicImpressions: number }> }> }}
+ * @param {{ dates?: string[] }} [options] - dates to materialise as zero-traffic days even if absent from rows
+ * @returns {{ byDate: Record<string, { sitewide: ReturnType<typeof emptyMetrics>, pages: Record<string, ReturnType<typeof emptyMetrics>> }> }}
  */
-export function mergeOverallAndAiData(overallResponse, aiResponse) {
-  void overallResponse;
-  void aiResponse;
-  throw new Error('TODO(phase-2): implement mergeOverallAndAiData');
+export function mergeOverallAndAiData(overallResponse, aiResponse, options = {}) {
+  const byDate = {};
+  const day = (date) => (byDate[date] ??= { sitewide: emptyMetrics(), pages: {} });
+  for (const date of options.dates ?? []) day(date);
+
+  const apply = (rows, prefix) => {
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const [date, pageUrl] = Array.isArray(row?.keys) ? row.keys : [];
+      if (!date || !pageUrl) continue;
+      const entry = day(date);
+      const page = (entry.pages[normalizePagePath(pageUrl)] ??= emptyMetrics());
+      const clicks = num(row.clicks);
+      const impressions = num(row.impressions);
+      page[`${prefix}Clicks`] += clicks;
+      page[`${prefix}Impressions`] += impressions;
+      entry.sitewide[`${prefix}Clicks`] += clicks;
+      entry.sitewide[`${prefix}Impressions`] += impressions;
+    }
+  };
+  apply(overallResponse?.rows, 'overall');
+  apply(aiResponse?.rows, 'ai');
+
+  for (const entry of Object.values(byDate)) {
+    finalizeClassic(entry.sitewide);
+    for (const page of Object.values(entry.pages)) finalizeClassic(page);
+  }
+  return { byDate };
 }
 
 /**
+ * Merge fresh API days into stored history (fresh wins) and prune to the retention window.
+ * @param {Record<string, object>} history
+ * @param {Record<string, object>} fresh
+ * @param {string} latestDate
+ * @param {number} [retentionDays=90]
+ * @returns {Record<string, object>}
+ */
+export function mergeHistory(history, fresh, latestDate, retentionDays = HISTORY_RETENTION_DAYS) {
+  const cutoff = addDays(latestDate, -(retentionDays - 1));
+  const out = {};
+  for (const [date, value] of Object.entries({ ...(history ?? {}), ...(fresh ?? {}) })) {
+    if (date >= cutoff && date <= latestDate) out[date] = value;
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+// ---------- alerts ----------
+
+function metricOn(merged, date, page, field) {
+  const entry = merged.byDate?.[date];
+  if (!entry) return 0;
+  const m = page ? entry.pages?.[page] : entry.sitewide;
+  return m?.[field] ?? 0;
+}
+
+function avg(values) {
+  return values.length ? values.reduce((s, v) => s + v, 0) / values.length : 0;
+}
+
+/**
+ * Day-level drop vs that day's own trailing 7-day average (for T-2 that is exactly T-9..T-3).
+ * @returns {{ date: string, value: number, baseline: number, drop: number }}
+ */
+export function dayDrop(merged, date, page, field = 'aiImpressions') {
+  const value = metricOn(merged, date, page, field);
+  const baseline = avg(trailingDates(date, 7).map((d) => metricOn(merged, d, page, field)));
+  const drop = baseline > 0 ? Math.max(0, 1 - value / baseline) : 0;
+  return { date, value, baseline, drop };
+}
+
+const pct = (x) => `${Math.round(x * 100)}%`;
+const fmt = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
+
+/**
  * Evaluate HIGH / CRITICAL / INFO alert rules over merged daily metrics and date window.
+ * - CRITICAL: T-2 sitewide total impressions = 0.
+ * - HIGH: main page AI impressions down ≥ 40% vs trailing 7-day avg on BOTH T-3 and T-2 (each baseline ≥ 100),
+ *         or sitewide AI impressions down ≥ 45% on both T-3 and T-2.
+ * - INFO: Route B / Dec 8 page with T-2 AI impressions ≥ 100 and ≥ 2× its T-9..T-3 average.
+ * Fingerprint keys for drops/zero are incident-level (not dated) so an ongoing incident maps to one Issue.
  * @param {ReturnType<typeof mergeOverallAndAiData>} merged
  * @param {ReturnType<typeof computeDateWindow>} window
  * @returns {Array<{ severity: 'CRITICAL' | 'HIGH' | 'INFO', code: string, title: string, summary: string, fingerprintKey: string, details: object }>}
  */
 export function evaluateGscAlerts(merged, window) {
-  void merged;
-  void window;
-  throw new Error('TODO(phase-2): implement evaluateGscAlerts');
+  const alerts = [];
+  const t2 = window.latestCompleteDate;
+  const t3 = window.priorCompleteDate;
+
+  const total = metricOn(merged, t2, null, 'overallImpressions');
+  if (total === 0) {
+    alerts.push({
+      severity: 'CRITICAL',
+      code: 'sitewide-zero',
+      title: `Sitewide Search impressions are 0 on ${t2}`,
+      summary: `Search Console reports 0 total impressions for the latest complete day (${t2}, Pacific Time). Check for an accidental noindex, robots.txt block, DNS/hosting outage, or Search Console property/permission problem.`,
+      fingerprintKey: 'gsc-zero|sitewide',
+      details: { date: t2, totalImpressions: 0 }
+    });
+  }
+
+  const pageDays = [dayDrop(merged, t3, MAIN_PAGE), dayDrop(merged, t2, MAIN_PAGE)];
+  if (pageDays.every((d) => d.baseline >= MAIN_PAGE_MIN_BASELINE && d.drop >= MAIN_PAGE_DROP_THRESHOLD)) {
+    alerts.push({
+      severity: 'HIGH',
+      code: 'main-page-ai-drop',
+      title: `${MAIN_PAGE} lost AI-feature impressions 2 days running (−${pct(pageDays[1].drop)} on ${t2})`,
+      summary: pageDays
+        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day trailing 7-day avg (−${pct(d.drop)})`)
+        .join('\n'),
+      fingerprintKey: `gsc-drop|${MAIN_PAGE}`,
+      details: { page: MAIN_PAGE, days: pageDays }
+    });
+  }
+
+  const siteDays = [dayDrop(merged, t3, null), dayDrop(merged, t2, null)];
+  if (siteDays.every((d) => d.baseline > 0 && d.drop >= SITEWIDE_DROP_THRESHOLD)) {
+    alerts.push({
+      severity: 'HIGH',
+      code: 'sitewide-ai-drop',
+      title: `Sitewide AI-feature impressions down 2 days running (−${pct(siteDays[1].drop)} on ${t2})`,
+      summary: siteDays
+        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day trailing 7-day avg (−${pct(d.drop)})`)
+        .join('\n'),
+      fingerprintKey: 'gsc-drop|sitewide',
+      details: { days: siteDays }
+    });
+  }
+
+  for (const page of BREAKOUT_WATCHED_PAGES) {
+    const d = dayDrop(merged, t2, page);
+    if (d.value >= BREAKOUT_MIN_IMPRESSIONS && d.value >= BREAKOUT_MULTIPLIER * d.baseline) {
+      alerts.push({
+        severity: 'INFO',
+        code: 'breakout',
+        title: `Breakout: ${page} got ${fmt(d.value)} AI impressions on ${t2}`,
+        summary: `${fmt(d.value)} AI-feature impressions vs ${fmt(d.baseline)}/day previous 7-day avg.`,
+        fingerprintKey: `gsc-breakout|${page}|${t2}`,
+        details: { page, date: t2, value: d.value, baseline: d.baseline }
+      });
+    }
+  }
+  return alerts;
 }
+
+// ---------- digest ----------
+
+function sumRange(merged, dates, page) {
+  const out = emptyMetrics();
+  for (const date of dates) {
+    const entry = merged.byDate?.[date];
+    const m = entry ? (page ? entry.pages?.[page] : entry.sitewide) : null;
+    if (!m) continue;
+    out.overallClicks += m.overallClicks ?? 0;
+    out.overallImpressions += m.overallImpressions ?? 0;
+    out.aiClicks += m.aiClicks ?? 0;
+    out.aiImpressions += m.aiImpressions ?? 0;
+  }
+  return finalizeClassic(out);
+}
+
+const share = (m) => (m.overallImpressions > 0 ? m.aiImpressions / m.overallImpressions : 0);
+const sharePct = (x) => `${(x * 100).toFixed(1)}%`;
+const signedPp = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)} pp`;
+const delta = (now, before) => {
+  if (before === 0) return now === 0 ? '0' : 'new';
+  const change = (now - before) / before;
+  return `${change >= 0 ? '+' : '−'}${Math.abs(Math.round(change * 100))}%`;
+};
 
 /**
  * Render the Monday weekly digest Markdown body (7-day sitewide + Top 10 pages Total / AI / Classic + AI share delta + Route B progress).
  * @param {ReturnType<typeof mergeOverallAndAiData>} merged
  * @param {ReturnType<typeof computeDateWindow>} window
- * @param {Array<object>} [breakoutAlerts=[]]
- * @returns {{ title: string, body: string, fingerprintKey: string }}
+ * @param {Array<{ title?: string, summary?: string, details?: object }>} [breakoutAlerts=[]]
+ * @returns {{ title: string, body: string, fingerprintKey: string, summary: string }}
  */
 export function buildWeeklyDigest(merged, window, breakoutAlerts = []) {
-  void merged;
-  void window;
-  void breakoutAlerts;
-  throw new Error('TODO(phase-2): implement buildWeeklyDigest');
+  const end = window.latestCompleteDate;
+  const last7 = [...trailingDates(end, 6), end];
+  const prev7 = trailingDates(last7[0], 7);
+  const cur = sumRange(merged, last7, null);
+  const prev = sumRange(merged, prev7, null);
+
+  const lines = [];
+  lines.push(`## Weekly Search Console digest — ${last7[0]} to ${end} (Pacific Time)`);
+  lines.push('');
+  lines.push('AI = generative AI features (AI Overviews + AI Mode, `scope: "generativeAi"`); Classic = max(0, Total − AI).');
+  lines.push('');
+  lines.push('### Sitewide (last 7 days vs previous 7 days)');
+  lines.push('');
+  lines.push('| Metric | Total | AI features | Classic |');
+  lines.push('| --- | ---: | ---: | ---: |');
+  lines.push(`| Impressions | ${cur.overallImpressions} (${delta(cur.overallImpressions, prev.overallImpressions)}) | ${cur.aiImpressions} (${delta(cur.aiImpressions, prev.aiImpressions)}) | ${cur.classicImpressions} (${delta(cur.classicImpressions, prev.classicImpressions)}) |`);
+  lines.push(`| Clicks | ${cur.overallClicks} (${delta(cur.overallClicks, prev.overallClicks)}) | ${cur.aiClicks} (${delta(cur.aiClicks, prev.aiClicks)}) | ${cur.classicClicks} (${delta(cur.classicClicks, prev.classicClicks)}) |`);
+  lines.push('');
+  const shareNow = share(cur);
+  const sharePrev = share(prev);
+  lines.push(`AI share of impressions: **${sharePct(shareNow)}** (previous week ${sharePct(sharePrev)}, ${signedPp(shareNow - sharePrev)}).`);
+  lines.push('');
+
+  const pageSet = new Set();
+  for (const date of last7) for (const page of Object.keys(merged.byDate?.[date]?.pages ?? {})) pageSet.add(page);
+  const top = [...pageSet]
+    .map((page) => ({ page, m: sumRange(merged, last7, page) }))
+    .sort((a, b) => b.m.overallImpressions - a.m.overallImpressions || a.page.localeCompare(b.page))
+    .slice(0, 10);
+  lines.push('### Top 10 pages by total impressions (last 7 days)');
+  lines.push('');
+  if (top.length) {
+    lines.push('| Page | Total impr. | AI impr. | Classic impr. | Total clicks | AI clicks | AI share |');
+    lines.push('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
+    for (const { page, m } of top) {
+      lines.push(`| \`${page}\` | ${m.overallImpressions} | ${m.aiImpressions} | ${m.classicImpressions} | ${m.overallClicks} | ${m.aiClicks} | ${sharePct(share(m))} |`);
+    }
+  } else {
+    lines.push('_No page-level data for this period._');
+  }
+  lines.push('');
+
+  lines.push('### Route B guides (6 new pages) — last 7 days vs previous 7 days');
+  lines.push('');
+  lines.push('| Page | Total impr. | AI impr. | Classic impr. | Clicks | Δ total impr. |');
+  lines.push('| --- | ---: | ---: | ---: | ---: | ---: |');
+  for (const page of ROUTE_B_PAGES) {
+    const m = sumRange(merged, last7, page);
+    const p = sumRange(merged, prev7, page);
+    lines.push(`| \`${page}\` | ${m.overallImpressions} | ${m.aiImpressions} | ${m.classicImpressions} | ${m.overallClicks} | ${delta(m.overallImpressions, p.overallImpressions)} |`);
+  }
+  lines.push('');
+
+  lines.push('### Breakouts this week (Route B / Dec 8 pages, ≥ 100 AI impressions and ≥ 2× 7-day avg)');
+  lines.push('');
+  if (breakoutAlerts.length) for (const a of breakoutAlerts) lines.push(`- ${a.title}${a.summary ? ` — ${a.summary}` : ''}`);
+  else lines.push('_None._');
+
+  const summary = `Last 7 days: ${cur.overallImpressions} impressions (${delta(cur.overallImpressions, prev.overallImpressions)}), AI share ${sharePct(shareNow)} (${signedPp(shareNow - sharePrev)}), ${cur.overallClicks} clicks.`;
+  return {
+    title: `[GSC digest] Week ending ${end}: ${cur.overallImpressions} impressions, AI share ${sharePct(shareNow)}`,
+    body: lines.join('\n'),
+    summary,
+    fingerprintKey: `gsc-weekly-digest|${end}`
+  };
 }

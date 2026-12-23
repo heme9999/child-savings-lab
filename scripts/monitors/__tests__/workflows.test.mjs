@@ -36,4 +36,42 @@ describe('monitor workflow safety and config invariants', () => {
       expect(Array.isArray(target.impactPages) && target.impactPages.length > 0).toBe(true);
     }
   });
+
+  it('runs on the brief schedules with workflow_dispatch and a non-cancelling concurrency group', () => {
+    expect(policyWorkflow.on.schedule).toEqual([{ cron: '0 1,13 * * *' }]);
+    expect(gscWorkflow.on.schedule).toEqual([{ cron: '0 15 * * *' }]);
+    expect(policyWorkflow.on).toHaveProperty('workflow_dispatch');
+    expect(gscWorkflow.on).toHaveProperty('workflow_dispatch');
+    expect(policyWorkflow.concurrency).toEqual({ group: 'monitor-policy-radar', 'cancel-in-progress': false });
+    expect(gscWorkflow.concurrency).toEqual({ group: 'monitor-gsc-ai', 'cancel-in-progress': false });
+  });
+
+  it('only ever pushes state to monitor-state and passes secrets via env, never inline', () => {
+    for (const [name, wf] of [['policy-radar', policyWorkflow], ['gsc-ai', gscWorkflow]]) {
+      const steps = Object.values(wf.jobs).flatMap((job) => job.steps);
+      const checkout = steps.find((s) => String(s.uses ?? '').startsWith('actions/checkout'));
+      expect(checkout.with['persist-credentials'], name).toBe(false);
+      const scripts = steps.map((s) => s.run ?? '').join('\n');
+      const pushes = scripts.match(/git[^\n]*\bpush\b[^\n]*/g) ?? [];
+      expect(pushes.length, name).toBeGreaterThan(0);
+      for (const push of pushes) expect(push, name).toMatch(/push origin HEAD:refs\/heads\/monitor-state(?:; then)?$/);
+      expect(scripts, name).not.toMatch(/secrets\./);
+      expect(scripts, name).not.toMatch(/set -x/);
+      expect(scripts, name).toContain('git add state/');
+    }
+    const policyRun = policyWorkflow.jobs['policy-radar'].steps.find((s) => String(s.run ?? '').includes('policy-radar.mjs'));
+    expect(policyRun.env).toMatchObject({ GITHUB_TOKEN: '${{ github.token }}', NOTIFY_WEBHOOK_URL: '${{ secrets.NOTIFY_WEBHOOK_URL }}' });
+    const gscRun = gscWorkflow.jobs['gsc-ai-monitor'].steps.find((s) => String(s.run ?? '').includes('gsc-ai-monitor.mjs'));
+    expect(gscRun.env).toMatchObject({ GSC_SERVICE_ACCOUNT_JSON: '${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}', GSC_SITE_URL: '${{ secrets.GSC_SITE_URL }}' });
+  });
+
+  it('keeps sources.json on the coordinator-approved keyword and target set', () => {
+    expect(sources.federalRegister.keywords).toEqual(['Trump Account', '530A', 'Section 128', 'TD 10056', 'Form 4547']);
+    expect(sources.federalRegister.keywords).not.toContain('128');
+    const ids = sources.targets.map((t) => t.id);
+    expect(ids).toEqual(expect.arrayContaining(['irs-trump-accounts', 'irs-trump-faq', 'irs-form-4547-about', 'irs-form-4547-instructions', 'irs-form-4547-pdf', 'trumpaccounts-gov', 'whitehouse-releases', 'irs-newsroom']));
+    expect(new Set(ids).size).toBe(ids.length);
+    const siteSources = readFileSync('src/data/sources.ts', 'utf8');
+    expect(siteSources).toContain(sources.targets.find((t) => t.id === 'irs-trump-accounts').url);
+  });
 });

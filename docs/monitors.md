@@ -32,15 +32,51 @@
 | `NOTIFY_WEBHOOK_URL` | Optional | Webhook URL for HIGH/CRITICAL alerts and weekly digests (Discord, Slack, Feishu, Telegram Bot, or generic JSON). Unset = GitHub Issues only. |
 | `NOTIFY_WEBHOOK_TYPE` | Optional | Explicit formatter override (`discord`, `slack`, `feishu`, `telegram`, `generic`). Auto-detected from URL prefix when omitted. |
 
+## Alert Rules & Delivery
+
+| Monitor | Condition | Severity | Label | Webhook |
+| --- | --- | --- | --- | --- |
+| Policy radar | Unseen Federal Register `document_number` (published or public inspection) | HIGH | `monitor:policy-change` | yes |
+| Policy radar | IRS / TrumpAccounts.gov page main-text or revision change (with diff + pages to re-check) | HIGH | `monitor:policy-change` | yes |
+| Policy radar | Form 4547 PDF `Last-Modified` / `Content-Length` change | HIGH | `monitor:policy-change` | yes |
+| Policy radar | New keyword-matched link on White House / IRS Newsroom lists | MEDIUM | `monitor:policy-change` | no |
+| Policy radar | A target failed ≥ 4 consecutive runs (each run retries twice with backoff) | WARN | `monitor:health` | no |
+| GSC | T-2 sitewide total impressions = 0 | CRITICAL | `monitor:gsc-alert` | yes |
+| GSC | `/forms/form-4547-guide/` AI impressions ≥ 40% below their trailing 7-day average on both T-3 and T-2 (baselines ≥ 100/day) | HIGH | `monitor:gsc-alert` | yes |
+| GSC | Sitewide AI impressions ≥ 45% below trailing 7-day average on both T-3 and T-2 | HIGH | `monitor:gsc-alert` | yes |
+| GSC | Route B / Dec 8 page with T-2 AI impressions ≥ 100 and ≥ 2× its T-9..T-3 average | INFO | listed in digest | no |
+| GSC | Monday (Pacific Time) weekly digest, or `force_digest` | DIGEST | `monitor:weekly-digest` | yes |
+
+- **Quiet by default:** no change → state is updated silently; no Issue, no notification.
+- **First run seeds only:** with no prior `policy-snapshots.json`, the radar records the baseline and opens nothing.
+- **Dedup:** every Issue body carries `<!-- monitor-fingerprint: <sha256> -->`. Before opening an Issue the monitor lists open Issues with the same label; a match is skipped (policy/health/digest) or gets a dated comment (GSC incidents). Webhooks fire only when a new Issue is opened. GSC incident fingerprints are not dated, so an ongoing drop stays one Issue — close it when resolved.
+- **Delivery before state:** if creating an Issue fails, the run exits non-zero and the state is not committed; the next run retries and fingerprint dedup prevents duplicates.
+- **AI vs classic:** AI = `scope: "generativeAi"` (AI Overviews + AI Mode); Classic = `max(0, overall − AI)`. Sitewide figures are sums over pages (`dimensions: ["date","page"]`), so they can differ slightly from the property total shown in the Search Console UI.
+
+## State (`monitor-state` branch)
+
+The workflows check out (or create) the orphan branch `monitor-state` into `.monitor-state/` and commit `state/policy-snapshots.json` and `state/gsc-history.json` back to it. Nothing is ever committed to `main`, and `ci.yml` only runs for `main`, so state commits can never deploy the site. To reset a monitor, delete its file on `monitor-state` (the policy radar will re-seed silently).
+
 ## Local Dry-Run & Tests
 
+`--dry-run` (or `MONITOR_DRY_RUN=true`) never creates Issues or sends webhooks; it prints what would be filed and still writes state to `--state-dir`.
+
 ```bash
-# Run monitor unit tests only
+# Run monitor unit tests only (all network calls are mocked)
 npx vitest run scripts/monitors
 
-# Dry-run Layer 1 (no GitHub Issues, no webhooks, local temp state)
-node scripts/monitors/policy-radar.mjs --state-dir .monitor-state/state --dry-run
+# Dry-run Layer 1 against the live sources with throwaway state (run twice: first seeds, second compares)
+STATE=$(mktemp -d)
+node scripts/monitors/policy-radar.mjs --state-dir "$STATE" --dry-run
+node scripts/monitors/policy-radar.mjs --state-dir "$STATE" --dry-run
 
 # Dry-run Layer 2 (prints setup hint and exits 0 if GSC_SERVICE_ACCOUNT_JSON is unset)
-node scripts/monitors/gsc-ai-monitor.mjs --state-dir .monitor-state/state --dry-run
+node scripts/monitors/gsc-ai-monitor.mjs --state-dir "$STATE" --dry-run
+
+# With credentials, locally (never commit the key file):
+GSC_SERVICE_ACCOUNT_JSON="$(cat ~/keys/gsc-monitor.json)" node scripts/monitors/gsc-ai-monitor.mjs --state-dir "$STATE" --dry-run --force-digest
 ```
+
+## Adding or changing sources
+
+Edit `scripts/monitors/sources.json`. `mode: "page"` hashes the cleaned text of `selector` (nav/header/footer/scripts/forms and `stripSelectors` removed) and tracks `revisionSelector` / `trackRevisionPattern`; `mode: "links"` alerts only on never-seen links whose text or URL matches `includeKeywords`; `mode: "pdf-meta"` sends a `HEAD` request and compares `Last-Modified` + `Content-Length`. A new target is seeded silently on its first successful fetch.
