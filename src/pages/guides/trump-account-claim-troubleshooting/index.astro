@@ -1,8 +1,9 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
+import { portal, whiteHouseDec21 } from '../../../data/claim-sources';
 ---
-<ArticleLayout title="Trump Account Claim Problems: What to Check" documentTitle="Trump Account Not Showing? Claim Problems and What to Check" metaDescription="Can’t find your child’s Trump Account, got Notice CP318, or the $1,000 pilot isn’t showing? Step-by-step checks from current IRS and Treasury guidance." description="Can’t find your child’s Trump Account, got a CP318 notice, or the $1,000 pilot isn’t showing? Step-by-step checks based on current IRS and Treasury guidance." verifiedAt="2026-12-02" effective="IRS pages reviewed October 21, 2026 and checked December 2, 2026; procedures can change" sourceIds={['IRS-TRUMP-ACCOUNTS','IRS-TRUMP-FAQ','IRS-FORM-4547-INSTRUCTIONS','TRUMPACCOUNTS-GOV','TREASURY-TD-10056']} summary={[
+<ArticleLayout title="Trump Account Claim Problems: What to Check" documentTitle="Trump Account Not Showing? Claim Problems and What to Check" metaDescription="Can’t find your child’s Trump Account, got Notice CP318, or the $1,000 pilot isn’t showing? Step-by-step checks from current IRS and Treasury guidance." description="Can’t find your child’s Trump Account, got a CP318 notice, or the $1,000 pilot isn’t showing? Step-by-step checks based on current IRS and Treasury guidance." verifiedAt="2026-12-23" effective="IRS pages reviewed October 21, 2026 and checked December 23, 2026; procedures can change" sourceIds={['IRS-TRUMP-ACCOUNTS','IRS-TRUMP-FAQ','IRS-FORM-4547-INSTRUCTIONS','TRUMPACCOUNTS-GOV','TREASURY-TD-10056']} summary={[
   'Most claim problems come from details that don’t match Social Security records.',
   'Claiming, activating, and the $1,000 pilot election are separate. One can be done while another is not.',
   'Use only the official app, TrumpAccount.com, or the 866-USA-4547 help line. Child Savings Lab can’t see your account.'
@@ -14,7 +15,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   { id: 'cant-contribute', label: 'Claimed, but you can’t add money' }, { id: 'pilot-missing', label: 'The $1,000 pilot isn’t showing' },
   { id: 'scams', label: 'A message looks suspicious' }, { id: 'help', label: 'Where to get official help' }
 ]}>
-  <p>About 60 million children were automatically enrolled in Trump Accounts in October 2026, but early reports suggested only a small share had been claimed. If you are stuck, this page walks through the most common problems in order. Each step is based on the IRS and Treasury pages listed at the end, as checked on December 2, 2026.</p>
+  <p>More than 70 million children now have a Trump Account in their name, and over 30 million accounts already have funds waiting to be claimed, <a href={whiteHouseDec21}>the White House said on December 21, 2026</a>, when SpaceX shares were deposited into more than 9 million claimed accounts. Parents can claim at <a href={portal}>TrumpAccounts.gov</a> or in the Trump Accounts app; if the December 21 SpaceX shares are not showing, only claimed accounts received that deposit (see the <a href="/trump-accounts/">Trump Accounts guide</a>). If you are stuck, this page walks through the most common problems in order. Each step is based on the IRS and Treasury pages listed at the end, as checked on December 23, 2026.</p>
   <div class="callout"><strong>We can’t look up your account.</strong> Child Savings Lab is an independent educational site. We never ask for your child’s Social Security number, and we can’t see, claim, or change any account. Use the official channels below.</div>
 
   <h2 id="before-you-start">Before you start</h2>
@@ -114,8 +115,8 @@ import NextSteps from '../../../components/NextSteps.astro';
     <li>866-USA-4547: the help line the IRS lists for managing a Trump Account.</li>
     <li><a href="https://www.irs.gov/faqs/trump-accounts-frequently-asked-questions">IRS Trump Accounts FAQ</a> and the <a href="https://www.irs.gov/instructions/i4547">Form 4547 instructions</a>.</li>
   </ul>
-  <p>No claim deadline appears on the official pages we reviewed. Children must be under 18 at the end of the year an account is established.</p>
-  <p>This guide reflects official pages checked on December 2, 2026. Procedures may change. It is independent education, not legal or tax advice, and not a government website.</p>
+  <p>No deadline for claiming the account itself appears on the official pages we reviewed. The SpaceX gift is separate: <a href="https://trumpaccounts.gov/news/trump-accounts-receive-spacex-shares-from-elon-musk/">TrumpAccounts.gov says</a> children born by December 31, 2026 may still receive it if their accounts are claimed by December 2028; that is not a guarantee. Children must be under 18 at the end of the year an account is established.</p>
+  <p>This guide reflects official pages checked on December 23, 2026. Procedures may change. It is independent education, not legal or tax advice, and not a government website.</p>
   <NextSteps heading="Keep going." links={[
     { title: 'Check your next step', description: 'A private checklist for account status, activation, and the pilot election.', href: '/tools/trump-account-eligibility-checker/' },
     { title: 'Trump Account glossary', description: 'Claim, activation, pilot election, and other terms in plain English.', href: '/guides/trump-account-glossary/' },
