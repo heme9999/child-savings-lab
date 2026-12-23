@@ -222,15 +222,28 @@ function avg(values) {
 }
 
 /**
- * Day-level drop vs that day's own trailing 7-day average (for T-2 that is exactly T-9..T-3).
+ * Day-level drop vs an explicit baseline date set (default: that day's own trailing 7 days — for T-2 exactly T-9..T-3).
+ * @param {string[]} [baselineDates]
  * @returns {{ date: string, value: number, baseline: number, drop: number }}
  */
-export function dayDrop(merged, date, page, field = 'aiImpressions') {
+export function dayDrop(merged, date, page, field = 'aiImpressions', baselineDates = trailingDates(date, 7)) {
   const value = metricOn(merged, date, page, field);
-  const baseline = avg(trailingDates(date, 7).map((d) => metricOn(merged, d, page, field)));
+  const baseline = avg(baselineDates.map((d) => metricOn(merged, d, page, field)));
   const drop = baseline > 0 ? Math.max(0, 1 - value / baseline) : 0;
   return { date, value, baseline, drop };
 }
+
+/**
+ * Both consecutive alert days measured against the SAME uncontaminated 7-day baseline before day 1
+ * (trailingDates(t3, 7)), so day 1's drop never dilutes day 2's baseline.
+ */
+export function consecutiveDrops(merged, t3, t2, page, field = 'aiImpressions') {
+  const baselineDates = trailingDates(t3, 7);
+  return [dayDrop(merged, t3, page, field, baselineDates), dayDrop(merged, t2, page, field, baselineDates)];
+}
+
+/** Threshold test tolerant of floating-point error (1 - 550/1000 = 0.44999999999999996). */
+const meets = (drop, threshold) => drop >= threshold - 1e-9;
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 const fmt = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
@@ -326,7 +339,8 @@ export function shiftWindow(window, latestCompleteDate) {
  * Here "T-2"/"T-3" mean window.latestCompleteDate / priorCompleteDate (the latest complete days).
  * - CRITICAL: real evidence of a sitewide zero — the latest day is known complete and reports 0 total impressions,
  *   or `completeness.staleGap` (no overall rows for calendar T-2..T-5 while earlier days had impressions).
- * - HIGH: main page AI impressions down ≥ 40% vs trailing 7-day avg on BOTH latest complete days (each baseline ≥ 100),
+ * - HIGH: main page AI impressions down ≥ 40% on BOTH latest complete days vs the same 7-day avg before day 1
+ *         (trailingDates(T-3, 7); baseline ≥ 100),
  *         or sitewide AI impressions down ≥ 45% on both.
  * - INFO: Route B / Dec 8 page with latest-day AI impressions ≥ 100 and ≥ 2× its previous-7-day average.
  * Fingerprint keys for drops/zero are incident-level (not dated) so an ongoing incident maps to one Issue.
@@ -363,28 +377,28 @@ export function evaluateGscAlerts(merged, window, completeness = {}) {
     });
   }
 
-  const pageDays = [dayDrop(merged, t3, MAIN_PAGE), dayDrop(merged, t2, MAIN_PAGE)];
-  if (pageDays.every((d) => d.baseline >= MAIN_PAGE_MIN_BASELINE && d.drop >= MAIN_PAGE_DROP_THRESHOLD)) {
+  const pageDays = consecutiveDrops(merged, t3, t2, MAIN_PAGE);
+  if (pageDays.every((d) => d.baseline >= MAIN_PAGE_MIN_BASELINE && meets(d.drop, MAIN_PAGE_DROP_THRESHOLD))) {
     alerts.push({
       severity: 'HIGH',
       code: 'main-page-ai-drop',
       title: `${MAIN_PAGE} lost AI-feature impressions 2 days running (−${pct(pageDays[1].drop)} on ${t2})`,
       summary: pageDays
-        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day trailing 7-day avg (−${pct(d.drop)})`)
+        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day 7-day avg before the drop (−${pct(d.drop)})`)
         .join('\n'),
       fingerprintKey: `gsc-drop|${MAIN_PAGE}`,
       details: { page: MAIN_PAGE, days: pageDays }
     });
   }
 
-  const siteDays = [dayDrop(merged, t3, null), dayDrop(merged, t2, null)];
-  if (siteDays.every((d) => d.baseline > 0 && d.drop >= SITEWIDE_DROP_THRESHOLD)) {
+  const siteDays = consecutiveDrops(merged, t3, t2, null);
+  if (siteDays.every((d) => d.baseline > 0 && meets(d.drop, SITEWIDE_DROP_THRESHOLD))) {
     alerts.push({
       severity: 'HIGH',
       code: 'sitewide-ai-drop',
       title: `Sitewide AI-feature impressions down 2 days running (−${pct(siteDays[1].drop)} on ${t2})`,
       summary: siteDays
-        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day trailing 7-day avg (−${pct(d.drop)})`)
+        .map((d) => `${d.date}: ${fmt(d.value)} AI impressions vs ${fmt(d.baseline)}/day 7-day avg before the drop (−${pct(d.drop)})`)
         .join('\n'),
       fingerprintKey: 'gsc-drop|sitewide',
       details: { days: siteDays }

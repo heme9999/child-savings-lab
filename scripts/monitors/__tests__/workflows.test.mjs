@@ -42,8 +42,9 @@ describe('monitor workflow safety and config invariants', () => {
     expect(gscWorkflow.on.schedule).toEqual([{ cron: '0 15 * * *' }]);
     expect(policyWorkflow.on).toHaveProperty('workflow_dispatch');
     expect(gscWorkflow.on).toHaveProperty('workflow_dispatch');
-    expect(policyWorkflow.concurrency).toEqual({ group: 'monitor-policy-radar', 'cancel-in-progress': false });
-    expect(gscWorkflow.concurrency).toEqual({ group: 'monitor-gsc-ai', 'cancel-in-progress': false });
+    // both write monitor-state → one shared, never-cancelled queue
+    expect(policyWorkflow.concurrency).toEqual({ group: 'monitor-state', 'cancel-in-progress': false });
+    expect(gscWorkflow.concurrency).toEqual({ group: 'monitor-state', 'cancel-in-progress': false });
   });
 
   it('only ever pushes state to monitor-state and passes secrets via env, never inline', () => {
@@ -57,7 +58,7 @@ describe('monitor workflow safety and config invariants', () => {
       for (const push of pushes) expect(push, name).toMatch(/push origin HEAD:refs\/heads\/monitor-state(?:; then)?$/);
       expect(scripts, name).not.toMatch(/secrets\./);
       expect(scripts, name).not.toMatch(/set -x/);
-      expect(scripts, name).toContain('git add state/');
+      expect(scripts, name).toContain('git add "$STATE_FILE"');
     }
     const policyRun = policyWorkflow.jobs['policy-radar'].steps.find((s) => String(s.run ?? '').includes('policy-radar.mjs'));
     expect(policyRun.env).toMatchObject({ GITHUB_TOKEN: '${{ github.token }}', NOTIFY_WEBHOOK_URL: '${{ secrets.NOTIFY_WEBHOOK_URL }}' });
@@ -73,5 +74,40 @@ describe('monitor workflow safety and config invariants', () => {
     expect(new Set(ids).size).toBe(ids.length);
     const siteSources = readFileSync('src/data/sources.ts', 'utf8');
     expect(siteSources).toContain(sources.targets.find((t) => t.id === 'irs-trump-accounts').url);
+  });
+
+  it('masks the derived base64 token before building any git auth header', () => {
+    for (const [name, wf] of [['policy-radar', policyWorkflow], ['gsc-ai', gscWorkflow]]) {
+      const steps = Object.values(wf.jobs).flatMap((job) => job.steps).filter((s) => String(s.run ?? '').includes('GH_TOKEN'));
+      expect(steps.length, name).toBe(2);
+      for (const step of steps) {
+        const lines = step.run.split('\n').map((l) => l.trim());
+        const b64 = lines.findIndex((l) => l.startsWith('auth_b64=') && l.includes('base64'));
+        const mask = lines.indexOf('echo "::add-mask::${auth_b64}"');
+        const header = lines.indexOf('auth_header="AUTHORIZATION: basic ${auth_b64}"');
+        expect(b64, `${name}: ${step.name}`).toBeGreaterThanOrEqual(0);
+        expect(mask, `${name}: ${step.name}`).toBe(b64 + 1);
+        expect(header, `${name}: ${step.name}`).toBe(mask + 1);
+        expect(step.run, `${name}: ${step.name}`).not.toMatch(/basic \$\(/);
+        expect(lines.findIndex((l) => l.includes('extraheader')), `${name}: ${step.name}`).toBeGreaterThan(header);
+      }
+    }
+  });
+
+  it('pushes state with a conflict-free reset-and-reapply loop (no shallow rebase)', () => {
+    for (const [name, wf, file] of [['policy-radar', policyWorkflow, 'state/policy-snapshots.json'], ['gsc-ai', gscWorkflow, 'state/gsc-history.json']]) {
+      const push = Object.values(wf.jobs).flatMap((job) => job.steps).find((s) => s.name.startsWith('Commit and push'));
+      expect(push.env.STATE_FILE, name).toBe(file);
+      const run = push.run;
+      expect(run, name).not.toMatch(/\brebase\b/);
+      expect(run, name).toMatch(/cp "\$STATE_FILE" "\$saved"/);
+      expect(run, name).toContain('RUNNER_TEMP');
+      expect(run, name).toMatch(/for attempt in 1 2 3 4 5; do/);
+      const order = ['fetch --depth=1 origin monitor-state', 'git reset --hard FETCH_HEAD', 'cp "$saved" "$STATE_FILE"', 'git add "$STATE_FILE"', 'git commit', 'push origin HEAD:refs/heads/monitor-state'].map((frag) => run.indexOf(frag));
+      expect(order.every((i) => i >= 0), name).toBe(true);
+      expect([...order].sort((a, b) => a - b), name).toEqual(order);
+      expect(run, name).not.toContain('git add state/');
+      expect(run, name).toContain('exit 1');
+    }
   });
 });

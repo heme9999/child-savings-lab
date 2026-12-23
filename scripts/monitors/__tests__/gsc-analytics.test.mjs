@@ -163,6 +163,24 @@ describe('gsc-analytics', () => {
     expect(codes(evaluateGscAlerts(shallow, WINDOW))).not.toContain('main-page-ai-drop');
   });
 
+  it('measures both alert days against the same pre-drop baseline (T-10..T-4), so day 1 never dilutes day 2', () => {
+    const drop2 = (base, low, field) => buildMerged((d) => (d >= WINDOW.priorCompleteDate ? { [field]: low } : { [field]: base }));
+    // baseline 110 → 0 for 2 days: contaminated day-2 baseline would be 94.3 < 100
+    const zeroed = evaluateGscAlerts(drop2(110, 0, 'pageAi'), WINDOW).find((a) => a.code === 'main-page-ai-drop');
+    expect(zeroed).toBeDefined();
+    expect(zeroed.details.days.map((d) => d.baseline)).toEqual([110, 110]);
+    // exactly 40% (400 → 240) fires; 39% (400 → 244) doesn't; 42% (contaminated would read 38.3%) fires
+    expect(codes(evaluateGscAlerts(drop2(400, 240, 'pageAi'), WINDOW))).toContain('main-page-ai-drop');
+    expect(codes(evaluateGscAlerts(drop2(400, 232, 'pageAi'), WINDOW))).toContain('main-page-ai-drop');
+    expect(codes(evaluateGscAlerts(drop2(400, 244, 'pageAi'), WINDOW))).not.toContain('main-page-ai-drop');
+    // sitewide: exactly 45% (1000 → 550) fires despite float error; 47% fires; 44% (1000 → 560) doesn't
+    expect(codes(evaluateGscAlerts(drop2(1000, 550, 'ai'), WINDOW))).toContain('sitewide-ai-drop');
+    expect(codes(evaluateGscAlerts(drop2(1000, 530, 'ai'), WINDOW))).toContain('sitewide-ai-drop');
+    expect(codes(evaluateGscAlerts(drop2(1000, 560, 'ai'), WINDOW))).not.toContain('sitewide-ai-drop');
+    // baseline 99 → 0 stays below the main-page floor
+    expect(codes(evaluateGscAlerts(drop2(99, 0, 'pageAi'), WINDOW))).not.toContain('main-page-ai-drop');
+  });
+
   it('requires baseline daily AI impressions >= 100 for the main-page rule', () => {
     const small = buildMerged((d) => (d >= WINDOW.priorCompleteDate ? { pageAi: 10 } : { pageAi: 90 }));
     expect(codes(evaluateGscAlerts(small, WINDOW))).not.toContain('main-page-ai-drop');

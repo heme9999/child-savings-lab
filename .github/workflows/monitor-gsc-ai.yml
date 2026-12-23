@@ -15,8 +15,9 @@ permissions:
   contents: write
   issues: write
 
+# Both monitor workflows write the same monitor-state branch: one shared queue, never cancelled.
 concurrency:
-  group: monitor-gsc-ai
+  group: monitor-state
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +41,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          auth_b64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::${auth_b64}"
+          auth_header="AUTHORIZATION: basic ${auth_b64}"
           rm -rf .monitor-state
           git init .monitor-state
           git -C .monitor-state config user.name "github-actions[bot]"
@@ -68,19 +71,43 @@ jobs:
       - name: Commit and push updated state to monitor-state branch
         env:
           GH_TOKEN: ${{ github.token }}
+          STATE_FILE: state/gsc-history.json
         shell: bash
         run: |
           set -euo pipefail
-          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          auth_b64="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::${auth_b64}"
+          auth_header="AUTHORIZATION: basic ${auth_b64}"
           cd .monitor-state
-          if [[ -z "$(git status --porcelain)" ]]; then
+          if [[ ! -f "$STATE_FILE" ]]; then
+            echo "No state file written."
+            exit 0
+          fi
+          if [[ -z "$(git status --porcelain -- "$STATE_FILE")" ]]; then
             echo "No state changes to commit."
             exit 0
           fi
-          git add state/
-          git commit -m "chore(monitor): update gsc-ai state [skip ci]"
-          if ! git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state; then
-            git -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
-            git rebase FETCH_HEAD
-            git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state
-          fi
+          # Conflict-free update: keep only this workflow's state file, re-apply it on the latest remote tip.
+          saved="${RUNNER_TEMP}/gsc-history.json"
+          cp "$STATE_FILE" "$saved"
+          for attempt in 1 2 3 4 5; do
+            if git -c "http.https://github.com/.extraheader=${auth_header}" ls-remote --exit-code --heads origin monitor-state >/dev/null 2>&1; then
+              git -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
+              git reset --hard FETCH_HEAD
+            fi
+            mkdir -p state
+            cp "$saved" "$STATE_FILE"
+            git add "$STATE_FILE"
+            if git diff --cached --quiet; then
+              echo "Remote monitor-state already has this state."
+              exit 0
+            fi
+            git commit -m "chore(monitor): update gsc-ai state [skip ci]"
+            if git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state; then
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}/5); retrying on the latest monitor-state."
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push monitor state after 5 attempts."
+          exit 1
