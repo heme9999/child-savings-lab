@@ -1,0 +1,86 @@
+name: Monitor — GSC Generative AI & Organic Traffic
+
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      force_digest:
+        description: 'Force generation of the weekly digest Issue'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: monitor-gsc-ai
+  cancel-in-progress: false
+
+jobs:
+  gsc-ai-monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout monitor scripts (read-only, no persisted credentials)
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+
+      - name: Checkout or initialize orphan monitor-state branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          rm -rf .monitor-state
+          git init .monitor-state
+          git -C .monitor-state config user.name "github-actions[bot]"
+          git -C .monitor-state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .monitor-state remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git -C .monitor-state -c "http.https://github.com/.extraheader=${auth_header}" ls-remote --exit-code --heads origin monitor-state >/dev/null 2>&1; then
+            git -C .monitor-state -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
+            git -C .monitor-state checkout -B monitor-state FETCH_HEAD
+          else
+            git -C .monitor-state checkout --orphan monitor-state
+          fi
+          mkdir -p .monitor-state/state
+
+      - name: Run GSC generative AI traffic monitor
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          NOTIFY_WEBHOOK_URL: ${{ secrets.NOTIFY_WEBHOOK_URL }}
+          NOTIFY_WEBHOOK_TYPE: ${{ secrets.NOTIFY_WEBHOOK_TYPE }}
+          FORCE_DIGEST: ${{ inputs.force_digest == true && 'true' || 'false' }}
+        run: node scripts/monitors/gsc-ai-monitor.mjs --state-dir .monitor-state/state
+
+      - name: Commit and push updated state to monitor-state branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          cd .monitor-state
+          if [[ -z "$(git status --porcelain)" ]]; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          git add state/
+          git commit -m "chore(monitor): update gsc-ai state [skip ci]"
+          if ! git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state; then
+            git -c "http.https://github.com/.extraheader=${auth_header}" fetch --depth=1 origin monitor-state
+            git rebase FETCH_HEAD
+            git -c "http.https://github.com/.extraheader=${auth_header}" push origin HEAD:refs/heads/monitor-state
+          fi
