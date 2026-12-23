@@ -41,12 +41,13 @@
 | Policy radar | Form 4547 PDF `Last-Modified` / `Content-Length` change | HIGH | `monitor:policy-change` | yes |
 | Policy radar | New keyword-matched link on White House / IRS Newsroom lists | MEDIUM | `monitor:policy-change` | no |
 | Policy radar | A target failed ≥ 4 consecutive runs (each run retries twice with backoff) | WARN | `monitor:health` | no |
-| GSC | T-2 sitewide total impressions = 0 | CRITICAL | `monitor:gsc-alert` | yes |
-| GSC | `/forms/form-4547-guide/` AI impressions ≥ 40% below their trailing 7-day average on both T-3 and T-2 (baselines ≥ 100/day) | HIGH | `monitor:gsc-alert` | yes |
-| GSC | Sitewide AI impressions ≥ 45% below trailing 7-day average on both T-3 and T-2 | HIGH | `monitor:gsc-alert` | yes |
-| GSC | Route B / Dec 8 page with T-2 AI impressions ≥ 100 and ≥ 2× its T-9..T-3 average | INFO | listed in digest | no |
+| GSC | No overall rows for T-2..T-5 while earlier days had impressions, or a known-complete day reported with 0 impressions | CRITICAL | `monitor:gsc-alert` | yes |
+| GSC | `/forms/form-4547-guide/` AI impressions ≥ 40% below their trailing 7-day average on both latest complete days (baselines ≥ 100/day) | HIGH | `monitor:gsc-alert` | yes |
+| GSC | Sitewide AI impressions ≥ 45% below trailing 7-day average on both latest complete days | HIGH | `monitor:gsc-alert` | yes |
+| GSC | Route B / Dec 8 page with latest-complete-day AI impressions ≥ 100 and ≥ 2× its previous-7-day average | INFO | listed in digest | no |
 | GSC | Monday (Pacific Time) weekly digest, or `force_digest` | DIGEST | `monitor:weekly-digest` | yes |
 
+- **Latest complete day:** Search Console's final data can lag more than 2 days. Each run sends a small freshness probe (`dataState: "all"`, `dimensions: ["date"]`) and uses the documented `metadata.first_incomplete_date`: latest complete = min(T-2, first incomplete − 1), stepping back while the final data has no rows yet. Without that field, it uses the newest date with any final rows (capped at T-2). The 2 alert days + 7 baseline days shift back accordingly (logged), so a late T-2 never reads as zero traffic. Empty rows on a complete day still mean 0.
 - **Quiet by default:** no change → state is updated silently; no Issue, no notification.
 - **First run seeds only:** with no prior `policy-snapshots.json`, the radar records the baseline and opens nothing.
 - **Dedup:** every Issue body carries `<!-- monitor-fingerprint: <sha256> -->`. Before opening an Issue the monitor lists open Issues with the same label; a match is skipped (policy/health/digest) or gets a dated comment (GSC incidents). Webhooks fire only when a new Issue is opened. GSC incident fingerprints are not dated, so an ongoing drop stays one Issue — close it when resolved.

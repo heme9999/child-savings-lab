@@ -26,7 +26,10 @@ import {
   computeDateWindow,
   evaluateGscAlerts,
   mergeHistory,
-  mergeOverallAndAiData
+  mergeOverallAndAiData,
+  readFirstIncompleteDate,
+  resolveLatestCompleteDate,
+  shiftWindow
 } from './lib/gsc-analytics.mjs';
 import { fetchAccessToken, parseServiceAccountJson } from './lib/gsc-auth.mjs';
 import { fetchWithRetry } from './lib/http.mjs';
@@ -104,6 +107,37 @@ export async function querySearchAnalytics({ siteUrl, accessToken, window, scope
   return { rows };
 }
 
+/**
+ * Cheap freshness probe: `dataState: "all"`, `dimensions: ["date"]`, calendar start..today (PT).
+ * Returns the documented `metadata.first_incomplete_date` (if present) and fresh impressions per date.
+ * Failures are non-fatal (null → caller falls back to final-data availability).
+ * @returns {Promise<{ firstIncompleteDate: string | null, impressionsByDate: Record<string, number> } | null>}
+ */
+export async function probeFreshness({ siteUrl, accessToken, window, fetchImpl, sleepImpl }) {
+  const url = `${GSC_API_BASE}/${encodeURIComponent(siteUrl)}/searchAnalytics/query`;
+  const body = buildSearchAnalyticsBody({ startDate: window.startDate, endDate: window.todayPt, scope: 'overall', dimensions: ['date'], rowLimit: 100, dataState: 'all' });
+  const res = await fetchWithRetry(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+    timeoutMs: 30_000,
+    fetchImpl,
+    sleepImpl
+  });
+  if (!res.ok) return null;
+  try {
+    const json = JSON.parse(res.text || '{}');
+    const impressionsByDate = {};
+    for (const row of Array.isArray(json.rows) ? json.rows : []) {
+      const date = row?.keys?.[0];
+      if (date) impressionsByDate[date] = (impressionsByDate[date] ?? 0) + (Number(row.impressions) || 0);
+    }
+    return { firstIncompleteDate: readFirstIncompleteDate(json), impressionsByDate };
+  } catch {
+    return null;
+  }
+}
+
 function datesBetween(start, end) {
   const out = [];
   for (let d = start; d <= end; d = addDays(d, 1)) out.push(d);
@@ -157,14 +191,27 @@ export async function runGscAiMonitor(options = {}) {
   const siteUrl = env.GSC_SITE_URL?.trim() || DEFAULT_SITE_URL;
   const credentials = parseServiceAccountJson(env.GSC_SERVICE_ACCOUNT_JSON);
   const { accessToken } = await fetchAccessToken(credentials, { fetchImpl });
-  const window = computeDateWindow(now);
-  log(`GSC AI monitor${dryRun ? ' [dry-run]' : ''}: ${window.startDate}..${window.endDate} (PT), latest complete day ${window.latestCompleteDate}`);
+  const calendarWindow = computeDateWindow(now);
+  log(`GSC AI monitor${dryRun ? ' [dry-run]' : ''}: ${calendarWindow.startDate}..${calendarWindow.endDate} (PT), calendar T-2 ${calendarWindow.latestCompleteDate}`);
 
-  const [overall, ai] = await Promise.all(
-    ['overall', 'generativeAi'].map((scope) => querySearchAnalytics({ siteUrl, accessToken, window, scope, fetchImpl, sleepImpl }))
-  );
-  log(`  rows: overall=${overall.rows.length}, generativeAi=${ai.rows.length}`);
-  const fresh = mergeOverallAndAiData(overall, ai, { dates: datesBetween(window.startDate, window.endDate) });
+  const [overall, ai, probe] = await Promise.all([
+    querySearchAnalytics({ siteUrl, accessToken, window: calendarWindow, scope: 'overall', fetchImpl, sleepImpl }),
+    querySearchAnalytics({ siteUrl, accessToken, window: calendarWindow, scope: 'generativeAi', fetchImpl, sleepImpl }),
+    probeFreshness({ siteUrl, accessToken, window: calendarWindow, fetchImpl, sleepImpl })
+  ]);
+  log(`  rows: overall=${overall.rows.length}, generativeAi=${ai.rows.length}; freshness probe: ${probe ? `first incomplete date ${probe.firstIncompleteDate ?? 'not reported'}` : 'unavailable'}`);
+
+  // Quiet by default: anchor the comparison window to the latest day whose data is actually complete.
+  const completeness = resolveLatestCompleteDate({ window: calendarWindow, overallRows: overall.rows, probe });
+  const window = shiftWindow(calendarWindow, completeness.latestCompleteDate);
+  if (completeness.shiftDays > 0) {
+    log(`  latest complete day ${window.latestCompleteDate} (source: ${completeness.source}); window shifted back ${completeness.shiftDays} day(s), not yet complete: ${completeness.missingDates.join(', ')}`);
+  } else {
+    log(`  latest complete day ${window.latestCompleteDate} (source: ${completeness.source})`);
+  }
+  // Only days up to the latest complete day are materialised/stored; empty rows there mean 0 traffic.
+  const fresh = mergeOverallAndAiData(overall, ai, { dates: datesBetween(window.startDate, window.latestCompleteDate) });
+  for (const date of Object.keys(fresh.byDate)) if (date > window.latestCompleteDate) delete fresh.byDate[date];
 
   const state = readStateFile(stateDir, GSC_STATE_FILE, createEmptyGscState);
   if (state.siteUrl && state.siteUrl !== siteUrl) {
@@ -177,7 +224,7 @@ export async function runGscAiMonitor(options = {}) {
   const t2 = merged.byDate[window.latestCompleteDate]?.sitewide;
   log(`  ${window.latestCompleteDate}: total impressions ${t2?.overallImpressions ?? 0}, AI ${t2?.aiImpressions ?? 0}, classic ${t2?.classicImpressions ?? 0}`);
 
-  const evaluated = evaluateGscAlerts(merged, window);
+  const evaluated = evaluateGscAlerts(merged, window, completeness);
   const breakouts = evaluated.filter((a) => a.severity === 'INFO');
   const incidents = evaluated.filter((a) => a.severity !== 'INFO');
 
@@ -225,7 +272,7 @@ export async function runGscAiMonitor(options = {}) {
   state.siteUrl = siteUrl;
   writeStateFile(stateDir, GSC_STATE_FILE, state);
   log(`State written: ${join(stateDir, GSC_STATE_FILE)} (${Object.keys(state.daily).length} days stored)`);
-  return { status: 'ok', exitCode: 0, alerts: evaluated, deliveries, digest: digestDue };
+  return { status: 'ok', exitCode: 0, alerts: evaluated, deliveries, digest: digestDue, completeness };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

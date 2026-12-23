@@ -15,6 +15,9 @@ import {
   mergeHistory,
   mergeOverallAndAiData,
   normalizePagePath,
+  readFirstIncompleteDate,
+  resolveLatestCompleteDate,
+  shiftWindow,
   trailingDates
 } from '../lib/gsc-analytics.mjs';
 import { createServiceAccountJwt, fetchAccessToken, parseServiceAccountJson } from '../lib/gsc-auth.mjs';
@@ -179,9 +182,12 @@ describe('gsc-analytics', () => {
     const zero = buildMerged((d) => (d === WINDOW.latestCompleteDate ? { total: 0, ai: 0, pageAi: 0 } : {}));
     const alert = evaluateGscAlerts(zero, WINDOW).find((a) => a.code === 'sitewide-zero');
     expect(alert).toMatchObject({ severity: 'CRITICAL', fingerprintKey: 'gsc-zero|sitewide' });
-    // T-2 missing entirely from data also counts as zero
+    // A missing T-2 that is NOT known complete never fires
     const missing = buildMerged(() => ({}), '2026-12-01', '2026-12-20');
-    expect(codes(evaluateGscAlerts(missing, WINDOW))).toContain('sitewide-zero');
+    expect(codes(evaluateGscAlerts(missing, WINDOW, { knownComplete: false }))).not.toContain('sitewide-zero');
+    // stale gap evidence fires even when the shifted latest day itself has traffic
+    const gap = evaluateGscAlerts(buildMerged(() => ({})), WINDOW, { knownComplete: true, staleGap: true, missingDates: ['2026-12-18', '2026-12-21'] });
+    expect(gap.find((a) => a.code === 'sitewide-zero')).toMatchObject({ severity: 'CRITICAL', title: 'No Search impressions reported for 2026-12-18..2026-12-21' });
     expect(codes(evaluateGscAlerts(buildMerged(() => ({})), WINDOW))).toEqual([]);
   });
 
@@ -221,6 +227,23 @@ describe('gsc-analytics', () => {
     for (const page of ROUTE_B_PAGES) expect(digest.body.split('### Route B')[1]).toContain(page);
     expect(digest.body).toContain('- Breakout: X — y');
     expect(digest.title).toContain('AI share 25.0%');
+  });
+
+  it('resolves the latest complete day from data availability and re-anchors the window', () => {
+    const rows = (from, to) => {
+      const out = [];
+      for (let d = from; d <= to; d = addDays(d, 1)) out.push({ keys: [d, 'https://childsavingslab.com/'], impressions: 10 });
+      return out;
+    };
+    expect(resolveLatestCompleteDate({ window: WINDOW, overallRows: rows('2026-12-06', '2026-12-21') })).toMatchObject({ latestCompleteDate: '2026-12-21', source: 'data', shiftDays: 0, staleGap: false });
+    expect(resolveLatestCompleteDate({ window: WINDOW, overallRows: rows('2026-12-06', '2026-12-20') })).toMatchObject({ latestCompleteDate: '2026-12-20', shiftDays: 1, staleGap: false });
+    expect(resolveLatestCompleteDate({ window: WINDOW, overallRows: rows('2026-12-06', '2026-12-17') })).toMatchObject({ latestCompleteDate: '2026-12-17', staleGap: true });
+    expect(resolveLatestCompleteDate({ window: WINDOW, overallRows: [] })).toMatchObject({ latestCompleteDate: '2026-12-21', source: 'calendar', knownComplete: false, staleGap: false });
+    expect(resolveLatestCompleteDate({ window: WINDOW, overallRows: rows('2026-12-06', '2026-12-21'), probe: { firstIncompleteDate: '2026-12-21', impressionsByDate: {} } })).toMatchObject({ latestCompleteDate: '2026-12-20', source: 'metadata' });
+    expect(readFirstIncompleteDate({ metadata: { firstIncompleteDate: '2026-12-22' } })).toBe('2026-12-22');
+    expect(readFirstIncompleteDate({ metadata: { first_incomplete_date: '2026-12-22' } })).toBe('2026-12-22');
+    expect(readFirstIncompleteDate({})).toBeNull();
+    expect(shiftWindow(WINDOW, '2026-12-19')).toMatchObject({ latestCompleteDate: '2026-12-19', priorCompleteDate: '2026-12-18', endDate: '2026-12-19', baselineDates: trailingDates('2026-12-19', 7), todayPt: '2026-12-23' });
   });
 
   it('builds a verifiable RS256 service-account JWT and parses credentials without leaking secrets', () => {
@@ -281,59 +304,141 @@ describe('gsc-ai-monitor CLI', () => {
     expect(existsSync(join(dir, 'gsc-history.json'))).toBe(false);
   });
 
-  it('runs end-to-end with mocked Google + GitHub APIs: queries both scopes, persists history, files a deduped CRITICAL Issue', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+  /**
+   * Mock Google + GitHub. Final rows exist for [start, lastFinal]; the freshness probe (dataState "all")
+   * returns `metadata.firstIncompleteDate` when given and fresh rows through `freshThrough`.
+   */
+  function gscWorld({ lastFinal, firstIncompleteDate = null, freshThrough = lastFinal, pageAi = () => 300 }) {
     const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
     const sa = JSON.stringify({ client_email: 'svc@x.iam.gserviceaccount.com', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }).toString() });
-    const bodies = [];
-    const issues = [];
-    const fetchImpl = vi.fn(async (url, init = {}) => {
+    const world = { bodies: [], issues: [], comments: [], sa };
+    world.fetchImpl = vi.fn(async (url, init = {}) => {
       if (url === 'https://oauth2.googleapis.com/token') return Response.json({ access_token: 'tok', expires_in: 3600 });
       if (url.includes('searchconsole.googleapis.com')) {
         expect(url).toBe('https://searchconsole.googleapis.com/webmasters/v3/sites/sc-domain%3Achildsavingslab.com/searchAnalytics/query');
         expect(init.headers.Authorization).toBe('Bearer tok');
         const body = JSON.parse(init.body);
-        bodies.push(body);
-        // Healthy traffic until T-3; T-2 has no rows at all (outage) → CRITICAL
+        world.bodies.push(body);
         const rows = [];
-        for (let d = body.startDate; d < '2026-12-21'; d = addDays(d, 1)) {
-          rows.push({ keys: [d, `https://childsavingslab.com${MAIN}`], clicks: 5, impressions: body.scope === 'overall' ? 800 : 300 });
+        if (body.dataState === 'all') {
+          for (let d = body.startDate; d <= freshThrough && d <= body.endDate; d = addDays(d, 1)) rows.push({ keys: [d], clicks: 5, impressions: 800 });
+          return Response.json(firstIncompleteDate ? { rows, metadata: { firstIncompleteDate } } : { rows });
         }
-        return body.scope === 'generativeAi' ? Response.json({ rows }) : Response.json({ rows, responseAggregationType: 'byPage' });
+        for (let d = body.startDate; d <= lastFinal && d <= body.endDate; d = addDays(d, 1)) {
+          rows.push({ keys: [d, `https://childsavingslab.com${MAIN}`], clicks: 5, impressions: body.scope === 'overall' ? 800 : pageAi(d) });
+        }
+        return Response.json({ rows });
       }
       if (url.startsWith('https://api.github.com')) {
         if (url.endsWith('/labels')) return Response.json({}, { status: 422 });
-        if (init.method === 'GET') return Response.json(issues);
-        if (url.endsWith('/comments')) return Response.json({ id: 1 }, { status: 201 });
-        const created = { number: issues.length + 1, html_url: `https://github.com/o/r/issues/${issues.length + 1}`, body: JSON.parse(init.body).body, title: JSON.parse(init.body).title };
-        issues.push(created);
+        if (init.method === 'GET') return Response.json(world.issues);
+        if (url.endsWith('/comments')) {
+          world.comments.push(JSON.parse(init.body).body);
+          return Response.json({ id: 1 }, { status: 201 });
+        }
+        const payload = JSON.parse(init.body);
+        const created = { number: world.issues.length + 1, html_url: `https://github.com/o/r/issues/${world.issues.length + 1}`, body: payload.body, title: payload.title };
+        world.issues.push(created);
         return Response.json(created, { status: 201 });
       }
       throw new Error(`unexpected ${url}`);
     });
-    const env = { GSC_SERVICE_ACCOUNT_JSON: sa, GITHUB_TOKEN: 'ghs_test', GITHUB_REPOSITORY: 'o/r' };
+    world.env = { GSC_SERVICE_ACCOUNT_JSON: sa, GITHUB_TOKEN: 'ghs_test', GITHUB_REPOSITORY: 'o/r' };
+    return world;
+  }
+
+  it('runs end-to-end: queries both scopes + freshness probe, persists only complete days, never logs secrets', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-21', firstIncompleteDate: '2026-12-22', freshThrough: '2026-12-22' });
     const logs = [];
-    const result = await runGscAiMonitor({ stateDir: dir, env, fetchImpl, now: NOW, log: (m) => logs.push(m) });
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, log: (m) => logs.push(m) });
     expect(result.status).toBe('ok');
-    expect(bodies.map((b) => b.scope).sort()).toEqual(['generativeAi', 'overall']);
-    for (const b of bodies) expect(b).toMatchObject({ type: 'web', dataState: 'final', dimensions: ['date', 'page'], startDate: '2026-12-06', endDate: '2026-12-21' });
-    expect(result.deliveries).toEqual([expect.objectContaining({ severity: 'CRITICAL', action: 'created', label: 'monitor:gsc-alert' })]);
+    const finals = world.bodies.filter((b) => b.dataState === 'final');
+    expect(finals.map((b) => b.scope).sort()).toEqual(['generativeAi', 'overall']);
+    for (const b of finals) expect(b).toMatchObject({ type: 'web', dimensions: ['date', 'page'], startDate: '2026-12-06', endDate: '2026-12-21' });
+    const probe = world.bodies.find((b) => b.dataState === 'all');
+    expect(probe).toMatchObject({ type: 'web', scope: 'overall', dimensions: ['date'], startDate: '2026-12-06', endDate: '2026-12-23' });
+    expect(result.completeness).toMatchObject({ latestCompleteDate: '2026-12-21', source: 'metadata', shiftDays: 0, staleGap: false });
+    expect(result.deliveries).toEqual([]);
     const state = JSON.parse(readFileSync(join(dir, 'gsc-history.json'), 'utf8'));
     expect(state.siteUrl).toBe('sc-domain:childsavingslab.com');
-    expect(state.daily['2026-12-20'].pages[MAIN]).toMatchObject({ overallImpressions: 800, aiImpressions: 300, classicImpressions: 500 });
-    expect(state.daily['2026-12-21'].sitewide.overallImpressions).toBe(0);
+    expect(state.daily['2026-12-21'].pages[MAIN]).toMatchObject({ overallImpressions: 800, aiImpressions: 300, classicImpressions: 500 });
     expect(logs.join('\n')).not.toContain('ghs_test');
     expect(logs.join('\n')).not.toContain('PRIVATE KEY');
+  });
 
-    // Next day, same ongoing incident → comment on the open Issue, no duplicate
-    const second = await runGscAiMonitor({ stateDir: dir, env, fetchImpl, now: new Date('2026-12-24T20:00:00Z'), log: () => {} });
-    expect(second.deliveries.find((d) => d.severity === 'CRITICAL').action).toBe('commented');
-    // (T-3 and T-2 are now both zero, so the 2-consecutive-day HIGH drops legitimately fire as new Issues)
-    expect(second.deliveries.filter((d) => d.severity === 'HIGH').map((d) => d.action)).toEqual(['created', 'created']);
-    expect(issues.filter((i) => i.title.includes('Sitewide Search impressions are 0'))).toHaveLength(1);
-    const third = await runGscAiMonitor({ stateDir: dir, env, fetchImpl, now: new Date('2026-12-24T22:00:00Z'), log: () => {} });
-    expect(third.deliveries.map((d) => d.action)).toEqual(['commented', 'commented', 'commented']);
-    expect(issues).toHaveLength(3);
+  it('T-2 missing but T-3..T-16 present → window shifts back, no CRITICAL/HIGH, incomplete day not stored', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-20' });
+    const logs = [];
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, log: (m) => logs.push(m) });
+    expect(result.completeness).toMatchObject({ latestCompleteDate: '2026-12-20', source: 'data', shiftDays: 1, missingDates: ['2026-12-21'], staleGap: false });
+    expect(result.alerts).toEqual([]);
+    expect(world.issues).toEqual([]);
+    expect(logs.join('\n')).toMatch(/window shifted back 1 day\(s\), not yet complete: 2026-12-21/);
+    const state = JSON.parse(readFileSync(join(dir, 'gsc-history.json'), 'utf8'));
+    expect(state.daily).not.toHaveProperty('2026-12-21');
+  });
+
+  it('with metadata, final data lagging fresh data steps back instead of reading T-2 as zero', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-20', firstIncompleteDate: '2026-12-22', freshThrough: '2026-12-22' });
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, log: () => {} });
+    expect(result.completeness).toMatchObject({ latestCompleteDate: '2026-12-20', source: 'metadata', shiftDays: 1, knownComplete: true });
+    expect(result.alerts).toEqual([]);
+    // firstIncompleteDate earlier than T-1 caps the window too
+    const capped = gscWorld({ lastFinal: '2026-12-21', firstIncompleteDate: '2026-12-20', freshThrough: '2026-12-22' });
+    const r2 = await runGscAiMonitor({ stateDir: dir, env: capped.env, fetchImpl: capped.fetchImpl, now: NOW, dryRun: true, log: () => {} });
+    expect(r2.completeness.latestCompleteDate).toBe('2026-12-19');
+  });
+
+  it('T-2..T-5 all missing while earlier days had data → CRITICAL once, then comments (no duplicate, no HIGH)', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-17' });
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, log: () => {} });
+    expect(result.completeness).toMatchObject({ latestCompleteDate: '2026-12-17', staleGap: true, missingDates: ['2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21'] });
+    expect(result.deliveries).toEqual([expect.objectContaining({ severity: 'CRITICAL', action: 'created', label: 'monitor:gsc-alert' })]);
+    expect(world.issues[0].title).toBe('[GSC CRITICAL] No Search impressions reported for 2026-12-18..2026-12-21');
+    // Only 3 days missing → not enough evidence
+    const three = gscWorld({ lastFinal: '2026-12-18' });
+    const r3 = await runGscAiMonitor({ stateDir: mkdtempSync(join(tmpdir(), 'gsc-')), env: three.env, fetchImpl: three.fetchImpl, now: NOW, log: () => {} });
+    expect(r3.alerts).toEqual([]);
+    // Next day, still no data → comment on the open Issue
+    const second = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: new Date('2026-12-24T20:00:00Z'), log: () => {} });
+    expect(second.deliveries.map((d) => [d.severity, d.action])).toEqual([['CRITICAL', 'commented']]);
+    expect(world.issues).toHaveLength(1);
+    expect(world.comments).toHaveLength(1);
+  });
+
+  it('a known-complete day explicitly reported as 0 by the fresh probe fires CRITICAL', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-20', firstIncompleteDate: '2026-12-22', freshThrough: '2026-12-20' });
+    const base = world.fetchImpl.getMockImplementation();
+    world.fetchImpl.mockImplementation(async (url, init = {}) => {
+      if (url.includes('searchconsole') && JSON.parse(init.body).dataState === 'all') {
+        return Response.json({ rows: [{ keys: ['2026-12-20'], impressions: 800 }, { keys: ['2026-12-21'], impressions: 0 }], metadata: { first_incomplete_date: '2026-12-22' } });
+      }
+      return base(url, init);
+    });
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, dryRun: true, log: () => {} });
+    expect(result.completeness).toMatchObject({ latestCompleteDate: '2026-12-21', knownComplete: true, staleGap: false });
+    expect(result.alerts.map((a) => a.code)).toContain('sitewide-zero');
+  });
+
+  it('a genuine 2-day >= 40% drop on known-complete days still fires HIGH', async () => {
+    dir = mkdtempSync(join(tmpdir(), 'gsc-'));
+    const world = gscWorld({ lastFinal: '2026-12-21', firstIncompleteDate: '2026-12-22', freshThrough: '2026-12-22', pageAi: (d) => (d >= '2026-12-20' ? 200 : 400) });
+    const result = await runGscAiMonitor({ stateDir: dir, env: world.env, fetchImpl: world.fetchImpl, now: NOW, log: () => {} });
+    expect(result.completeness.shiftDays).toBe(0);
+    // the mock site only has the main page, so the sitewide ≥ 45% rule fires as well
+    expect(result.alerts.map((a) => a.code)).toEqual(['main-page-ai-drop', 'sitewide-ai-drop']);
+    expect(result.deliveries.map((d) => [d.severity, d.action])).toEqual([['HIGH', 'created'], ['HIGH', 'created']]);
+    expect(world.issues[0].title).toContain(MAIN);
+    // Same drop but final data one day late (no metadata) → evaluated on the shifted days 12-19/12-20: only 12-20 is down → quiet
+    const late = gscWorld({ lastFinal: '2026-12-20', pageAi: (d) => (d >= '2026-12-20' ? 200 : 400) });
+    const r2 = await runGscAiMonitor({ stateDir: mkdtempSync(join(tmpdir(), 'gsc-')), env: late.env, fetchImpl: late.fetchImpl, now: NOW, log: () => {} });
+    expect(r2.completeness.latestCompleteDate).toBe('2026-12-20');
+    expect(r2.alerts).toEqual([]);
   });
 
   it('creates the weekly digest on Mondays (or when forced) exactly once per day', async () => {

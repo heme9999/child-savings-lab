@@ -235,29 +235,129 @@ export function dayDrop(merged, date, page, field = 'aiImpressions') {
 const pct = (x) => `${Math.round(x * 100)}%`;
 const fmt = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1));
 
+// ---------- data completeness ----------
+
+/** Max days the comparison window may be shifted back for late data before we stop stepping. */
+export const MAX_COMPLETENESS_SHIFT_DAYS = 7;
+/** Calendar days (T-2..T-5) that must all lack overall rows before "no data" counts as an outage. */
+export const STALE_GAP_DAYS = 4;
+
 /**
- * Evaluate HIGH / CRITICAL / INFO alert rules over merged daily metrics and date window.
- * - CRITICAL: T-2 sitewide total impressions = 0.
- * - HIGH: main page AI impressions down ≥ 40% vs trailing 7-day avg on BOTH T-3 and T-2 (each baseline ≥ 100),
- *         or sitewide AI impressions down ≥ 45% on both T-3 and T-2.
- * - INFO: Route B / Dec 8 page with T-2 AI impressions ≥ 100 and ≥ 2× its T-9..T-3 average.
+ * Read the documented `metadata.first_incomplete_date` from a `dataState: "all"` + `dimensions: ["date"]`
+ * response (JSON wire name `firstIncompleteDate`; the reference table spells it snake_case — accept both).
+ * @param {object} response
+ * @returns {string | null}
+ */
+export function readFirstIncompleteDate(response) {
+  const meta = response?.metadata;
+  const value = meta?.firstIncompleteDate ?? meta?.first_incomplete_date ?? null;
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
+}
+
+/**
+ * Decide the latest complete day from data availability instead of the calendar alone.
+ * - With `firstIncompleteDate` (fresh-data probe): latest = min(T-2, firstIncompleteDate − 1); then, while the final
+ *   data has no rows for that day, step back (final data can lag the fresh data) — unless the probe explicitly reported
+ *   that date with 0 impressions, which is a genuine "complete day reports 0".
+ * - Without it: latest = newest date that has any final overall rows, capped at T-2 (T-2 if there are none at all).
+ * A single missing day therefore never counts as zero traffic; `knownComplete` is true only when the latest day has
+ * final rows or an explicit 0 from the probe (for those days, empty AI rows still mean 0).
+ * `staleGap` is true when T-2..T-5 have no overall impressions while earlier window days had some — 4 days is beyond
+ * normal Search Console delay, so it is treated as outage evidence.
+ * @param {object} params
+ * @param {ReturnType<typeof computeDateWindow>} params.window - calendar window
+ * @param {Array<{ keys?: string[], impressions?: number }>} params.overallRows - final overall rows (date first key)
+ * @param {{ firstIncompleteDate?: string | null, impressionsByDate?: Record<string, number> } | null} [params.probe]
+ * @returns {{ latestCompleteDate: string, source: 'metadata' | 'data' | 'calendar', knownComplete: boolean, shiftDays: number, staleGap: boolean, missingDates: string[] }}
+ */
+export function resolveLatestCompleteDate({ window, overallRows, probe = null }) {
+  const t2 = window.latestCompleteDate;
+  const impressionsByDate = {};
+  for (const row of overallRows ?? []) {
+    const date = row?.keys?.[0];
+    if (date) impressionsByDate[date] = (impressionsByDate[date] ?? 0) + num(row.impressions);
+  }
+  const hasFinal = (d) => (impressionsByDate[d] ?? 0) > 0;
+
+  const recent = Array.from({ length: STALE_GAP_DAYS }, (_, i) => addDays(t2, -i));
+  const earlierWithData = Object.keys(impressionsByDate).some((d) => d < recent[recent.length - 1] && d >= window.startDate && hasFinal(d));
+  const staleGap = earlierWithData && recent.every((d) => !hasFinal(d));
+
+  let latest;
+  let source;
+  let knownComplete;
+  const fid = probe?.firstIncompleteDate ?? null;
+  if (fid) {
+    source = 'metadata';
+    latest = addDays(fid, -1) < t2 ? addDays(fid, -1) : t2;
+    const fresh = probe?.impressionsByDate ?? {};
+    const explicitZero = (d) => Object.hasOwn(fresh, d) && fresh[d] === 0;
+    for (let i = 0; i < MAX_COMPLETENESS_SHIFT_DAYS && !hasFinal(latest) && !explicitZero(latest); i += 1) latest = addDays(latest, -1);
+    knownComplete = hasFinal(latest) || explicitZero(latest);
+  } else {
+    const withData = Object.keys(impressionsByDate).filter((d) => d <= t2 && hasFinal(d)).sort();
+    latest = withData.length ? withData[withData.length - 1] : t2;
+    source = withData.length ? 'data' : 'calendar';
+    knownComplete = withData.length > 0;
+  }
+  const missingDates = [];
+  for (let d = addDays(latest, 1); d <= t2; d = addDays(d, 1)) missingDates.push(d);
+  return { latestCompleteDate: latest, source, knownComplete, shiftDays: missingDates.length, staleGap, missingDates };
+}
+
+/**
+ * Re-anchor the comparison window (2 alert days + 7 baseline days) to `latestCompleteDate`.
+ * @param {ReturnType<typeof computeDateWindow>} window
+ * @param {string} latestCompleteDate
+ * @returns {ReturnType<typeof computeDateWindow>}
+ */
+export function shiftWindow(window, latestCompleteDate) {
+  return {
+    ...window,
+    endDate: latestCompleteDate,
+    latestCompleteDate,
+    priorCompleteDate: addDays(latestCompleteDate, -1),
+    baselineDates: trailingDates(latestCompleteDate, 7)
+  };
+}
+
+/**
+ * Evaluate HIGH / CRITICAL / INFO alert rules over merged daily metrics and a (possibly shifted) date window.
+ * Here "T-2"/"T-3" mean window.latestCompleteDate / priorCompleteDate (the latest complete days).
+ * - CRITICAL: real evidence of a sitewide zero — the latest day is known complete and reports 0 total impressions,
+ *   or `completeness.staleGap` (no overall rows for calendar T-2..T-5 while earlier days had impressions).
+ * - HIGH: main page AI impressions down ≥ 40% vs trailing 7-day avg on BOTH latest complete days (each baseline ≥ 100),
+ *         or sitewide AI impressions down ≥ 45% on both.
+ * - INFO: Route B / Dec 8 page with latest-day AI impressions ≥ 100 and ≥ 2× its previous-7-day average.
  * Fingerprint keys for drops/zero are incident-level (not dated) so an ongoing incident maps to one Issue.
  * @param {ReturnType<typeof mergeOverallAndAiData>} merged
  * @param {ReturnType<typeof computeDateWindow>} window
+ * @param {{ knownComplete?: boolean, staleGap?: boolean, missingDates?: string[] }} [completeness] - default: latest day known complete
  * @returns {Array<{ severity: 'CRITICAL' | 'HIGH' | 'INFO', code: string, title: string, summary: string, fingerprintKey: string, details: object }>}
  */
-export function evaluateGscAlerts(merged, window) {
+export function evaluateGscAlerts(merged, window, completeness = {}) {
+  const { knownComplete = true, staleGap = false, missingDates = [] } = completeness;
   const alerts = [];
   const t2 = window.latestCompleteDate;
   const t3 = window.priorCompleteDate;
 
   const total = metricOn(merged, t2, null, 'overallImpressions');
-  if (total === 0) {
+  if (staleGap) {
+    const gap = missingDates.length ? `${missingDates[0]}..${missingDates[missingDates.length - 1]}` : `the last ${STALE_GAP_DAYS} days`;
+    alerts.push({
+      severity: 'CRITICAL',
+      code: 'sitewide-zero',
+      title: `No Search impressions reported for ${gap}`,
+      summary: `Search Console has returned no impressions for ${gap} (Pacific Time) although earlier days in the 16-day window had traffic — longer than normal reporting delay. Check for an accidental noindex, robots.txt block, DNS/hosting outage, or Search Console property/permission problem.`,
+      fingerprintKey: 'gsc-zero|sitewide',
+      details: { missingDates, staleGap: true }
+    });
+  } else if (knownComplete && total === 0) {
     alerts.push({
       severity: 'CRITICAL',
       code: 'sitewide-zero',
       title: `Sitewide Search impressions are 0 on ${t2}`,
-      summary: `Search Console reports 0 total impressions for the latest complete day (${t2}, Pacific Time). Check for an accidental noindex, robots.txt block, DNS/hosting outage, or Search Console property/permission problem.`,
+      summary: `Search Console reports 0 total impressions for ${t2} (Pacific Time), a day it reports as complete. Check for an accidental noindex, robots.txt block, DNS/hosting outage, or Search Console property/permission problem.`,
       fingerprintKey: 'gsc-zero|sitewide',
       details: { date: t2, totalImpressions: 0 }
     });
