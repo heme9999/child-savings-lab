@@ -20,7 +20,7 @@ const initial = checkEligibility({
   <section class="tool-panel" aria-labelledby="eligibility-form-title">
     <h2 id="eligibility-form-title">Check the next step</h2>
     <p class="tool-intro">Start with account status. The separate pilot questions can be explored below.</p>
-    <form id="eligibility-form" novalidate>
+    <form id="eligibility-form" novalidate data-clarity-mask="true">
       <div id="eligibility-errors"></div>
       <div class="form-grid">
         <div class="field full">
@@ -103,7 +103,7 @@ const initial = checkEligibility({
     <div class="privacy-note"><span aria-hidden="true">◉</span><span>No names, Social Security numbers, addresses, or tax IDs are requested. Inputs stay in this browser and are not saved.</span></div>
     <noscript><p class="privacy-note">Enable JavaScript to run this checker locally. No eligibility assessment is made until you complete the required information; your inputs are not submitted.</p></noscript>
   </section>
-  <section class="result-panel" aria-labelledby="eligibility-results-title">
+  <section class="result-panel" aria-labelledby="eligibility-results-title" data-clarity-mask="true">
     <div class="eyebrow" style="color:#9ed5bf">Educational result</div>
     <h2 id="eligibility-results-title" tabindex="-1">Your next steps</h2>
     <p id="eligibility-state">No eligibility assessment yet. Complete the questions, then select Show next steps. Hypothetical answers are welcome.</p>

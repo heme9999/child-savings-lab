@@ -3,7 +3,7 @@ import { savingsPreview } from '../lib/calculators/preview';
 const example = savingsPreview();
 const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 ---
-<aside class="savings-preview" aria-labelledby="preview-heading">
+<aside class="savings-preview" aria-labelledby="preview-heading" data-clarity-mask="true">
   <div class="preview-topline"><span class="preview-dot" aria-hidden="true"></span> A little saving. A longer view.</div>
   <div class="preview-body">
     <div class="preview-heading-row">
