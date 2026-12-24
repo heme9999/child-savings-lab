@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "initializedAt": "2026-12-23T03:40:24.067Z",
-  "lastRunAt": "2026-12-23T19:25:57.419Z",
+  "lastRunAt": "2026-12-24T06:58:05.517Z",
   "federalRegister": {
     "seenDocumentNumbers": [
       "2026-25927",
       "2026-25926"
     ],
-    "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+    "lastCheckedAt": "2026-12-24T06:58:05.517Z",
     "feeds": {
       "documents": {
         "consecutiveFailures": 0,
         "lastError": null,
-        "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+        "lastCheckedAt": "2026-12-24T06:58:05.517Z",
         "baselineAt": "2026-12-23T03:40:24.067Z"
       },
       "public-inspection": {
         "consecutiveFailures": 0,
         "lastError": null,
-        "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+        "lastCheckedAt": "2026-12-24T06:58:05.517Z",
         "baselineAt": "2026-12-23T03:40:24.067Z"
       }
     }
@@ -33,7 +33,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -47,7 +47,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -61,7 +61,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -75,7 +75,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -92,7 +92,7 @@
         "lastModified": "Thu, 08 Jan 2026 18:10:41 GMT",
         "contentLength": "79983"
       },
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -106,7 +106,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -127,7 +127,7 @@
         "https://www.whitehouse.gov/releases/2026/12/trump-accounts-top-13-billion-as-president-trump-urges-parents-to-claim-their-childrens-accounts-today/"
       ],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -188,7 +188,7 @@
         "https://www.whitehouse.gov/videos/trump-accounts-%f0%9f%87%ba%f0%9f%87%b8/"
       ],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
@@ -202,7 +202,7 @@
       "matchedLinks": [],
       "seenLinkUrls": [],
       "pdfMeta": null,
-      "lastCheckedAt": "2026-12-23T19:25:57.419Z",
+      "lastCheckedAt": "2026-12-24T06:58:05.517Z",
       "lastChangedAt": null,
       "consecutiveFailures": 0,
       "lastError": null
