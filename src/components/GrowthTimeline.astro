@@ -6,7 +6,7 @@ const { input, projection } = Astro.props;
 const chart = growthChart(input, projection);
 const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 ---
-<section class="growth-timeline-panel" id="growth-timeline" aria-labelledby="growth-timeline-title">
+<section class="growth-timeline-panel" id="growth-timeline" aria-labelledby="growth-timeline-title" data-clarity-mask="true">
   <div class="eyebrow">See the path, not just the final number</div>
   <h2 id="growth-timeline-title">A year-by-year view</h2>
   <p>These lines show the same constant-return illustration as the result above—not market history, uncertainty bands, or a forecast. Negative returns can put the balance below the starting amount plus deposits.</p>

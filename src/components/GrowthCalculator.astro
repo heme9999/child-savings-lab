@@ -19,7 +19,7 @@ defaultAnswers.set('accountFeeRate', '0');
   <section class="tool-panel" aria-labelledby="growth-form-title">
     <h2 id="growth-form-title">Build a scenario</h2>
     <p class="tool-intro">The example starts at $0 in a hypothetical claimed, activated account and adds $100 a month. The fictional child was born January 15, 2026, within the pilot birth window. The default leaves both gifts out as a modeling choice.</p>
-    <form id="growth-form" novalidate>
+    <form id="growth-form" novalidate data-clarity-mask="true">
       <div id="growth-errors"></div>
       <div class="form-grid growth-essentials">
         <div class="field">
@@ -95,7 +95,7 @@ defaultAnswers.set('accountFeeRate', '0');
     <p class="privacy-note">Runs locally without saving or sending your answers. An illustration—not a forecast, tax estimate, investment recommendation, or account-status confirmation.</p>
     <details class="tool-context"><summary>What this limit check covers</summary><p class="result-help">Checks apply only to deposits scheduled in this illustration, by calendar year. Prior or other people’s deposits are not included; the starting balance is not a record of prior contributions. Current dollar limits are held constant, without future inflation adjustments.</p></details>
   </section>
-  <section class="result-panel" aria-labelledby="growth-results-title">
+  <section class="result-panel" aria-labelledby="growth-results-title" data-clarity-mask="true">
     <div class="eyebrow" style="color:#9ed5bf">Illustrative projection</div>
     <h2 id="growth-results-title" tabindex="-1">Your projection at age <span id="result-age">18</span></h2>
     <p id="growth-state">Worked example: an activated account starting at $0 with $100/month, 6% assumed return, and no gift amounts. Update to calculate your answers.</p>
