@@ -2,8 +2,10 @@
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDeposits, proposedRule, reportedClaims, reutersSpacexDeposit, spacexAnnouncement, temporaryRule, transferStatement, treasuryEnrollment, whiteHouseDec21 } from '../../../data/claim-sources';
+const correction = 'https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction';
+const reopening = 'https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts';
 ---
-<ArticleLayout title="Trump Account Timeline: Key Dates 2025–2028" description="A dated, source-linked Trump Account timeline: the 2025 law, IRS forms and rules, the October 2026 automatic enrollment, gifts, and what comes next." verifiedAt="2026-12-22" effective="Events through December 21, 2026; upcoming dates as announced" sourceIds={['IRS-IRB-2025-52','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026','IRS-PROPOSED-INVESTMENTS-2026','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS']} summary={[
+<ArticleLayout title="Trump Account Timeline: Key Dates 2025–2028" description="A dated, source-linked Trump Account timeline: the 2025 law, IRS forms and rules, the October 2026 automatic enrollment, gifts, and what comes next." verifiedAt="2026-12-25" effective="Events through December 21, 2026; upcoming dates as announced" sourceIds={['IRS-IRB-2025-52','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026','IRS-PROPOSED-INVESTMENTS-2026','TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS']} summary={[
   'Each entry shows what kind of event it is: law, final or temporary rule, proposed rule, official data, or a private announcement.',
   'Proposed rules and announced gifts can still change. Check the linked source before acting.',
   'We add new entries as official sources publish them and show the date of the latest check.'
@@ -13,7 +15,7 @@ import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDepo
   { id: 'november-2026', label: 'November 2026: claims, gifts, and comments' }, { id: 'december-2026', label: 'December 2026: SpaceX share deposit' }, { id: 'coming-up', label: 'Coming up' },
   { id: 'updates', label: 'How this page is updated' }
 ]}>
-  <p>Trump Accounts moved from a new law to tens of millions of open accounts in about 15 months. This timeline lists the dates that matter to families, with a link to the source for each one. It was last checked on December 22, 2026.</p>
+  <p>Trump Accounts moved from a new law to tens of millions of open accounts in about 15 months. This timeline lists the dates that matter to families, with a link to the source for each one. It was last checked on December 25, 2026.</p>
 
   <h2 id="how-to-read">How to read this timeline</h2>
   <p>Each entry has a label so you can see how firm it is:</p>
@@ -45,7 +47,7 @@ import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDepo
 
   <h2 id="october-2026">October 2026: automatic enrollment</h2>
   <ul>
-    <li><strong>October 1, 2026 — Official data.</strong> Treasury <a href={treasuryEnrollment}>announces</a> automatic enrollment of about 60 million children. Families must still claim each account to manage it. See <a href="/trump-accounts/">how claiming works</a>.</li>
+    <li><strong>October 1, 2026 — Official data.</strong> Treasury <a href={treasuryEnrollment}>announces</a> automatic enrollment, saying “over 60 million more eligible children” now have an account ready to be claimed. Families must still claim each account to manage it. See <a href="/trump-accounts/">how claiming works</a>.</li>
     <li><strong>First week of October — Reported.</strong> About 164,000 accounts are claimed in the first week, roughly 0.3% of those auto-enrolled, according to remarks by a Treasury tax counsel in her personal capacity, <a href={reportedClaims}>reported by Bloomberg Law</a>.</li>
     <li><strong>October 9, 2026 — Announced.</strong> <a href={dellGift}>Invest America reports</a> that initial deposits of the $250 Dell contribution are complete, for 25 million children in qualifying ZIP codes, with an approximate $117,300 ZIP median family income cutoff.</li>
     <li><strong>October 29, 2026 — Official data.</strong> An <a href={irsDepositSnapshot}>IRS release</a> reports nearly 70 million accounts and nearly $9 billion in contributions.</li>
@@ -58,22 +60,24 @@ import { dellGift, dellStatement, fortuneClaims, irsDepositSnapshot, programDepo
     <li><strong>November 24, 2026 — Official data.</strong> <a href={programDeposits}>TrumpAccounts.gov reports</a> total deposits above $9 billion.</li>
     <li><strong>November 25, 2026 — Announced.</strong> SpaceX <a href={spacexAnnouncement}>announces</a> a share pledge for “currently active” accounts, with a matching pledge from Elon Musk. Eligibility details are unconfirmed.</li>
     <li><strong>November 26, 2026 — Announced.</strong> Musk <a href={transferStatement}>says</a> the company share would transfer in December 2026 and his share after his lockup expires in June 2027.</li>
-    <li><strong>November 30, 2026 — Proposed rule.</strong> The public-comment period for the companion proposal to TD 10056 closed. The temporary rules remain in effect.</li>
+    <li><strong>November 30, 2026 — Proposed rule.</strong> The original comment deadline for the companion proposal to TD 10056. The comment period was reopened on December 18 (see below). The temporary rules remain in effect.</li>
   </ul>
 
   <h2 id="december-2026">December 2026: SpaceX share deposit</h2>
   <ul>
+    <li><strong>December 18, 2026 — Temporary rule / Proposed rule.</strong> Treasury and the IRS publish <a href={correction}>corrections to TD 10056</a>, effective that day, which let a qualified general contribution program be limited to claimed accounts. A <a href={reopening}>separate notice</a> reopens comments on the companion proposal until January 19, 2027.</li>
     <li><strong>December 21, 2026 — Official release / Reported.</strong> The <a href={whiteHouseDec21}>White House reports</a> more than 70 million Trump Accounts, over 30 million accounts with funds waiting to be claimed, more than $13 billion deposited since July 4, 2026, and SpaceX shares deposited into more than 9 million claimed accounts (2 shares per claimed account from SpaceX and Elon Musk). <a href={reutersSpacexDeposit}>Reuters reports</a> additional distributions are planned monthly as more parents activate accounts.</li>
   </ul>
 
   <h2 id="coming-up">Coming up</h2>
   <ul>
+    <li><strong>January 19, 2027 — Proposed rule.</strong> The reopened deadline for comments on the companion proposal to TD 10056.</li>
     <li><strong>After 2027 — Law.</strong> Cost-of-living adjustments to the $5,000 annual limit and the $2,500 employer limit begin.</li>
     <li><strong>June 2027 — Announced.</strong> The timing Musk gave for his own share pledge.</li>
     <li><strong>December 31, 2028 — Law.</strong> The last birth date eligible for the $1,000 pilot contribution. The pilot covers U.S. citizen children born January 1, 2025 through December 31, 2028.</li>
     <li><strong>Final regulations — Not yet scheduled.</strong> Treasury and the IRS have not announced when the proposed rules will be finalized.</li>
   </ul>
-  <div class="callout"><strong>No claim deadline has been announced.</strong> The official IRS and TrumpAccounts.gov pages we checked on December 2, 2026 did not list one. A child must be under 18 at the end of the year an account is established.</div>
+  <div class="callout"><strong>No claim deadline has been announced.</strong> The official IRS and TrumpAccounts.gov pages we checked on December 25, 2026 did not list one. A child must be under 18 at the end of the year an account is established.</div>
 
   <h2 id="updates">How this page is updated</h2>
   <p>We add an entry only after reading the source it links to, and we label proposed rules and private announcements as such. If an announced date moves or a proposed rule is finalized, we update the entry and the “Last verified” date at the top. Report a missing or wrong date through our <a href="/contact/">contact page</a>; see the <a href="/editorial-policy/#corrections">corrections policy</a>.</p>
