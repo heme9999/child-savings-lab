@@ -100,7 +100,49 @@ const initial = checkEligibility({
         <div class="form-actions"><button class="button secondary" type="submit" disabled>Update with pilot answers</button></div>
       </details>
     </form>
-    <div class="privacy-note"><span aria-hidden="true">◉</span><span>No names, Social Security numbers, addresses, or tax IDs are requested. Inputs stay in this browser and are not saved.</span></div>
+    <script is:inline>
+      // Pre-hydration bridge: enable the submit buttons now, swallow an early
+      // submit and remember only that it happened. The checker script calls
+      // stop() once ready and replays that one submit with the then-current
+      // values. If the checker never becomes ready, the buttons go back to
+      // disabled. The HTML keeps `disabled` for visitors without JavaScript.
+      (function () {
+        var form = document.getElementById('eligibility-form');
+        if (!form) return;
+        var buttons = form.querySelectorAll('button[type="submit"]');
+        var pending = false, stopped = false;
+        function onSubmit(event) { event.preventDefault(); pending = true; }
+        function onReset() { pending = false; }
+        function stop() {
+          if (stopped) return false;
+          stopped = true;
+          form.removeEventListener('submit', onSubmit);
+          form.removeEventListener('reset', onReset);
+          window.removeEventListener('error', onScriptError, true);
+          window.removeEventListener('load', fail);
+          delete window.__eligibilityEarlySubmit;
+          var hadSubmit = pending; pending = false;
+          return hadSubmit;
+        }
+        function fail() {
+          if (stopped) return;
+          stop();
+          for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('disabled', '');
+        }
+        function onScriptError(event) {
+          var target = event.target;
+          if (target && target.tagName === 'SCRIPT' && /EligibilityChecker/.test(target.src)) fail();
+        }
+        form.addEventListener('submit', onSubmit);
+        form.addEventListener('reset', onReset);
+        window.addEventListener('error', onScriptError, true);
+        // Module scripts run before the load event, so the checker is ready by then.
+        window.addEventListener('load', fail);
+        window.__eligibilityEarlySubmit = { stop: stop };
+        for (var i = 0; i < buttons.length; i++) buttons[i].removeAttribute('disabled');
+      })();
+    </script>
+    <div class="privacy-note"><svg class="privacy-note-icon" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6" /><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor" /></svg><span>No names, Social Security numbers, addresses, or tax IDs are requested. Inputs stay in this browser and are not saved.</span></div>
     <noscript><p class="privacy-note">Enable JavaScript to run this checker locally. No eligibility assessment is made until you complete the required information; your inputs are not submitted.</p></noscript>
   </section>
   <section class="result-panel" aria-labelledby="eligibility-results-title" data-clarity-mask="true">
@@ -136,6 +178,15 @@ const initial = checkEligibility({
   </section>
 </div>
 <p class="visually-hidden" id="eligibility-announcement" role="status" aria-atomic="true"></p>
+
+<style is:global>
+  /* Extend each label's hit area across the gap above its control so a click
+     between the two focuses the control instead of landing on nothing. The
+     layout is unchanged: padding replaces the gap/margin it covers. */
+  [data-eligibility-checker] .field > label { margin-bottom: -.35rem; padding-bottom: .35rem; }
+  [data-eligibility-checker] .date-parts label { margin-bottom: 0; padding-bottom: .35rem; }
+  [data-eligibility-checker] .privacy-note-icon { flex-shrink: 0; margin-top: .35em; }
+</style>
 
 <script>
   import { checkEligibility } from '../lib/eligibility/checkEligibility';
@@ -229,4 +280,7 @@ const initial = checkEligibility({
   form?.addEventListener('reset', () => { clearResult(); setTimeout(syncContextSummary, 0); });
   form?.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach(button => button.removeAttribute('disabled'));
   syncContextSummary();
+  // Take over from the inline pre-hydration bridge; replay one early submit.
+  const earlySubmit = (window as Window & { __eligibilityEarlySubmit?: { stop: () => boolean } }).__eligibilityEarlySubmit;
+  if (earlySubmit?.stop()) render();
 </script>
