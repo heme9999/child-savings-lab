@@ -1,5 +1,5 @@
 ---
-import TrumpRuleNote from '../../components/TrumpRuleNote.astro';
+import TrumpRuleNoteCurrent from '../../components/TrumpRuleNoteCurrent.astro';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { referenceScenarios } from '../../data/reference-scenarios';
 const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
@@ -42,5 +42,5 @@ const usd = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency
   <p>When controlling guidance or a donor announcement changes, the affected pages, their review dates and the <a href="/changelog/">changelog</a> are updated together.</p>
   <h2>Corrections</h2>
   <p>If an important rule is wrong or outdated, we update the rule record, affected pages, verification date, and tests together. Contact details are on the <a href="/contact/">contact page</a>.</p>
-  <TrumpRuleNote />
+  <TrumpRuleNoteCurrent />
 </ArticleLayout>

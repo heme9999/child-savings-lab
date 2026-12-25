@@ -5,6 +5,7 @@ import NextSteps from '../../../components/NextSteps.astro';
 const ch2 = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch2-filling-out-fafsa-form';
 const ch3 = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility';
 const ch3Next = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch3-student-aid-index-sai-and-pell-grant-eligibility';
+const ch2Next = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch2-filling-out-fafsa-form';
 const rows = [
   { label: '529 designated for the student (parent- or student-owned)', cells: ['Yes, as a parent investment', 'Parent assets (12% conversion, see below)', 'No, if spent on qualified education expenses'] },
   { label: '529 a parent holds for a sibling', cells: ['No', 'Not counted', 'Not applicable'] },
@@ -12,13 +13,13 @@ const rows = [
   { label: 'UGMA / UTMA (not a 529)', cells: ['Yes, as the student’s asset', 'Student assets (20%)', 'Interest, dividends, and gains can raise the student’s income'] },
   { label: 'Roth IRA, including a custodial Roth', cells: ['No; retirement plans are excluded', 'Not counted', 'Distributions do count as income'] },
   { label: 'ABLE account', cells: ['No; explicitly excluded', 'Not counted', 'No, if spent on qualified disability expenses'] },
-  { label: 'Trump Account', cells: ['No FSA guidance found as of December 8, 2026', 'Unconfirmed', 'Distributions are generally restricted before 18'] }
+  { label: 'Trump Account', cells: ['No, per the 2027–28 FSA Handbook; the 2026–27 edition of the same chapter does not mention them', 'Not counted as an asset (2027–28 Handbook)', 'Distributions are generally restricted before 18'] }
 ];
 ---
-<ArticleLayout title="How Child Savings Accounts Affect FAFSA (2026–27)" description="How 529 plans, UGMA/UTMA accounts, custodial Roth IRAs, ABLE accounts, and Trump Accounts are treated on the FAFSA, based on the 2026–27 Federal Student Aid Handbook." verifiedAt="2026-12-08" effective="2026–27 and 2027–28 FAFSA award years" sourceIds={['FSA-AVG-2026-27-CH2','FSA-AVG-2026-27-CH3','FSA-AVG-2027-28-CH3','ED-FAFSA-2026-27']} summary={[
+<ArticleLayout title="How Child Savings Accounts Affect FAFSA (2026–27)" description="How 529 plans, UGMA/UTMA accounts, custodial Roth IRAs, ABLE accounts, and Trump Accounts are treated on the FAFSA, based on the 2026–27 Federal Student Aid Handbook." verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: the Trump Account statements, against chapter 2 of the 2026–27 and 2027–28 FSA Handbook Application and Verification Guide. Everything else keeps its December 8, 2026 check." effective="2026–27 and 2027–28 FAFSA award years" sourceIds={['FSA-AVG-2026-27-CH2','FSA-AVG-2026-27-CH3','FSA-AVG-2027-28-CH3','ED-FAFSA-2026-27']} summary={[
   'On the FAFSA, who owns an account and whom it is for matter as much as the account type.',
   'A 529 for the student counts as a parent asset; UGMA/UTMA money counts as the student’s asset, which weighs far more.',
-  'Retirement accounts and ABLE accounts are excluded. We found no FAFSA guidance on Trump Accounts yet.'
+  'Retirement accounts and ABLE accounts are excluded. The 2027–28 FSA Handbook says Trump Accounts should not be reported as a FAFSA asset; the same chapter of the 2026–27 edition does not mention them.'
 ]} contents={[
   { id: 'at-a-glance', label: 'Account-by-account summary' }, { id: 'how-sai-works', label: 'How assets affect the SAI' },
   { id: 'exempt', label: 'When assets are not reported at all' }, { id: 'by-owner', label: '529 plans by owner' },
@@ -62,7 +63,7 @@ const rows = [
   </ul>
 
   <h2 id="trump">Trump Accounts</h2>
-  <p>We found no FAFSA guidance naming Trump Accounts or Section 530A in the 2026–27 Application and Verification Guide or the 2027–28 SAI chapter, checked December 8, 2026. A Trump Account is an individual retirement account with special rules during its growth period, and retirement plans are excluded from FAFSA assets. That does not settle the question; Federal Student Aid has not said how these accounts are reported. Check StudentAid.gov for the award year before filing, and see the <a href="/compare/trump-account-vs-529/">Trump Account vs. 529 comparison</a>.</p>
+  <p>The <a href={ch2Next}>2027–28 FSA Handbook, Application and Verification Guide, chapter 2</a>, says Trump Accounts “function as a special type of IRA and should not be reported as an asset on the FAFSA form.” The <a href={ch2}>2026–27 edition of the same chapter</a> does not mention Trump Accounts. We checked both on December 25, 2026. The Handbook passage does not say how withdrawals from a Trump Account are treated. Check StudentAid.gov for the award year before filing, and see the <a href="/compare/trump-account-vs-529/">Trump Account vs. 529 comparison</a>.</p>
 
   <h2 id="css">The CSS Profile is different</h2>
   <p>Some private colleges and scholarship programs also use the CSS Profile, run by the College Board, for their own grants. Schools using it can set their own formulas and may ask about 529s for siblings, a non-custodial parent’s finances, home equity, or support from grandparents. Check each school’s financial aid pages and its net price calculator early.</p>
@@ -83,4 +84,9 @@ const rows = [
     { title: 'UGMA and UTMA custodial accounts', description: 'Ownership, the kiddie tax, and financial aid.', href: '/guides/ugma-utma-custodial-accounts/' },
     { title: 'Gift tax and grandparent savings', description: '2026 and 2027 limits and 529 superfunding.', href: '/guides/gift-tax-and-grandparent-savings-for-kids/' }
   ]} />
+  <Fragment slot="additional-sources">
+    <ul>
+      <li><a href={ch2Next} rel="external">U.S. Department of Education, Federal Student Aid: 2027–28 FSA Handbook, Application and Verification Guide, Ch. 2: Filling Out the FAFSA Form</a> <small>Checked December 25, 2026</small></li>
+    </ul>
+  </Fragment>
 </ArticleLayout>
