@@ -1,5 +1,5 @@
 ---
-import TrumpRuleNote from '../../../components/TrumpRuleNote.astro';
+import TrumpRuleNoteCurrent from '../../../components/TrumpRuleNoteCurrent.astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 import ComparisonTable from '../../../components/ComparisonTable.astro';
@@ -10,9 +10,85 @@ const rows = [
   { label: 'Custodial Roth IRA', href: '#custodial-roth-ira', cells: ['Retirement saving for a child with eligible compensation', 'Custodian while minor; child later', 'Taxable-compensation and annual IRA limits apply; Roth income limits may also matter'] },
   { label: 'ABLE account', href: '#able-accounts', cells: ['Qualified disability expenses and long-term support', 'Eligible individual or authorized person', 'Eligibility, qualified-use, and public-benefit rules need program-specific review'] }
 ];
+const src = {
+  s530A: 'https://uscode.house.gov/us/usc/119-136/t26/s530A/',
+  s128: 'https://uscode.house.gov/us/usc/119-136/t26/s128/',
+  s529: 'https://uscode.house.gov/us/usc/119-136/t26/s529/',
+  s529A: 'https://uscode.house.gov/us/usc/119-136/t26/s529A/',
+  fsa2728: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch2-filling-out-fafsa-form',
+  fsa2627: 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/application-and-verification-guide/ch2-filling-out-fafsa-form',
+  gift: 'https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes',
+  rp2635: 'https://www.irs.gov/irb/2026-48_IRB',
+  ira2026: 'https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500',
+  ira2027: 'https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500',
+  able: 'https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities',
+  tc553: 'https://www.irs.gov/taxtopics/tc553',
+  tc309: 'https://www.irs.gov/taxtopics/tc309',
+  p590b: 'https://www.irs.gov/publications/p590b',
+  p970: 'https://www.irs.gov/publications/p970',
+  i4547: 'https://www.irs.gov/instructions/i4547',
+  td10056: 'https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts',
+  notice: 'https://www.irs.gov/irb/2025-52_IRB',
+  investor529: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/introduction-529-plans-investor-bulletin'
+};
+const a = (href: string, label: string) => `<a href="${href}">${label}</a>`;
+// Cells are trusted HTML strings written for this page.
+const limitColumns = ['Account', '2026 limit', '2027 limit', 'FAFSA treatment'];
+const limitRows = [
+  ['<a href="/trump-accounts/">Trump Account</a>',
+    `$5,000 per child from family, friends, and employers combined; an employer’s share is capped at $2,500 per employee. The $1,000 pilot, qualified general contributions, and rollovers do not count (${a(src.s530A, '§ 530A')}, ${a(src.s128, '§ 128')}).`,
+    `Still $5,000 and $2,500. Inflation adjustments start after 2027 (${a(src.s530A, '§ 530A')}).`,
+    `2026–27: the ${a(src.fsa2627, 'FSA Handbook')} does not mention Trump Accounts. 2027–28: the ${a(src.fsa2728, 'FSA Handbook')} says they “should not be reported as an asset.”`],
+  ['<a href="/guides/529-plans/">529 plan</a>',
+    `No federal annual limit; each plan sets a total balance cap. Deposits are gifts, and the annual gift-tax exclusion is $19,000 per giver (${a(src.gift, 'IRS')}).`,
+    `No federal annual limit. The annual exclusion rises to $20,000 (${a(src.rp2635, 'Rev. Proc. 2026-35')}).`,
+    `Reported as a parent asset when it is designated for a dependent student; not a student asset when the student is only the beneficiary (${a(src.fsa2728, 'FSA Handbook')}).`],
+  ['<a href="/guides/ugma-utma-custodial-accounts/">UGMA/UTMA</a>',
+    `No federal limit. The $19,000 annual gift-tax exclusion applies per giver (${a(src.gift, 'IRS')}).`,
+    `No federal limit. The exclusion rises to $20,000 (${a(src.rp2635, 'Rev. Proc. 2026-35')}).`,
+    `Counts as the child’s own asset, not the custodian’s (${a(src.fsa2728, 'FSA Handbook')}).`],
+  ['<a href="/guides/custodial-roth-ira-for-kids/">Custodial Roth IRA</a>',
+    `The lesser of $7,500 or the child’s taxable compensation (${a(src.ira2026, 'IR-2025-111')}).`,
+    `Still the lesser of $7,500 or compensation (${a(src.ira2027, 'IR-2026-136')}).`,
+    `Not counted as an asset, but distributions count as income (${a(src.fsa2728, 'FSA Handbook')}).`],
+  ['<a href="/guides/able-accounts-for-children/">ABLE account</a>',
+    `$20,000 from all contributors combined (${a(src.able, 'IRS')}).`,
+    `$20,000 (${a(src.rp2635, 'Rev. Proc. 2026-35')}).`,
+    `Not counted as an asset (${a(src.fsa2728, 'FSA Handbook')}).`]
+];
+const ruleColumns = ['Account', 'Tax on growth and withdrawals', 'Who controls it, and when that changes', 'Main restriction'];
+const ruleRows = [
+  ['<a href="/trump-accounts/">Trump Account</a>',
+    `No tax while it grows. From January 1 of the year the child turns 18, traditional IRA rules generally apply, so a withdrawal before 59½ can owe the 10% additional tax unless an exception applies. Pilot, qualified general, and employer contributions create no basis (${a(src.i4547, 'Form 4547 instructions')}).`,
+    `The child owns it. Treasury is the responsible party for an unclaimed auto account (${a(src.td10056, 'TD 10056')}); after a claim, a parent or guardian manages it. The special rules end December 31 of the year the child turns 17.`,
+    `No withdrawals before the year the child turns 18, with narrow exceptions. Only index mutual funds or ETFs with annual fees of 0.1% or less (${a(src.s530A, '§ 530A')}).`],
+  ['<a href="/guides/529-plans/">529 plan</a>',
+    `Earnings are federally tax-free when withdrawals do not exceed adjusted qualified education expenses. Earnings in other withdrawals are taxed and generally owe a 10% additional tax (${a(src.p970, 'Pub. 970')}).`,
+    `The person who opens it, the ${a(src.investor529, 'account holder')}, controls it. The child is the beneficiary and does not take over at 18.`,
+    `Qualified education expenses, including up to $20,000 a year of K–12 expenses from 2026 (${a(src.s529, '§ 529')}).`],
+  ['<a href="/guides/ugma-utma-custodial-accounts/">UGMA/UTMA</a>',
+    `No tax shelter: income is the child’s each year, and unearned income above $2,700 in 2026 can trigger the kiddie tax (${a(src.tc553, 'Topic 553')}). See our <a href="/guides/kiddie-tax-rules-form-8615-vs-8814/">2027 kiddie tax figures</a>.`,
+    `The child owns it from the first deposit. A custodian manages it until the <a href="/guides/ugma-utma-age-of-majority-by-state/">state transfer age</a>, often 18 or 21; then the young adult controls it.`,
+    'Money must be used for the child’s benefit. The gift cannot be taken back or moved to a sibling.'],
+  ['<a href="/guides/custodial-roth-ira-for-kids/">Custodial Roth IRA</a>',
+    `Contributions are not deductible, and qualified distributions are not income (${a(src.tc309, 'Topic 309')}). Regular contributions come out first; earnings taken before a qualified distribution can be taxed (${a(src.p590b, 'Pub. 590-B')}).`,
+    'The child owns it. A custodian manages it while the child is a minor; the hand-over age depends on state law and the provider.',
+    `The child needs taxable compensation, such as wages. Gifts and allowances do not count (${a(src.tc309, 'Topic 309')}).`],
+  ['<a href="/guides/able-accounts-for-children/">ABLE account</a>',
+    `Distributions are tax-free when used for qualified disability expenses (${a(src.able, 'IRS')}).`,
+    'The beneficiary with the disability owns it; a parent or other authorized person can manage it for a minor.',
+    `Blindness or disability must have begun before age 46 (from 2026), and tax-free use is limited to qualified disability expenses (${a(src.able, 'IRS')}).`]
+];
+const tables = [
+  { id: 'limits-and-fafsa', title: 'Contribution limits and FAFSA treatment', caption: 'Five child savings accounts: 2026 and 2027 limits and FAFSA treatment', columns: limitColumns, rows: limitRows },
+  { id: 'taxes-and-control', title: 'Taxes, control, and the main restriction', caption: 'Five child savings accounts: taxes, control, and main restriction', columns: ruleColumns, rows: ruleRows }
+];
 ---
-<ArticleLayout title="Compare child savings account types" description="A purpose-first comparison of Trump Accounts, 529 plans, UGMA/UTMA custodial accounts, Custodial Roth IRAs, and ABLE accounts." eyebrow="Account comparison guide" verifiedAt="2026-12-08" verificationUrl="https://www.irs.gov/trumpaccounts" verificationScope="ABLE account 2026 rules checked against the IRS ABLE accounts page December 8, 2026. Trump Account rule status reflects the November 30, 2026 comment close; pilot information cross-checked against IRS.gov November 25, 2026. Other account summaries retain their October 10, 2026 review." sourceIds={['TREASURY-TD-10056','SEC-529-INTRO','FINRA-CUSTODIAL','IRS-IRA-LIMITS','IRS-ABLE-OVERVIEW']} effective="ABLE 2026 rules reviewed December 8, 2026; Trump Account pilot information reviewed November 25, 2026; other account summaries reviewed October 10, 2026" contents={[
+<ArticleLayout title="Compare child savings account types" description="A purpose-first comparison of Trump Accounts, 529 plans, UGMA/UTMA custodial accounts, Custodial Roth IRAs, and ABLE accounts." eyebrow="Account comparison guide" verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: 2026 and 2027 limits for all five accounts (26 U.S.C. §§ 128 and 530A, IRS news releases IR-2025-111 and IR-2026-136, Rev. Proc. 2026-35, IRS gift tax and ABLE pages), the 2026–27 and 2027–28 FSA Handbook asset rules, IRS Publications 970 and 590-B, and TD 10056 with its December 18, 2026 corrections." sourceIds={['TREASURY-TD-10056','SEC-529-INTRO','FINRA-CUSTODIAL','IRS-IRA-LIMITS','IRS-ABLE-OVERVIEW']} effective="2026 and 2027 federal limits; 2026–27 and 2027–28 FAFSA award years" contents={[
   { id: 'account-overview', label: 'Compare purposes and control' },
+  { id: 'limits-and-fafsa', label: '2026 and 2027 limits, FAFSA' },
+  { id: 'taxes-and-control', label: 'Taxes, control, restrictions' },
+  { id: 'two-account-scenarios', label: 'Four two-account combinations' },
   { id: 'start-with-goal', label: 'Start with your goal' },
   { id: 'custodial-accounts', label: 'UGMA/UTMA ownership' },
   { id: 'custodial-roth-ira', label: 'Custodial Roth IRA basics' },
@@ -25,6 +101,47 @@ const rows = [
   <p>No single account is “best” for every child. The useful question is what the money is for, who should control it, and which tax rules fit that goal.</p>
   <h2 id="account-overview">Account overview</h2>
   <ComparisonTable caption="Five child savings account types: purpose, control, and constraints" columns={['Account','Primary purpose','Control','Key constraint']} rows={rows} />
+  {tables.map((table) => <>
+    <h2 id={table.id}>{table.title}</h2>
+    <div class="comparison-desktop">
+      <table>
+        <caption class="visually-hidden">{table.caption}</caption>
+        <thead><tr>{table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+        <tbody>{table.rows.map((row) => <tr><th scope="row" set:html={row[0]} />{row.slice(1).map((cell) => <td set:html={cell} />)}</tr>)}</tbody>
+      </table>
+    </div>
+    <section class="comparison-mobile" aria-label={table.caption}>
+      {table.rows.map((row) => <div class="comparison-card">
+        <h3 set:html={row[0]} />
+        <dl>{row.slice(1).map((cell, index) => <div><dt>{table.columns[index + 1]}</dt><dd set:html={cell} /></div>)}</dl>
+      </div>)}
+    </section>
+  </>)}
+  <p>Gift-tax exclusions are per giver, per child: two parents can each give the exclusion amount. A larger gift generally needs a gift tax return but rarely owes tax. The exclusion and the ABLE limit are both $20,000 in 2027, though they were $19,000 and $20,000 in 2026.</p>
+
+  <h2 id="two-account-scenarios">Four two-account combinations</h2>
+  <p>Families often hold two of these accounts for different jobs. Each example below sets out the facts and trade-offs; none is a recommendation.</p>
+  <h3 id="scenario-newborn-college">1. A child born 2025–2028, saving for college: Trump Account and 529</h3>
+  <ul>
+    <li><strong>How they fit:</strong> the $1,000 pilot needs its own election and does not count toward the $5,000 Trump Account limit (<a href={src.s530A}>§ 530A</a>). Money put in a 529 uses no Trump Account room, and the 529 has no federal annual cap.</li>
+    <li><strong>Trade-off:</strong> 529 earnings are federally tax-free only for qualified education. Trump Account money stays locked until the year the child turns 18 and then follows traditional IRA rules, which do not depend on the money going to college.</li>
+    <li><strong>Control and aid:</strong> the 529 stays with the parent account holder. The Trump Account is the child’s, and a parent manages it only during the growth period. On the 2027–28 FAFSA, the 529 is a parent asset and the Trump Account is not reported (<a href={src.fsa2728}>FSA Handbook</a>).</li>
+  </ul>
+  <h3 id="scenario-employer-college">2. An employer offers Section 128 contributions: Trump Account and 529</h3>
+  <ul>
+    <li><strong>How they fit:</strong> an employer can contribute up to $2,500 per employee a year, and that amount sits inside the child’s $5,000 limit, not on top of it (<a href={src.s128}>§ 128</a>). If the employer puts in $2,500, family members can add $2,500 more that year; anything beyond that could go to a 529.</li>
+    <li><strong>Trade-off:</strong> the employer money is not federal income to the employee, but it is subject to Social Security and Medicare tax. It also creates no basis, so the whole amount is generally taxable when later withdrawn (<a href={src.i4547}>Form 4547 instructions</a>). See the <a href="/employers/trump-account-benefit-guide/">employer guide</a>.</li>
+  </ul>
+  <h3 id="scenario-working-teen">3. A teenager with a part-time job: Custodial Roth IRA and Trump Account</h3>
+  <ul>
+    <li><strong>How they fit:</strong> IRS Notice 2025-68 says a child can have contributions to a Trump Account and to another IRA in the same growth-period year, and the Trump Account contributions do not depend on compensation (<a href={src.notice}>Q&amp;A C-3</a>). A 16-year-old who earns $4,000 in 2026 can put up to $4,000 in a Roth IRA, and family can still add up to $5,000 to the Trump Account: $9,000 in total.</li>
+    <li><strong>Trade-off:</strong> regular Roth contributions can be withdrawn first without tax. Trump Account money cannot be withdrawn until the year the child turns 18. Neither account counts as a FAFSA asset for 2027–28, but Roth withdrawals count as income on later applications.</li>
+  </ul>
+  <h3 id="scenario-disability">4. A child with a disability: ABLE account and Trump Account</h3>
+  <ul>
+    <li><strong>How they fit:</strong> the ABLE account takes up to $20,000 a year from everyone combined. In the calendar year the child turns 17, the entire Trump Account balance can be moved directly into the child’s ABLE account, and that rollover does not count toward the ABLE annual limit (<a href={src.s530A}>§ 530A(d)(4)</a>, <a href={src.s529A}>§ 529A(b)(2)</a>).</li>
+    <li><strong>Trade-off:</strong> ABLE money is tax-free only for qualified disability expenses. Our <a href="/guides/able-accounts-for-children/">ABLE guide</a> covers how SSI treats an ABLE balance. Official guidance does not settle how SSI treats a Trump Account balance.</li>
+  </ul>
   <h2 id="start-with-goal">Start with the goal</h2>
   <ul>
     <li><strong>Education is the primary goal:</strong> begin by studying 529 rules and your state’s plan incentives.</li>
@@ -48,5 +165,5 @@ const rows = [
     { title: 'ABLE accounts for children', description: 'The 2026 limits, qualified expenses, and the SSI $100,000 rule.', href: '/guides/able-accounts-for-children/' },
     { title: 'How these accounts affect FAFSA', description: 'Parent versus student assets, and what is excluded.', href: '/guides/fafsa-impact-child-savings-accounts/' },
   ]} />
-  <TrumpRuleNote />
+  <TrumpRuleNoteCurrent />
 </ArticleLayout>

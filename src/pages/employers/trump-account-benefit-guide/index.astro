@@ -1,8 +1,11 @@
 ---
-import TrumpRuleNote from '../../../components/TrumpRuleNote.astro';
+import TrumpRuleNoteCurrent from '../../../components/TrumpRuleNoteCurrent.astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+const employerProposal = 'https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance';
+const w2Instructions = 'https://www.irs.gov/instructions/iw2w3';
+const pub15 = 'https://www.irs.gov/publications/p15';
 ---
-<ArticleLayout title="Employer guide to Trump Account contributions" description="A status-labeled implementation brief for HR and payroll teams covering account activation, tax treatment, DOL conditions, and proposed Section 128 procedures." sourceIds={['TREASURY-TD-10056','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026']} effective="Guidance reviewed through October 8, 2026" summary={["Activate a receiving account before sending employer contributions.","The Section 128 ceiling is per employee, not per child; payroll taxes require separate review.","Detailed employer regulations remain proposed. Obtain benefits and payroll advice before implementation."]} contents={[{"id":"framework","label":"Current statutory framework"},{"id":"account-status","label":"Account-status gate added by TD 10056"},{"id":"payroll","label":"Payroll tax treatment"},{"id":"dol-conditions","label":"DOL conditions for avoiding ERISA plan status"},{"id":"proposed-rules","label":"Proposed—not yet final—implementation rules"},{"id":"checklist","label":"Implementation checklist"},{"id":"communications","label":"What not to promise employees"}]}>
+<ArticleLayout title="Employer guide to Trump Account contributions" description="A status-labeled implementation brief for HR and payroll teams covering account activation, tax treatment, DOL conditions, and proposed Section 128 procedures." verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: 26 U.S.C. § 128, Notice 2025-68, the August 2026 employer proposal (FR 2026-16314), the 2026 Form W-2 and W-3 instructions, Publication 15, and TD 10056 with its December 18, 2026 corrections. DOL Technical Release 2026-02 keeps its October 8, 2026 check; dol.gov could not be opened on December 25." sourceIds={['TREASURY-TD-10056','DOL-TR-2026-02','IRS-PROPOSED-EMPLOYER-2026']} effective="2026 payroll rates and W-2 reporting; DOL guidance as checked October 8, 2026" summary={["Activate a receiving account before sending employer contributions.","The Section 128 ceiling is per employee, not per child; payroll taxes require separate review.","Detailed employer regulations remain proposed. Obtain benefits and payroll advice before implementation."]} contents={[{"id":"framework","label":"Current statutory framework"},{"id":"account-status","label":"Account-status gate added by TD 10056"},{"id":"payroll","label":"Payroll tax treatment"},{"id":"payroll-example","label":"Worked payroll example"},{"id":"section-127-boundary","label":"Section 127 and benefit choice"},{"id":"dol-conditions","label":"DOL conditions for avoiding ERISA plan status"},{"id":"proposed-rules","label":"Proposed—not yet final—implementation rules"},{"id":"checklist","label":"Implementation checklist"},{"id":"communications","label":"What not to promise employees"}]}>
   <div class="callout"><strong>Professional review required:</strong> this educational checklist is not a plan document or tax, payroll, benefits, or ERISA opinion. Treasury’s detailed employer regulations remain proposed.</div>
   <h2 id="framework">Current statutory framework</h2>
   <p>A qualifying Section 128 program may contribute to a Trump Account for an employee or an employee’s dependent during the beneficiary’s growth period. Up to $2,500 per employee per year may be excluded from federal gross income when the requirements are satisfied, and the amount counts inside the account’s general $5,000 annual limit.</p>
@@ -11,7 +14,28 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
   <p>An unclaimed auto account generally cannot receive family or employer contributions. Before transmitting funds, confirm through a trustee, payroll processor, or other appropriate service that the destination is a valid, established Trump Account capable of receiving the contribution. A claim or Form 4547 submission without subsequent activation is not enough.</p>
   <h2 id="payroll">Payroll tax treatment</h2>
   <p>Treasury and the IRS state that qualifying Section 128 contributions are excluded from federal gross income and generally are not subject to federal income tax withholding, but there is no corresponding exclusion from FICA, FUTA, or RRTA wages unless another exclusion applies. For 2026, IRS payroll guidance calls for reporting in Form W-2 Box 12 using Code TA.</p>
-  <p>Payroll teams should verify the final Form W-2 instructions, state and local wage treatment, the employee and employer FICA calculation, FUTA treatment, and correction mechanics before the first deposit.</p>
+  <p>The <a href={w2Instructions}>2026 Form W-2 instructions</a> define Box 12 Code TA as “employer contributions under a section 128 Trump account contribution program paid to a Trump account of an employee or a dependent of an employee.” The <a href={employerProposal}>proposal’s preamble</a> confirms the FICA, FUTA, and RRTA treatment. State and local wage treatment depends on each state and is not settled by federal guidance.</p>
+
+  <h2 id="payroll-example">Worked payroll example</h2>
+  <p>Assumptions, for illustration only: an employee earns $90,000 in 2026 and has no other pay. That is below the $184,500 Social Security wage base and the $200,000 Additional Medicare Tax threshold, and above the $7,000 FUTA wage base (<a href={pub15}>Publication 15</a>). The employer contributes $2,500 under a qualifying written Section 128 program to the activated Trump Account of the employee’s child. State taxes are ignored.</p>
+  <table>
+    <caption class="visually-hidden">Section 128 contribution of $2,500 for an employee paid $90,000 in 2026</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Form W-2</th></tr></thead>
+    <tbody>
+      <tr><td>Section 128 contribution</td><td>$2,500.00</td><td>Box 12, Code TA</td></tr>
+      <tr><td>Federal income tax wages</td><td>$90,000.00</td><td>Box 1 (contribution excluded)</td></tr>
+      <tr><td>Social Security wages</td><td>$92,500.00</td><td>Box 3</td></tr>
+      <tr><td>Medicare wages</td><td>$92,500.00</td><td>Box 5</td></tr>
+      <tr><td>Employee Social Security tax on the contribution (6.2%)</td><td>$155.00</td><td>Included in Box 4</td></tr>
+      <tr><td>Employee Medicare tax on the contribution (1.45%)</td><td>$36.25</td><td>Included in Box 6</td></tr>
+      <tr><td>Employer’s matching Social Security and Medicare</td><td>$191.25</td><td>Not on the W-2</td></tr>
+      <tr><th scope="row">Employer’s total federal cost</th><td>$2,691.25</td><td></td></tr>
+    </tbody>
+  </table>
+  <p>No federal income tax is withheld on the $2,500. If the same $2,500 were paid as a cash bonus, the Social Security and Medicare tax would be the same $191.25 for each side, and at an assumed 22% federal rate the employee would owe $550 more income tax. FUTA adds nothing here because the employee’s pay already passed $7,000. For an employee already above $184,500 in Social Security wages, no further Social Security tax applies, but Medicare does, and the 0.9% Additional Medicare Tax is withheld on wages above $200,000.</p>
+
+  <h2 id="section-127-boundary">Section 127 and choosing between benefits</h2>
+  <p>This page covers running a Section 128 program: account checks, payroll, plan documents, and what to tell employees. Employees often compare it with Section 127 educational assistance, which pays toward the employee’s own education or student loans. For that side-by-side comparison, the 2026 and 2027 Section 127 limits, and an open-enrollment checklist, see <a href="/guides/section-127-vs-section-128-employer-benefits/">Section 127 vs. Section 128 employer benefits</a>.</p>
   <h2 id="dol-conditions">DOL conditions for avoiding ERISA plan status</h2>
   <p>DOL Technical Release 2026-02 concludes that employer contributions during the growth period generally do not create an ERISA-covered plan when all of these conditions are maintained:</p>
   <ul>
@@ -23,7 +47,7 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
   </ul>
   <p>Employer or trustee restrictions on permitted rollovers beyond Code or regulatory restrictions can also undermine this analysis. Benefits counsel should review communications, vendor contracts, payroll deductions, and any employer endorsement.</p>
   <h2 id="proposed-rules">Proposed—not yet final—implementation rules</h2>
-  <p>The August 2026 regulations propose requirements for a separate written plan, employee certifications, independent account verification, nondiscrimination testing, employee notices, annual statements, trustee communications, correction notices, and restrictions on forcing employees to use a particular trustee. Their proposed applicability date is generally for plan years beginning on or after publication of a final rule.</p>
+  <p>The August 2026 regulations propose requirements for a separate written plan, employee certifications, independent account verification, nondiscrimination testing, employee notices, annual statements, trustee communications, correction notices, and restrictions on forcing employees to use a particular trustee. Their proposed applicability date is generally for plan years beginning on or after publication of a final rule, and the preamble says employers may rely on them for earlier plan years.</p>
   <p>Salary-reduction treatment is also specialized under the proposal: a Section 125 salary-reduction contribution may be available for a dependent’s account, but not the employee’s own account. Do not implement this design from a summary alone.</p>
   <h2 id="checklist">Implementation checklist</h2>
   <ol>
@@ -44,5 +68,5 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
     <li>Do not promise investment performance, government insurance, or universal $1,000 pilot eligibility.</li>
   </ul>
   <p>Also review the <a href="/contributions/trump-account-contribution-limits/">contribution limit guide</a>, <a href="https://www.dol.gov/agencies/ebsa/employers-and-advisers/guidance/technical-releases/26-02">DOL Technical Release 2026-02</a>, and <a href="https://www.irs.gov/newsroom/irs-and-payroll-professionals-partners-in-every-paycheck-youtube-video-text-script">IRS payroll guidance</a>.</p>
-  <TrumpRuleNote />
+  <TrumpRuleNoteCurrent />
 </ArticleLayout>

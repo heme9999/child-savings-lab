@@ -57,6 +57,14 @@ else {
   if (notFound.canonical === 'https://childsavingslab.com/') failures.push('404.html must not use the homepage canonical');
 }
 
+// AdSense loads on indexable pages only; error and noindex screens must not request ads.
+const adsenseScript = 'pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+for (const page of manifest.pages) {
+  const hasAdsense = page.html.includes(adsenseScript);
+  if ((page.isError || page.noindex) && hasAdsense) failures.push(`${page.file}: error/noindex page must not load adsbygoogle.js`);
+  if (!page.isError && !page.noindex && !hasAdsense) failures.push(`${page.file}: indexable page must load adsbygoogle.js`);
+}
+
 function routeFile(route) {
   return route === '/' ? join(root, 'index.html') : join(root, route, 'index.html');
 }

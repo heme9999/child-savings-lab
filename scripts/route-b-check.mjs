@@ -339,7 +339,7 @@ for (const page of manifest.pages) {
   if (!html.includes('content="ca-pub-5365178989588106"')) {
     blockers.push(`[Infra] ${file}: missing AdSense meta tag ca-pub-5365178989588106`);
   }
-  if (!html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) {
+  if (file !== '404.html' && !html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) {
     blockers.push(`[Infra] ${file}: missing AdSense script tag`);
   }
   if (!html.includes('G-N9EH3BD3FS')) {

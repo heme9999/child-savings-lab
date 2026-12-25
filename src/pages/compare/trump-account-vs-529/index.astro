@@ -1,25 +1,23 @@
 ---
-import TrumpRuleNote from '../../../components/TrumpRuleNote.astro';
+import TrumpRuleNoteCurrent from '../../../components/TrumpRuleNoteCurrent.astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import ComparisonTable from '../../../components/ComparisonTable.astro';
+const fsa2728 = 'https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2027-2028/application-and-verification-guide/ch2-filling-out-fafsa-form';
 const rows = [
   { label: 'Who is eligible?', cells: ['Generally under 18 at election-year end with an employment-valid SSN issued before election; Treasury now uses broad auto enrollment', 'Plans generally allow a broad range of beneficiaries; plan terms vary'] },
   { label: 'Federal seed?', cells: ['Potential one-time $1,000 for eligible U.S. citizens born 2025–2028', 'No universal federal seed; state incentives may exist'] },
   { label: 'Main tax design', cells: ['Tax-deferred growth; after the growth period, generally traditional IRA treatment', 'Qualified education withdrawals are generally federally tax-free'] },
-  { label: '2026 contribution framework', cells: ['$5,000 annual limit for most contributions, including employer amounts; exceptions apply', 'Plan contribution ceilings and gift-tax rules require separate review'] },
   { label: 'Investment menu', cells: ['Restricted eligible index mutual funds and ETFs during the growth period', 'Menu set by the plan; account owner selects among available options'] },
   { label: 'Before 18', cells: ['Distributions generally restricted during the growth period', 'Account owner can take distributions, with tax consequences based on use'] },
   { label: 'Who controls it?', cells: ['Child owns it; responsible party acts while child is a minor', 'Account owner generally retains control; custodial arrangements differ'] }
 ];
 const rothRows = [
-  { label: 'Who opens and owns it?', cells: ['The child owns it; a parent or legal guardian claims and manages it', 'The account owner, often a parent, generally keeps control', 'The child owns it; an adult custodian manages it until the state transfer age'] },
-  { label: '2026 annual limit', cells: ['$5,000 for most contributions, including employer amounts; the $1,000 pilot is outside the limit', 'Set by each plan; gifts use the $19,000 annual gift-tax exclusion', 'The lesser of $7,500 or the child’s taxable compensation for the year'] },
+  { label: 'Annual limit, 2026 and 2027', cells: ['$5,000 for most contributions in both years, including employer amounts; the $1,000 pilot is outside the limit', 'Set by each plan; gifts use the annual gift-tax exclusion of $19,000 in 2026 and $20,000 in 2027', 'The lesser of $7,500 or the child’s taxable compensation, in both years'] },
   { label: 'What the money is for', cells: ['Long-term saving; distributions are generally restricted during the growth period, then traditional IRA rules generally apply', 'Qualified education expenses', 'Retirement; contributions can generally be withdrawn without tax, but earnings follow stricter rules'] },
-  { label: 'FAFSA treatment', cells: ['Not addressed on the IRS or TrumpAccounts.gov pages we reviewed on December 4, 2026', 'A 529 designated for the student is reported as a parent asset; see our FAFSA guide. Check studentaid.gov for the current award year', 'Retirement accounts are not reported as FAFSA assets; withdrawals during college can count as income'] },
-  { label: 'Tax treatment', cells: ['Tax-deferred growth; generally traditional IRA treatment after the growth period', 'Qualified education withdrawals are generally federally tax-free', 'After-tax contributions; qualified withdrawals are tax-free'] }
+  { label: 'FAFSA treatment', cells: [{ link: { href: fsa2728, label: '2027–28 FSA Handbook' }, text: ': “should not be reported as an asset.” The 2026–27 Handbook does not mention Trump Accounts' }, { link: { href: fsa2728, label: 'FSA Handbook' }, text: ': a 529 designated for a dependent student is reported as a parent asset' }, { link: { href: fsa2728, label: 'FSA Handbook' }, text: ': retirement accounts are not counted as assets, but distributions count as income' }] }
 ];
 ---
-<ArticleLayout title="Trump Account vs. 529 plan" description="Compare purpose, eligibility, taxes, contributions, investments, control, and withdrawals without reducing the choice to a single winner." sourceIds={['TREASURY-TD-10056','IRS-FORM-4547-INSTRUCTIONS','IRS-529-QA']}>
+<ArticleLayout title="Trump Account vs. 529 plan" description="Compare purpose, eligibility, taxes, contributions, investments, control, and withdrawals without reducing the choice to a single winner." verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: 2026 and 2027 Trump Account, IRA, and gift-tax limits (26 U.S.C. § 530A, IR-2025-111, IR-2026-136, Rev. Proc. 2026-35), TD 10056 with its December 18, 2026 corrections, and the 2026–27 and 2027–28 FSA Handbook asset rules." sourceIds={['TREASURY-TD-10056','IRS-FORM-4547-INSTRUCTIONS','IRS-529-QA']}>
   <div class="callout"><strong>Short answer:</strong> a Trump Account is structured as a child-owned retirement account with special pre-18 rules; a 529 is built primarily for education. Some families may use both for different goals.</div>
   <h2 id="key-differences">Trump Account vs. 529: key differences</h2>
   <ComparisonTable caption="Trump Account and 529 plan: key differences" columns={['Question','Trump Account','529 plan']} rows={rows} />
@@ -37,7 +35,7 @@ const rothRows = [
   <p>Use the <a href="/guides/child-savings-account-comparison/">broader account comparison</a> to include UGMA/UTMA, Custodial Roth IRA, and ABLE options.</p>
   <p>For an education-first starting point, read the <a href="/guides/529-plans/">529 plan guide and plan-comparison checklist</a>.</p>
   <h2 id="custodial-roth-ira">Adding a custodial Roth IRA to the comparison</h2>
-  <p>A custodial Roth IRA is a third option some families look at. It is the only one of the three that requires the child to have earned income. The rows below restate rules from our <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA guide</a>, the <a href="/guides/child-savings-account-comparison/">five-account comparison</a>, and the table above.</p>
+  <p>A custodial Roth IRA is a third option some families look at. It is the only one of the three that requires the child to have earned income. The child owns it, contributions are made after tax, and qualified withdrawals are tax-free (<a href="https://www.irs.gov/taxtopics/tc309">IRS Topic 309</a>). The rows below cover where the three differ most; see the <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA guide</a> for the details.</p>
   <ComparisonTable caption="Trump Account, 529 plan, and custodial Roth IRA" columns={['Question','Trump Account','529 plan','Custodial Roth IRA']} rows={rothRows} />
   <h2 id="by-age">How the trade-offs shift with age</h2>
   <p>These stages describe which rules start to matter. They are not a recommendation for any family.</p>
@@ -46,7 +44,7 @@ const rothRows = [
     <li><strong>Ages 6–14:</strong> family and employer deposits into a Trump Account share the $5,000 annual limit. A Roth IRA becomes possible only if the child does real, paid work, such as a family business job with records. A 529 stays the education-focused option.</li>
     <li><strong>Ages 15–18:</strong> part-time jobs can open the Roth IRA. For example, a 16-year-old who earns $3,200 at a summer job can contribute up to $3,200 for 2026. Illustration, not a forecast. The Trump Account’s growth period ends December 31 of the year before the child turns 18; after that, rules similar to a traditional IRA generally apply. A 529 is near its main use if college is the goal.</li>
   </ul>
-  <p>Numbers here are 2026 limits. Check the linked guides and official sources before acting, and consider a licensed professional for your family’s situation.</p>
+  <p>The teen example uses 2026 limits; the Roth IRA and Trump Account limits are the same in 2027. Check the linked guides and official sources before acting, and consider a licensed professional for your family’s situation.</p>
   <p>Related guides: <a href="/guides/fafsa-impact-child-savings-accounts/">how child savings accounts affect the FAFSA</a>, <a href="/guides/529-to-roth-ira-rollover-rules/">529 to Roth IRA rollover rules</a>, and <a href="/guides/gift-tax-and-grandparent-savings-for-kids/">gift tax and grandparent savings</a>.</p>
-  <TrumpRuleNote />
+  <TrumpRuleNoteCurrent />
 </ArticleLayout>

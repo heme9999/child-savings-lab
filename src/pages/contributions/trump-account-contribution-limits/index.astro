@@ -1,8 +1,25 @@
 ---
-import TrumpRuleNote from '../../../components/TrumpRuleNote.astro';
+import TrumpRuleNoteCurrent from '../../../components/TrumpRuleNoteCurrent.astro';
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
+const s530A = 'https://uscode.house.gov/us/usc/119-136/t26/s530A/';
+const s128 = 'https://uscode.house.gov/us/usc/119-136/t26/s128/';
+const s4973 = 'https://uscode.house.gov/us/usc/119-136/t26/s4973/';
+const notice = 'https://www.irs.gov/irb/2025-52_IRB';
+const employerProposal = 'https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance';
+const i4547 = 'https://www.irs.gov/instructions/i4547';
+const i5329 = 'https://www.irs.gov/instructions/i5329';
+const gift = 'https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes';
+const rp2635 = 'https://www.irs.gov/irb/2026-48_IRB';
+const ccols = ['Who contributes', 'Counts toward the $5,000?', 'Sub-limit', 'Note'];
+const crows = [
+  ['Parents, grandparents, other relatives, friends, or the child', 'Yes', `None beyond the $5,000 per child. Each giver’s gift-tax exclusion is separate: <a href="${gift}">$19,000 in 2026</a>, <a href="${rp2635}">$20,000 in 2027</a>.`, `Needs a claimed and activated account. These contributions create basis (<a href="${i4547}">Form 4547 instructions</a>).`],
+  ['An employer, through a Section 128 program', 'Yes, inside the $5,000', `$2,500 per employee per year, across all of that employee’s employers and children (<a href="${s128}">§ 128</a>, <a href="${notice}">Notice 2025-68</a>).`, `Needs an activated account. Creates no basis. Under the <a href="${employerProposal}">proposed rules</a>, the employer does not have to track the child’s $5,000 limit.`],
+  ['Treasury’s $1,000 pilot contribution', 'No', 'One time, $1,000.', 'Needs a separate election; for U.S. citizen children born 2025–2028. An auto account can receive it.'],
+  ['A government or charity program for a defined group of children (a qualified general contribution), such as the Dell $250', 'No', 'Set by the program.', `Creates no basis. Since <a href="https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction">corrections effective December 18, 2026</a>, a program may be limited to claimed accounts.`],
+  ['A rollover from the child’s earlier Trump Account', 'No', 'The entire balance must move.', 'Any basis carries over.']
+];
 ---
-<ArticleLayout title="Trump Account contribution limits for 2026" description="Understand account activation, the $5,000 aggregate limit, the $2,500 employer limit, excluded contribution types, and the gift-tax safe harbor." verifiedAt="2026-12-04" verificationScope="Trump Account timing re-checked against the Form 4547 instructions December 4, 2026; other account limits checked December 2, 2026; statutory dollar limits and the gift-tax safe harbor reviewed October 8, 2026." sourceIds={['TREASURY-TD-10056','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','IRS-PROPOSED-EMPLOYER-2026']} effective="2026–2027 statutory dollar limits">
+<ArticleLayout title="Trump Account contribution limits for 2026" description="Understand account activation, the $5,000 aggregate limit, the $2,500 employer limit, excluded contribution types, and the gift-tax safe harbor." verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: 26 U.S.C. §§ 128, 530A and 4973, Notice 2025-68, the Form 4547 and 2026 Form 5329 instructions, the August 2026 employer proposal, TD 10056 with its December 18, 2026 corrections, Rev. Procs. 2026-25 and 2026-35, and the IRS gift tax, IRA limit and kiddie tax pages." sourceIds={['TREASURY-TD-10056','IRS-FORM-4547-INSTRUCTIONS','IRS-REV-PROC-2026-25','IRS-PROPOSED-EMPLOYER-2026']} effective="2026–2027 statutory dollar limits">
   <div class="callout"><strong>Do not add $5,000 and $2,500.</strong> Qualifying employer contributions count inside the $5,000 aggregate annual limit for most contributions.</div>
   <h2>First confirm the account can receive the contribution</h2>
   <p>An unclaimed auto account generally accepts only qualified general contributions and an eligible $1,000 pilot contribution. Family and employer contributions should wait until a permitted receiving account has been established and activated after the claim process.</p>
@@ -16,26 +33,69 @@ import ArticleLayout from '../../../layouts/ArticleLayout.astro';
     <li>Qualified general contributions funded through eligible governmental or nonprofit programs.</li>
     <li>Qualified rollover contributions.</li>
   </ul>
+  <h2 id="who-counts">Who contributes, and what counts</h2>
+  <p>The $5,000 limit belongs to the child, not to each giver. Everyone whose money counts shares it, so families, grandparents, and employers may need to talk before the end of the year. The trustee must have procedures to stop a contribution that would push the total over the limit (<a href={notice}>Notice 2025-68, Q&amp;A C-1</a>).</p>
+  <div class="comparison-desktop">
+    <table>
+      <caption class="visually-hidden">Trump Account contributions: what counts toward the $5,000 annual limit</caption>
+      <thead><tr>{ccols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{crows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td set:html={r[2]} /><td set:html={r[3]} /></tr>)}</tbody>
+    </table>
+  </div>
+  <section class="comparison-mobile" aria-label="Trump Account contributions: what counts toward the $5,000 annual limit">
+    {crows.map((r) => <div class="comparison-card"><h3>{r[0]}</h3><dl>
+      <div><dt>{ccols[1]}</dt><dd>{r[1]}</dd></div><div><dt>{ccols[2]}</dt><dd set:html={r[2]} /></div><div><dt>{ccols[3]}</dt><dd set:html={r[3]} /></div>
+    </dl></div>)}
+  </section>
+  <p>Because the employer limit is per employee, two working parents with different employers each have their own $2,500. If both employers contribute the full amount for the same child, the $5,000 is used up and nothing is left for family deposits that year.</p>
+
   <h2>Examples</h2>
   <ul>
     <li><strong>$3,000 family + $2,000 employer:</strong> reaches the $5,000 aggregate limit.</li>
     <li><strong>$2,500 employer + $2,500 family + $1,000 pilot:</strong> generally $6,000 enters the account, but the pilot amount is outside the aggregate limit.</li>
     <li><strong>$2,500 employer + $3,000 family:</strong> exceeds the general aggregate limit by $500.</li>
   </ul>
+  <h2 id="calendar-year-example">A full calendar year, worked through</h2>
+  <p>A hypothetical child born in 2025. The parents claim the auto account and finish activation in October 2026, and they make the pilot election separately.</p>
+  <table>
+    <caption class="visually-hidden">Example: contributions for 2026</caption>
+    <thead><tr><th scope="col">2026 deposit</th><th scope="col">Amount</th><th scope="col">Counts toward $5,000?</th></tr></thead>
+    <tbody>
+      <tr><td>Parent A’s employer (Section 128)</td><td>$1,500</td><td>Yes</td></tr>
+      <tr><td>Parents, $200 a month, October–December</td><td>$600</td><td>Yes</td></tr>
+      <tr><td>Grandparent, December gift</td><td>$2,000</td><td>Yes</td></tr>
+      <tr><th scope="row">Counted total</th><td>$4,100</td><td>$900 of room left</td></tr>
+      <tr><td>Treasury pilot contribution</td><td>$1,000</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p>The $900 of room is only for 2026. To use it, the money has to reach the account by December 31, 2026. Including the pilot, $5,100 enters the account, which is within the rules because the pilot is outside the limit.</p>
+  <p>If the grandparent had given $3,500 instead of $2,000, the counted total would be $1,500 + $600 + $3,500 = $5,600: $600 over the limit. The excess rules below show what that costs if it is not caught.</p>
+
+  <h2 id="december-31">December 31 is the cutoff</h2>
+  <p>An IRA contribution can usually count for the previous year if it is made by the tax filing deadline. That rule does not apply to a Trump Account during the growth period (<a href={s530A}>§ 530A(c)(3)</a>). A contribution counts for the year it is actually made: the IRS’s own example is that money deposited on January 31, 2027 is for 2027 and cannot be applied to 2026 (<a href={notice}>Notice 2025-68, Q&amp;A C-4</a>). Unused room does not carry forward.</p>
+
+  <h2 id="excess-contributions">If more than $5,000 goes in</h2>
+  <ul>
+    <li><strong>6% a year while it stays:</strong> an excess left in the account at year-end owes a 6% tax, and it repeats each year until corrected (<a href={s4973}>§ 4973</a>). It is reported on Form 5329, Part X. In the example above, $600 × 6% = $36 a year.</li>
+    <li><strong>Taking the excess out in time:</strong> an excess distributed by the child’s tax-return due date, including extensions, no longer counts for the 6% tax, and the returned amount is not income (<a href={s530A}>§ 530A(d)(5) and (h)(5)</a>).</li>
+    <li><strong>100% tax on the earnings:</strong> any earnings paid out with the excess are taxed at 100% for the year they are distributed (<a href={s530A}>§ 530A(d)(5)(C)</a>). They are shown in box 7d of Form 1099-R and reported on Form 5329, Part XI (<a href={i5329}>Form 5329 instructions</a>). If the $600 excess had earned $20, all $20 would go in tax.</li>
+  </ul>
+  <p>Final contribution regulations have not been published, so some correction steps are not yet set out in official guidance. Ask the trustee how it handles an excess before money goes in.</p>
+
   <h2>Gift-tax safe harbor for individual donors</h2>
   <p>Revenue Procedure 2026-25 provides a limited safe harbor under which qualifying cash contributions by an individual donor are treated as completed gifts, not gifts of future interests, and eligible for the annual per-donee exclusion. The conditions include limits on the donor’s other taxable gifts and gift-tax filing circumstances. A contribution is not automatically exempt from gift-tax reporting in every case.</p>
   <p>For 2026, the revenue procedure uses the $19,000 annual exclusion in its conditions and examples. Donors making other gifts, filing Form 709 for another reason, using GST or portability elections, or exceeding the exclusion should obtain individualized tax advice.</p>
-  <p>Test a compliant example in the <a href="/tools/trump-account-growth-calculator/">growth calculator</a>. Trustees, employers, and families may need to coordinate because multiple contributors can share the same limit.</p>
+  <p>Test a compliant example in the <a href="/tools/trump-account-growth-calculator/">growth calculator</a>.</p>
   <div class="callout"><strong>Rule-status note:</strong> the detailed employer program regulations published in August 2026 are proposed regulations as of this review date. This page does not present them as final.</div>
   <h2 id="other-accounts">Limits and deadlines for other children’s accounts</h2>
-  <p>Families often compare the Trump Account limit with the rules for other accounts a child can hold. These rules are separate: money in one account does not use up the limit of another. Figures are as shown on the linked IRS pages, checked December 2, 2026.</p>
+  <p>Families often compare the Trump Account limit with the rules for other accounts a child can hold. These rules are separate: money in one account does not use up the limit of another. Figures are as shown on the linked IRS pages, checked December 25, 2026.</p>
   <h3>Custodial Roth IRA</h3>
-  <p>For 2026, a child can contribute the lesser of $7,500 or their taxable compensation for the year (<a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IR-2025-111</a>, <a href="https://www.irs.gov/taxtopics/tc309">IRS Topic 309</a>). Gifts, allowances, and investment income are not compensation, so a child with no job or self-employment income cannot contribute at all. Contributions for a tax year can generally be made until that year’s federal filing deadline, not including extensions. See the <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA guide</a>.</p>
+  <p>For 2026, and again for <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500">2027</a>, a child can contribute the lesser of $7,500 or their taxable compensation for the year (<a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">IR-2025-111</a>, <a href="https://www.irs.gov/taxtopics/tc309">IRS Topic 309</a>). Gifts, allowances, and investment income are not compensation, so a child with no job or self-employment income cannot contribute at all. Contributions for a tax year can generally be made until that year’s federal filing deadline, not including extensions. See the <a href="/guides/custodial-roth-ira-for-kids/">custodial Roth IRA guide</a>.</p>
   <h3>UGMA and UTMA custodial accounts</h3>
   <p>There is no federal contribution limit, and no deadline. The limits that matter are tax rules. A gift above the $19,000 annual exclusion per giver, per child in 2026 may require a gift tax return (<a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes">IRS gift tax FAQ</a>). Investment income belongs to the child, and unearned income above $2,700 in 2026 can trigger the kiddie tax (<a href="https://www.irs.gov/taxtopics/tc553">IRS Topic 553</a>). See the <a href="/guides/ugma-utma-custodial-accounts/">UGMA/UTMA guide</a>.</p>
   <h3>529 plans</h3>
   <p>Each plan sets its own total contribution ceiling, and gifts into a 529 use the same $19,000 annual exclusion. State deduction rules and deadlines vary by plan, so check the plan documents. See the <a href="/guides/529-plans/">529 plan guide</a>.</p>
   <h3>Trump Account timing</h3>
-  <p>Contributions cannot be made before July 4, 2026. During the growth period, which ends December 31 of the year before the child turns 18, the $5,000 annual limit applies per calendar year (<a href="https://www.irs.gov/instructions/i4547">Form 4547 instructions</a>, checked December 4, 2026).</p>
-  <TrumpRuleNote />
+  <p>Contributions cannot be made before July 4, 2026 (<a href={i4547}>Form 4547 instructions</a>), and the full $5,000 applies to 2026 even though the year started late (<a href={i5329}>Form 5329 instructions</a>). The growth period ends December 31 of the year before the child turns 18.</p>
+  <TrumpRuleNoteCurrent />
 </ArticleLayout>

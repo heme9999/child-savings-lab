@@ -1,29 +1,54 @@
 ---
 import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import NextSteps from '../../../components/NextSteps.astro';
+import { portal, proposedRule, temporaryRule, treasuryEnrollment, whiteHouseDec21 } from '../../../data/claim-sources';
+const correction = 'https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction';
+const reopening = 'https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts';
+const statusColumns = ['Status', 'What it means', 'Who manages it', 'What it can receive', 'Next step'];
+const statusRows = [
+  ['No account yet', 'Treasury has not opened an account, for example because the child’s Social Security number is new or the child was born after an enrollment run.', 'No one yet', 'Nothing', 'Wait for Treasury’s next enrollment run, or, if the official record shows no account, elect an initial account on Form 4547.'],
+  ['Auto account', 'Treasury opened it automatically and it has not been claimed.', 'Treasury', 'Qualified general contributions, such as the Dell $250, and an elected $1,000 pilot contribution', 'An authorized adult claims it in the Trump Accounts app or at TrumpAccount.com. Form 4547 is not used.'],
+  ['Claimed', 'An authorized adult has claimed it, but the trustee has not yet set up the receiving account.', 'The first claimant to activate becomes the responsible party; until money moves, another claim can be filed', 'Still not family or employer money; the balance stays in the auto account', 'Finish the trustee’s account agreement and authentication.'],
+  ['Activated', 'The receiving account is set up and the auto-account balance can move into it.', 'The parent or guardian, until the growth period ends', 'Family, friend, and employer contributions up to $5,000 a year combined, plus the amounts outside that limit', 'At the start of the year the child turns 18, traditional IRA rules generally take over.'],
+  ['Pilot election (separate)', 'A one-time request for the $1,000 federal deposit. It can be pending at any status above.', 'The person who expects the child to be their qualifying child', 'The $1,000 pilot contribution, if eligible', 'Elect on Form 4547 in the app, on the website, or in an IRS Individual Online Account. The IRS also says to claim the account.']
+];
 ---
-<ArticleLayout title="Trump Account Glossary: Key Terms Explained" description="Plain-English definitions of Trump Account terms: auto account, claim, activation, pilot election, Form 4547, growth period, contribution limits, and more." verifiedAt="2026-12-02" effective="Temporary regulations effective September 30, 2026; IRS pages checked December 2, 2026" sourceIds={['TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS','IRS-TRUMP-FAQ','IRS-FORM-4547-INSTRUCTIONS','TRUMPACCOUNTS-GOV','IRS-REV-PROC-2026-25']} summary={[
+<ArticleLayout title="Trump Account Glossary: Key Terms Explained" description="Plain-English definitions of Trump Account terms: auto account, claim, activation, pilot election, Form 4547, growth period, contribution limits, and more." verifiedAt="2026-12-25" verificationScope="Checked December 25, 2026: TD 10056 and its December 18, 2026 corrections, the December 18 notice reopening comments on the companion proposal, the IRS Trump Accounts page and FAQ, the Form 4547 instructions, Treasury’s October 1 release, and the White House release of December 21, 2026." effective="Temporary regulations effective September 30, 2026, as corrected December 18, 2026" sourceIds={['TREASURY-TD-10056','IRS-TRUMP-ACCOUNTS','IRS-TRUMP-FAQ','IRS-FORM-4547-INSTRUCTIONS','TRUMPACCOUNTS-GOV','IRS-REV-PROC-2026-25']} summary={[
   'Claiming, activating, and electing the $1,000 pilot are three different steps.',
   'Most contributions share one $5,000 yearly limit per child; the pilot amount does not count toward it.',
   'Definitions here explain terms. The linked IRS and Treasury pages control.'
 ]} contents={[
-  { id: 'opening', label: 'Opening and claiming' }, { id: 'deposits', label: 'The pilot and other deposits' },
+  { id: 'account-status', label: 'Account status at a glance' }, { id: 'opening', label: 'Opening and claiming' }, { id: 'deposits', label: 'The pilot and other deposits' },
   { id: 'contributions', label: 'Contributions and limits' }, { id: 'investing', label: 'Investing and age 18' },
   { id: 'rules', label: 'Rules, forms, and notices' }, { id: 'websites', label: 'Official websites and help' }
 ]}>
   <p>Trump Accounts come with their own vocabulary, and several terms sound alike but mean different things. This glossary defines the terms used across Child Savings Lab, grouped by the order in which families usually meet them. Each definition links to the guide or official page with more detail.</p>
 
+  <h2 id="account-status">Account status at a glance</h2>
+  <p>Most confusion comes from mixing up these statuses. A child’s account moves down the first four rows in order; the pilot election runs alongside. Check the official record to see where your child’s account stands.</p>
+  <div class="comparison-desktop">
+    <table>
+      <caption class="visually-hidden">Trump Account statuses and the separate pilot election</caption>
+      <thead><tr>{statusColumns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{statusRows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <section class="comparison-mobile" aria-label="Trump Account statuses and the separate pilot election">
+    {statusRows.map((r) => <div class="comparison-card"><h3>{r[0]}</h3><dl>{r.slice(1).map((c, i) => <div><dt>{statusColumns[i + 1]}</dt><dd>{c}</dd></div>)}</dl></div>)}
+  </section>
+  <p class="result-help">Sources: <a href={temporaryRule}>TD 10056</a> for auto accounts, claiming, and activation; the <a href="https://www.irs.gov/trumpaccounts">IRS Trump Accounts page</a> and <a href="https://www.irs.gov/instructions/i4547">Form 4547 instructions</a> for claiming and the pilot election.</p>
+
   <h2 id="opening">Opening and claiming</h2>
   <h3 id="trump-account">Trump Account</h3>
   <p>A long-term savings and investment account for a child under federal rules. The child is the beneficiary. Before the child reaches adulthood, an authorized adult manages the account. During the growth period, contributions, investments, and withdrawals follow special rules; later the account generally follows traditional IRA rules. See <a href="/trump-accounts/">how Trump Accounts work</a>.</p>
   <h3 id="automatic-enrollment">Automatic enrollment</h3>
-  <p>Treasury’s process for opening accounts without a family application. The IRS says automatic enrollment started on October 1, 2026, and Treasury reported enrolling about 60 million children. A child who was automatically enrolled already has an account; you do not need to file Form 4547 to open it.</p>
+  <p>Treasury’s process for opening accounts without a family application. It started October 1, 2026, when <a href={treasuryEnrollment}>Treasury said</a> “over 60 million more eligible children” had an account ready to be claimed. On December 21, 2026, <a href={whiteHouseDec21}>the White House said</a> more than 70 million children have a Trump Account, and over 30 million accounts have funds waiting to be claimed. A child who was automatically enrolled already has an account; Form 4547 is not needed to open it.</p>
   <h3 id="auto-account">Auto account</h3>
-  <p>An account Treasury opened through automatic enrollment. Until someone claims it, an auto account can generally receive only certain deposits, such as qualified general contributions and an eligible pilot contribution. Family and employer contributions wait until the account is claimed and activated.</p>
+  <p>An account Treasury opened through automatic enrollment. Until it is claimed and activated, it can receive only qualified general contributions and an elected pilot contribution (see the <a href="#account-status">status table</a>).</p>
   <h3 id="claim">Claim</h3>
-  <p>The step where an authorized person takes over management of an auto account. TrumpAccounts.gov says you verify your identity, confirm your relationship to the child, review the child’s information, and accept the account terms. The IRS says you must claim an account before you can manage it. Claiming does not use Form 4547. See <a href="/guides/trump-account-claim-troubleshooting/">claim troubleshooting</a>.</p>
+  <p>The step where an authorized person takes over management of an auto account: verify your identity and relationship to the child, review the child’s information, and accept the account terms at <a href={portal}>TrumpAccounts.gov</a>. The IRS says you must claim an account before you can manage it. Claiming does not use Form 4547. See <a href="/guides/trump-account-claim-troubleshooting/">claim troubleshooting</a>.</p>
   <h3 id="activation">Activation</h3>
-  <p>Setting up the receiving account with the trustee after a claim, including the account agreement and an authentication process. The temporary regulations require activation before the account can receive family or employer contributions. Claimed and activated are not the same status.</p>
+  <p>Setting up the receiving account with the trustee after a claim, including the account agreement and an authentication process. Until activation, family and employer contributions generally can’t be received. Claimed and activated are not the same status.</p>
   <h3 id="authorized-individual">Authorized individual</h3>
   <p>The person allowed to act for the child. For an initial account election on Form 4547, the IRS instructions list a legal guardian, parent, adult sibling, or grandparent, in that order. For claiming an auto account, the temporary regulations describe a guardian or legal custodian with authority under state law to manage the child’s property or financial affairs. A family relationship alone may not be enough.</p>
   <h3 id="trustee">Trustee</h3>
@@ -37,7 +62,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   <h3 id="qualifying-child">Qualifying child</h3>
   <p>A tax term. For the pilot election, the IRS instructions require that the person electing expect the child to be their qualifying child for the election year.</p>
   <h3 id="qualified-general-contribution">Qualified general contribution</h3>
-  <p>A contribution funded through an eligible government or nonprofit program for a defined group of children, rather than by one family. It does not count toward the $5,000 annual limit, and an unclaimed auto account can generally receive it.</p>
+  <p>A contribution funded through an eligible government or nonprofit program for a defined group of children, rather than by one family. It does not count toward the $5,000 annual limit. Since <a href={correction}>corrections effective December 18, 2026</a>, a program may be limited to claimed accounts; otherwise an auto account can receive it.</p>
   <h3 id="dell-contribution">Dell $250 contribution</h3>
   <p>A private gift announced by Michael and Susan Dell for children born in 2016–2024 in qualifying ZIP codes. The administrator, Invest America, describes the birth-year and ZIP-income rules and exceptions. Check the official account record to see whether a deposit arrived.</p>
 
@@ -49,7 +74,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   <h3 id="rollover">Qualified rollover contribution</h3>
   <p>Money moved from one Trump Account to another for the same child under the rollover rules. It does not count toward the annual limit.</p>
   <h3 id="gift-safe-harbor">Gift-tax safe harbor</h3>
-  <p>Revenue Procedure 2026-25 treats qualifying cash contributions by individual donors as completed gifts eligible for the annual gift-tax exclusion, which is $19,000 per recipient for 2026, subject to conditions. It does not remove every gift-tax filing requirement.</p>
+  <p>Revenue Procedure 2026-25 treats qualifying cash contributions by individual donors as completed gifts eligible for the annual gift-tax exclusion, which is $19,000 per recipient for 2026 and <a href="https://www.irs.gov/irb/2026-48_IRB">$20,000 for 2027</a>, subject to conditions. It does not remove every gift-tax filing requirement.</p>
 
   <h2 id="investing">Investing and age 18</h2>
   <h3 id="growth-period">Growth period</h3>
@@ -61,9 +86,9 @@ import NextSteps from '../../../components/NextSteps.astro';
 
   <h2 id="rules">Rules, forms, and notices</h2>
   <h3 id="td-10056">TD 10056</h3>
-  <p>The temporary regulations for Trump Accounts, effective September 30, 2026. They cover automatic enrollment, auto accounts, claiming, activation, and qualified general contributions.</p>
+  <p>The <a href={temporaryRule}>temporary regulations</a> for Trump Accounts, effective September 30, 2026, with <a href={correction}>corrections effective December 18, 2026</a>. They cover automatic enrollment, auto accounts, claiming, activation, and qualified general contributions.</p>
   <h3 id="proposed-regulations">Proposed regulations</h3>
-  <p>Companion rules published for comment; the comment period closed November 30, 2026. Proposed rules are not final, and this site labels them separately from the temporary rules.</p>
+  <p><a href={proposedRule}>Companion rules</a> published for comment on September 30, 2026. On December 18, 2026, Treasury and the IRS <a href={reopening}>reopened the comment period</a> until January 19, 2027. Proposed rules are not final, and this site labels them separately from the temporary rules.</p>
   <h3 id="form-4547">Form 4547</h3>
   <p>The IRS election form. It is used to make the $1,000 pilot election and, for a child without an account, to elect an initial Trump Account. It is not used to claim an auto account. See <a href="/forms/form-4547-guide/">Form 4547 after automatic enrollment</a>.</p>
   <h3 id="cp318">Notice CP318</h3>
@@ -77,7 +102,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   <h3 id="help-line">866-USA-4547</h3>
   <p>The help line the IRS lists for managing a Trump Account. The IRS says its regular customer service cannot claim an account for you or correct an election by phone.</p>
 
-  <p>This glossary explains terms as of December 2, 2026. It is independent education, not legal, tax, or investment advice, and not a government website.</p>
+  <p>This glossary explains terms as of December 25, 2026. It is independent education, not legal, tax, or investment advice, and not a government website.</p>
   <NextSteps heading="Put the terms to work." links={[
     { title: 'Fix a claim problem', description: 'Step-by-step checks when an account won’t show or a deposit is missing.', href: '/guides/trump-account-claim-troubleshooting/' },
     { title: 'See three example families', description: 'Hypothetical numbers from the same model as the calculator.', href: '/guides/trump-account-family-examples/' },

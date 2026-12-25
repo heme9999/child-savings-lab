@@ -3,9 +3,18 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import VerifiedBadge from '../../components/VerifiedBadge.astro';
 import { sources } from '../../data/sources';
-import { claimContextSources } from '../../data/claim-sources';
-import TrumpRuleNote from '../../components/TrumpRuleNote.astro';
-const libraryReviewedAt = '2026-12-22';
+import { claimContextSources, dellGift, irsDepositSnapshot, programDeposits, proposedRule, reutersSpacexDeposit, treasuryEnrollment, whiteHouseDec21 } from '../../data/claim-sources';
+import TrumpRuleNoteCurrent from '../../components/TrumpRuleNoteCurrent.astro';
+const libraryReviewedAt = '2026-12-25';
+// Entries reopened on December 25, 2026; the rest keep their earlier check.
+const rechecked = new Set<string>([whiteHouseDec21, reutersSpacexDeposit, treasuryEnrollment, dellGift, programDeposits, irsDepositSnapshot, proposedRule]);
+const scopeOverride: Record<string, string> = {
+  [proposedRule]: 'Companion proposal. Its original November 30, 2026 comment deadline was reopened to January 19, 2027 (see the December 18 notice above).'
+};
+const ruleUpdates = [
+  { title: 'Trump Accounts; Correction (FR Doc. 2026-25926, 91 FR 83960)', publisher: 'Treasury and IRS', date: 'December 18, 2026', url: 'https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction', scope: 'Correcting amendments to TD 10056, effective December 18, 2026. A qualified general contribution program may now cover all account beneficiaries or all claimed account beneficiaries.' },
+  { title: 'Trump Accounts (FR Doc. 2026-25927, 91 FR 83962)', publisher: 'Treasury and IRS', date: 'December 18, 2026', url: 'https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts', scope: 'Reopens the comment period for the September 30, 2026 companion proposal; comments must be received by January 19, 2027. The proposal is not final.' }
+];
 ---
 <BaseLayout title="Primary source library" description="The official government and regulatory sources used by Child Savings Lab, with status, historical limitations, and individual verification dates." verifiedAt={libraryReviewedAt}>
   <div class="shell"><Breadcrumbs items={[{label:'Home',href:'/'},{label:'Sources'}]} /></div>
@@ -32,14 +41,17 @@ const libraryReviewedAt = '2026-12-22';
       ))}
     </div>
     <section class="article-body" id="claim-update-sources" aria-labelledby="claim-sources-heading">
-      <h2 id="claim-sources-heading">Account claims and gifts: November 27 source check</h2>
-      <p>Government guidance describes account rules. Donor statements and news coverage provide dated context about specific gifts and claims. The December 21, 2026 White House release and Reuters report were added in the December 22, 2026 source check; the other entries keep their November 27 check.</p>
+      <h2 id="claim-sources-heading">Account claims, gifts, and rule updates</h2>
+      <p>Government guidance describes account rules. Donor statements and news coverage provide dated context about specific gifts and claims. On December 25, 2026 we reopened the two December 18 Federal Register documents, the White House release and Reuters report of December 21, Treasury’s October 1 enrollment release, the IRS October 29 release, TrumpAccounts.gov’s November 24 update, Invest America’s Dell eligibility page, and the companion proposal; each is marked below. The other entries keep their November 27, 2026 check.</p>
       <ul>
+        {ruleUpdates.map(source => (
+          <li><a href={source.url}>{source.title}</a>. {source.publisher}, {source.date}. {source.scope} <small>Checked December 25, 2026.</small></li>
+        ))}
         {claimContextSources.map(source => (
-          <li><a href={source.url}>{source.title}</a>. {source.publisher}, {source.date}. {source.scope}</li>
+          <li><a href={source.url}>{source.title}</a>. {source.publisher}, {source.date}. {scopeOverride[source.url] ?? source.scope} <small>{rechecked.has(source.url) ? 'Checked December 25, 2026.' : 'Checked November 27, 2026.'}</small></li>
         ))}
       </ul>
-      <TrumpRuleNote />
+      <TrumpRuleNoteCurrent />
     </section>
     <div class="callout"><strong>Status matters:</strong> temporary regulations are currently effective; proposed rules are not final. Pages relying on proposed details display that limitation.</div>
   </section>
