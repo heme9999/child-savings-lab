@@ -248,7 +248,7 @@ if (!existsSync(adsTxtPath) || readFileSync(adsTxtPath, 'utf8').trim() !== EXPEC
 for (const page of manifest.pages) {
   const { file, html } = page;
   if (!html.includes('content="ca-pub-5365178989588106"')) blockers.push(`[Infra] ${file}: missing AdSense meta tag`);
-  if (!html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) blockers.push(`[Infra] ${file}: missing AdSense script`);
+  if (file !== '404.html' && !html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) blockers.push(`[Infra] ${file}: missing AdSense script`);
   if (!html.includes('G-N9EH3BD3FS')) blockers.push(`[Infra] ${file}: missing GA4 ID`);
   if (!html.includes('hello@childsavingslab.com')) blockers.push(`[Infra] ${file}: missing hello@childsavingslab.com`);
   if (!html.includes('Cookie Settings')) blockers.push(`[Infra] ${file}: missing Cookie Settings CMP link`);

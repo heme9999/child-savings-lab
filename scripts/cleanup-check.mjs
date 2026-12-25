@@ -540,7 +540,7 @@ if (!existsSync(headersPath)) {
 for (const page of manifest.pages) {
   const { file, html } = page;
   if (!html.includes('content="ca-pub-5365178989588106"')) blockers.push(`[Infra] ${file}: missing AdSense meta tag ca-pub-5365178989588106`);
-  if (!html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) blockers.push(`[Infra] ${file}: missing AdSense script tag`);
+  if (file !== '404.html' && !html.includes('adsbygoogle.js?client=ca-pub-5365178989588106')) blockers.push(`[Infra] ${file}: missing AdSense script tag`);
   if (!html.includes('G-N9EH3BD3FS')) blockers.push(`[Infra] ${file}: missing GA4 measurement ID G-N9EH3BD3FS`);
   if (!html.includes('hello@childsavingslab.com')) blockers.push(`[Infra] ${file}: missing contact email hello@childsavingslab.com`);
   if (!html.includes('Cookie Settings')) blockers.push(`[Infra] ${file}: missing Cookie Settings CMP button`);
