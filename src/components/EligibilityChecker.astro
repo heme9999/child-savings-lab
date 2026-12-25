@@ -137,6 +137,14 @@ const initial = checkEligibility({
 </div>
 <p class="visually-hidden" id="eligibility-announcement" role="status" aria-atomic="true"></p>
 
+<style is:global>
+  /* Extend each label's hit area across the gap above its control so a click
+     between the two focuses the control instead of landing on nothing. The
+     layout is unchanged: padding replaces the gap/margin it covers. */
+  [data-eligibility-checker] .field > label { margin-bottom: -.35rem; padding-bottom: .35rem; }
+  [data-eligibility-checker] .date-parts label { margin-bottom: 0; padding-bottom: .35rem; }
+</style>
+
 <script>
   import { checkEligibility } from '../lib/eligibility/checkEligibility';
   import { formNumber } from '../lib/calculators/form';
