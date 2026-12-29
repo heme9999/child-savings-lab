@@ -186,6 +186,23 @@ const initial = checkEligibility({
   [data-eligibility-checker] .field > label { margin-bottom: -.35rem; padding-bottom: .35rem; }
   [data-eligibility-checker] .date-parts label { margin-bottom: 0; padding-bottom: .35rem; }
   [data-eligibility-checker] .privacy-note-icon { flex-shrink: 0; margin-top: .35em; }
+  /* Result labels are status text, not buttons: no pill fill, a left rule
+     instead. The `.result-panel` step lifts specificity above the global
+     `.status.yes/.no/.unknown` rules (0,3,0 vs 0,2,0), so the override holds
+     whatever order the stylesheets load in. The label text carries the
+     meaning; the rule colour is only a supporting cue. */
+  [data-eligibility-checker] .result-panel .status {
+    display: inline-block; max-width: 100%; padding: .15rem 0 .15rem .65rem;
+    border-radius: 0; border-left: 3px solid #f4ecd5;
+    background: transparent; color: inherit; font-weight: 700; overflow-wrap: break-word;
+  }
+  [data-eligibility-checker] .result-panel .status.yes { border-left-color: #9ed5bf; }
+  [data-eligibility-checker] .result-panel .status.no { border-left-color: #f8b4b4; }
+  @media print {
+    [data-eligibility-checker] .result-panel .status { border-left-color: #55451b; }
+    [data-eligibility-checker] .result-panel .status.yes { border-left-color: #176743; }
+    [data-eligibility-checker] .result-panel .status.no { border-left-color: #9b2c2c; }
+  }
 </style>
 
 <script>
