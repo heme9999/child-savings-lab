@@ -58,6 +58,18 @@
 
 The workflows check out (or create) the orphan branch `monitor-state` into `.monitor-state/` and commit `state/policy-snapshots.json` and `state/gsc-history.json` back to it. Nothing is ever committed to `main`, and `ci.yml` only runs for `main`, so state commits can never deploy the site. To reset a monitor, delete its file on `monitor-state` (the policy radar will re-seed silently).
 
+## IndexNow submitter (`monitor-indexnow.yml`)
+
+Weekly (Mondays `06:00` UTC) plus manual `workflow_dispatch`. **Manual runs are dry runs by default**: untick `dry_run` to submit. Protocol: https://www.indexnow.org/documentation (read 2026-12-29). No secrets; the key is public by design and lives in `public/7fb756f70bf783456f8efb39c54fc615.txt` and `scripts/monitors/lib/indexnow.mjs`. The Google Indexing API is not used.
+
+1. Verifies `https://childsavingslab.com/<key>.txt` returns 200, `text/plain`, exactly the key. Otherwise it fails and submits nothing.
+2. Reads the live sitemap (URL → `lastmod`; `lastmod` moves only on visible content changes, see `content-manifest.json`).
+3. **First non-dry run:** records every URL + `lastmod` in `state/indexnow-state.json` on `monitor-state` and submits nothing.
+4. Later runs: URLs whose `lastmod` differs from the last accepted submission, or that are new, are fetched live (no redirect following). Only those that return 200, are not `noindex` (meta or `X-Robots-Tag`), are self-canonical and on `https://childsavingslab.com` are POSTed once to `https://api.indexnow.org/indexnow` (shared with all IndexNow engines). Nothing changed → nothing is sent and no state commit.
+5. State is written only after a 200 or 202. On 400, 403, 422, 429 (logs `Retry-After`), any other status or a timeout the job fails and records nothing, so the URLs stay pending. Ineligible changed URLs are logged and also stay pending. URLs that leave the sitemap are dropped from state, not submitted.
+
+To reset, delete `state/indexnow-state.json` on `monitor-state`; the next non-dry run re-records a baseline. Local dry run: `node scripts/monitors/indexnow.mjs --state-dir "$(mktemp -d)" --dry-run`.
+
 ## Local Dry-Run & Tests
 
 `--dry-run` (or `MONITOR_DRY_RUN=true`) never creates Issues or sends webhooks; it prints what would be filed and still writes state to `--state-dir`.

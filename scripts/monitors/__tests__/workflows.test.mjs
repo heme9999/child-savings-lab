@@ -5,6 +5,7 @@ import { parse } from 'yaml';
 const ciWorkflow = parse(readFileSync('.github/workflows/ci.yml', 'utf8'), { uniqueKeys: true });
 const policyWorkflow = parse(readFileSync('.github/workflows/monitor-policy-radar.yml', 'utf8'), { uniqueKeys: true });
 const gscWorkflow = parse(readFileSync('.github/workflows/monitor-gsc-ai.yml', 'utf8'), { uniqueKeys: true });
+const indexNowWorkflow = parse(readFileSync('.github/workflows/monitor-indexnow.yml', 'utf8'), { uniqueKeys: true });
 const sources = JSON.parse(readFileSync('scripts/monitors/sources.json', 'utf8'));
 
 describe('monitor workflow safety and config invariants', () => {
@@ -45,6 +46,7 @@ describe('monitor workflow safety and config invariants', () => {
     // both write monitor-state → one shared, never-cancelled queue
     expect(policyWorkflow.concurrency).toEqual({ group: 'monitor-state', 'cancel-in-progress': false });
     expect(gscWorkflow.concurrency).toEqual({ group: 'monitor-state', 'cancel-in-progress': false });
+    expect(indexNowWorkflow.concurrency).toEqual({ group: 'monitor-state', 'cancel-in-progress': false });
   });
 
   it('only ever pushes state to monitor-state and passes secrets via env, never inline', () => {
@@ -77,7 +79,7 @@ describe('monitor workflow safety and config invariants', () => {
   });
 
   it('masks the derived base64 token before building any git auth header', () => {
-    for (const [name, wf] of [['policy-radar', policyWorkflow], ['gsc-ai', gscWorkflow]]) {
+    for (const [name, wf] of [['policy-radar', policyWorkflow], ['gsc-ai', gscWorkflow], ['indexnow', indexNowWorkflow]]) {
       const steps = Object.values(wf.jobs).flatMap((job) => job.steps).filter((s) => String(s.run ?? '').includes('GH_TOKEN'));
       expect(steps.length, name).toBe(2);
       for (const step of steps) {
@@ -95,7 +97,7 @@ describe('monitor workflow safety and config invariants', () => {
   });
 
   it('pushes state with a conflict-free reset-and-reapply loop (no shallow rebase)', () => {
-    for (const [name, wf, file] of [['policy-radar', policyWorkflow, 'state/policy-snapshots.json'], ['gsc-ai', gscWorkflow, 'state/gsc-history.json']]) {
+    for (const [name, wf, file] of [['policy-radar', policyWorkflow, 'state/policy-snapshots.json'], ['gsc-ai', gscWorkflow, 'state/gsc-history.json'], ['indexnow', indexNowWorkflow, 'state/indexnow-state.json']]) {
       const push = Object.values(wf.jobs).flatMap((job) => job.steps).find((s) => s.name.startsWith('Commit and push'));
       expect(push.env.STATE_FILE, name).toBe(file);
       const run = push.run;
