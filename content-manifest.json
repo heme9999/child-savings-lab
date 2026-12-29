@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "pages": {
+    "https://childsavingslab.com/": {
+      "hash": "sha256:fa6e54c827242b63f3a1a44aa8cf234615e1195229a6f398cfaa900f6ccb2292",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/about/": {
+      "hash": "sha256:44608414e1733ae365b82ea9722066a2ce705f3058cc44c95c98933d23a08ceb",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/affiliate-disclosure/": {
+      "hash": "sha256:cde178c66701cd66e5d8135a12dab74466ce517975c47dd899f91138f3dfe118",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/authors/": {
+      "hash": "sha256:1ac900f650a3ed31baa6d219289c100ae9f45cc421c71f6b5c13abb68904d387",
+      "lastmod": "2026-12-16T11:51:03.000Z"
+    },
+    "https://childsavingslab.com/changelog/": {
+      "hash": "sha256:70e1f59524f1fdf33da8925c8bae80246a23f705d3ddda6c0a63ce02362a3826",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/compare/trump-account-vs-529/": {
+      "hash": "sha256:d8778a24600a7cbe1a1b09766d70b945edd6715c7dc0277673cd058afc537dd2",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/contact/": {
+      "hash": "sha256:286e716341e7bb44be9dcb48c18ade1b0c718bf59a3bfc20997fe5c33cc40cd1",
+      "lastmod": "2026-12-16T11:51:03.000Z"
+    },
+    "https://childsavingslab.com/contributions/trump-account-contribution-limits/": {
+      "hash": "sha256:042422fb342be289be6c89347e65d4292c448aa09904e6ec8b3e15569c6c2438",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/editorial-policy/": {
+      "hash": "sha256:b05fac4c167571d5898065122286bd61bcf6d447051432271b59b1b5b958b61e",
+      "lastmod": "2026-12-16T11:51:03.000Z"
+    },
+    "https://childsavingslab.com/employers/trump-account-benefit-guide/": {
+      "hash": "sha256:e188d8879cb55bf668596cd92e0ba7f860e871886f3b9ebef5d6a17d7ff331e3",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/forms/form-4547-guide/": {
+      "hash": "sha256:9c2291aa3c7496d4947bfb42ee3b0acd08e22d52ba750b5cd2831da8cddedfa1",
+      "lastmod": "2026-12-02T14:59:06.000Z"
+    },
+    "https://childsavingslab.com/guides/529-plans/": {
+      "hash": "sha256:801c3c3420913978aaf198c3dde9c3bb792f119b16fefba9800f7fae5ab48ccb",
+      "lastmod": "2026-12-16T11:51:03.000Z"
+    },
+    "https://childsavingslab.com/guides/529-state-tax-deductions-and-tax-parity-states/": {
+      "hash": "sha256:03fc04574293a26555a954f4f0242dc348510efddd8f342c83ee4e3c3d53997d",
+      "lastmod": "2026-12-16T02:58:28.000Z"
+    },
+    "https://childsavingslab.com/guides/529-to-roth-ira-rollover-rules/": {
+      "hash": "sha256:4d1cd16a3158f15f91640ee310903a5237b8891f7a745495221f68f9a516d3ff",
+      "lastmod": "2026-12-09T01:05:08.000Z"
+    },
+    "https://childsavingslab.com/guides/529-unused-funds-options-and-penalty-rules/": {
+      "hash": "sha256:9ba179493bfd16494d856067cd983b0da6aa0f215ef59cf5a54b5f2fae810ed0",
+      "lastmod": "2026-12-16T02:58:28.000Z"
+    },
+    "https://childsavingslab.com/guides/able-accounts-for-children/": {
+      "hash": "sha256:0fd8b530036603ca40c2fcd98a33977d10ec4dce21d0cc3a861a6f58b937adac",
+      "lastmod": "2026-12-08T15:24:48.000Z"
+    },
+    "https://childsavingslab.com/guides/child-savings-account-comparison/": {
+      "hash": "sha256:7c02e901d0799e6f9ff03502b4aaeb58e94ac0b3af5bba6aab7f4712cf73d4c6",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/guides/custodial-roth-ira-for-kids/": {
+      "hash": "sha256:5a4d6439d2d5d392671aa6dae39f9eb037f9e74f3d0c566ca9b74d3b6277bfa5",
+      "lastmod": "2026-12-03T03:38:46.000Z"
+    },
+    "https://childsavingslab.com/guides/fafsa-impact-child-savings-accounts/": {
+      "hash": "sha256:6ea67752061eb87de1fa0fe211779cfba6518f1cef5a6ba7753543dbaac60178",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/guides/first-year-baby-savings-account-order/": {
+      "hash": "sha256:1d129017d9af9acf8f5d980496eea2628c49cc6cc75e7eec66fabd188cb50238",
+      "lastmod": "2026-12-16T02:58:28.000Z"
+    },
+    "https://childsavingslab.com/guides/gift-tax-and-grandparent-savings-for-kids/": {
+      "hash": "sha256:fada3b2e072af118f75135b5342e637d6f02c6a7129ae3767bc8e0178b56b061",
+      "lastmod": "2026-12-09T01:05:08.000Z"
+    },
+    "https://childsavingslab.com/guides/kiddie-tax-rules-form-8615-vs-8814/": {
+      "hash": "sha256:39bdcd317d112b2e45ccc127042a1a3a644dcb74372369f14405255cbd5666de",
+      "lastmod": "2026-12-16T02:58:28.000Z"
+    },
+    "https://childsavingslab.com/guides/section-127-vs-section-128-employer-benefits/": {
+      "hash": "sha256:e2b7a133510ba12086a53a7b4acec4c7d93d5edc75953cab3666990401ace9f6",
+      "lastmod": "2026-12-16T02:58:28.000Z"
+    },
+    "https://childsavingslab.com/guides/trump-account-claim-troubleshooting/": {
+      "hash": "sha256:985cb692bcbf41c966d99285eb14a70f87f7b38307b22eb2e3ffb08b8f692ec1",
+      "lastmod": "2026-12-23T06:39:50.000Z"
+    },
+    "https://childsavingslab.com/guides/trump-account-family-examples/": {
+      "hash": "sha256:d97a1ade8e0f646ea51da5695121215b895018a074d0638abf3708d093c52ea4",
+      "lastmod": "2026-12-03T03:38:46.000Z"
+    },
+    "https://childsavingslab.com/guides/trump-account-glossary/": {
+      "hash": "sha256:036815517f666072509c54c545e9e9dddbfed52849b4ceb201cc5ba90cbfe98b",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/guides/trump-account-timeline/": {
+      "hash": "sha256:0a6f8aaec6044bdb0e7721574ec3df883b77fc090d6c7927dd8b602b659f86a2",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/guides/ugma-utma-age-of-majority-by-state/": {
+      "hash": "sha256:b3db9bd3f2ae6366230884638f78461c56ab281af2a9c7b982afc45a2acf4bf4",
+      "lastmod": "2026-12-23T05:38:01.000Z"
+    },
+    "https://childsavingslab.com/guides/ugma-utma-custodial-accounts/": {
+      "hash": "sha256:a288196c8b51e08402ecb2154cc35cd4598bf522d21043730db0b185152fb72b",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/methodology/": {
+      "hash": "sha256:a5352f2ae344aa0348aba229aec711c0a51bcc584607170662a4f501ca2c23ee",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/privacy/": {
+      "hash": "sha256:8e6df03f39093a3d01b265538db7fd37806749728421013fa93f4f9cf5136f4d",
+      "lastmod": "2026-12-24T09:03:10.000Z"
+    },
+    "https://childsavingslab.com/sources/": {
+      "hash": "sha256:0028c963d1958f7d2db29eb94c23b49313cdcfc3eff3619ca7193ad101771e4d",
+      "lastmod": "2026-12-25T09:32:30.000Z"
+    },
+    "https://childsavingslab.com/terms/": {
+      "hash": "sha256:04f5bd69ee73668032c90066fa23090d96ab382f12cf9d62a6ea68fe89b728bb",
+      "lastmod": "2026-12-16T11:51:03.000Z"
+    },
+    "https://childsavingslab.com/tools/": {
+      "hash": "sha256:84ce979ae301a0838c9edf7af88d97ed9d4d20dde0b2c26f73b3a7952fe1497f",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/tools/trump-account-eligibility-checker/": {
+      "hash": "sha256:11e1960786068c959b5110a57ec300e9ec9c9508641490d3c3fc928d87095ca3",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/tools/trump-account-growth-calculator/": {
+      "hash": "sha256:ff72bc4f433d8443c9ba7c0b11973dfb9bca9b48ce0e0ed15aa5bc639766dd39",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    },
+    "https://childsavingslab.com/trump-accounts/": {
+      "hash": "sha256:d7d34f4309adca010b105b5e653aa17f82a49696760d02a1c0e97cb37f762dcf",
+      "lastmod": "2026-12-25T10:08:44.000Z"
+    }
+  }
+}

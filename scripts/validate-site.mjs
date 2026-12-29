@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { pageMetadata, permanentRedirects, readBuildManifest, validateSitemapConsistency } from './lib/site-manifest.mjs';
 import { metaContent, validatePublicationMetadata, validateSocialPng } from './lib/seo-checks.mjs';
+import { INDEXNOW_KEY } from './monitors/lib/indexnow.mjs';
 
 const root = resolve('dist');
 const requiredRoutes = [
@@ -198,6 +199,9 @@ if (!existsSync(join(root, '_headers'))) failures.push('Missing Cloudflare heade
 const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
 if (/^Disallow:\s*\//m.test(robots)) failures.push('Public launch robots.txt must allow crawling');
 if (!robots.includes('Sitemap: https://childsavingslab.com/sitemap-index.xml')) failures.push('robots.txt must advertise the public sitemap');
+const indexNowKeyFile = join(root, `${INDEXNOW_KEY}.txt`);
+if (!existsSync(indexNowKeyFile) || readFileSync(indexNowKeyFile, 'utf8') !== INDEXNOW_KEY) failures.push('IndexNow key file must be served at the site root and contain exactly the key');
+if ([...manifest.sitemapFiles.values()].some((xml) => xml.includes(`${INDEXNOW_KEY}.txt`))) failures.push('IndexNow key file must not be listed in the sitemap');
 const headers = readFileSync(join(root, '_headers'), 'utf8');
 const globalHeaders = headers.split(/\n\s*\n/)[0];
 if (/X-Robots-Tag:.*noindex/i.test(globalHeaders)) failures.push('Global headers must allow production indexing');

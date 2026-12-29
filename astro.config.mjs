@@ -1,27 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
-// lastmod = date of the last commit that touched the page's own source file.
-// Omitted (rather than guessed) when git history is unavailable or shallow.
-function git(args) {
-  try {
-    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return '';
-  }
-}
-
-const historyAvailable = git(['rev-parse', '--is-shallow-repository']) === 'false';
-
-function lastmodFor(url) {
-  if (!historyAvailable) return undefined;
-  const route = new URL(url).pathname.replace(/^\/|\/$/g, '');
-  const file = route ? `src/pages/${route}/index.astro` : 'src/pages/index.astro';
-  if (!existsSync(file)) return undefined;
-  return git(['log', '-1', '--format=%cI', '--', file]) || undefined;
-}
+// lastmod comes from content-manifest.json, which changes a page's date only when its visible content
+// (title, meta description, <main> text, links, images) changes. See scripts/lib/content-manifest.mjs.
+// It no longer depends on git history, so shallow clones and squash merges cannot move it.
+const contentManifest = JSON.parse(readFileSync(new URL('./content-manifest.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://childsavingslab.com',
@@ -29,7 +13,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       serialize(item) {
-        const lastmod = lastmodFor(item.url);
+        // A page missing from the manifest gets no lastmod; `npm run verify` then fails until it is added.
+        const lastmod = contentManifest.pages[item.url]?.lastmod;
         if (lastmod) item.lastmod = lastmod;
         return item;
       },
